@@ -1,0 +1,797 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Нефротический синдром</title><style>
+/* Экзамен АиГ — общие стили для оглавления и страниц-разборов.
+   Layout: колонка текста ≤760px; на широком экране слева липкое оглавление вопроса. */
+:root{
+  --bg:#f7f7f9; --paper:#ffffff; --ink:#1b1c22; --ink-2:#4b4d57; --ink-3:#7c7e88; --line:#e3e3ea; --line-2:#cfd0d8;
+  --accent:#0d5f70; --accent-bg:#e5f2f4;
+  --c1:#2a6fc9; --c2:#d0612a; --c3:#c43f78; --c4:#5b49c9; --c5:#178a68; --c6:#b07a05;
+  --t1:rgba(42,111,201,.10); --t2:rgba(208,97,42,.12); --t3:rgba(196,63,120,.11); --t4:rgba(91,73,201,.11); --t5:rgba(23,138,104,.12); --t6:rgba(176,122,5,.14);
+  --note-bg:#f1f2f6; --warn-bg:#fdf5e4; --warn-ink:#7a5205; --kr-bg:#eaf2fc; --kr-ink:#1d4f8f; --ok-bg:#e8f5ee; --ok-ink:#1d6b45;
+  --f-body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121318; --paper:#1a1b21; --ink:#ecedf2; --ink-2:#b9bbc6; --ink-3:#8a8c97; --line:#2b2d36; --line-2:#3a3c47;
+  --accent:#5cc4d4; --accent-bg:#14323a;
+  --c1:#5c9cf0; --c2:#f0874f; --c3:#ec74a6; --c4:#9a8cf2; --c5:#3cc495; --c6:#e0a72c;
+  --t1:rgba(92,156,240,.14); --t2:rgba(240,135,79,.15); --t3:rgba(236,116,166,.14); --t4:rgba(154,140,242,.15); --t5:rgba(60,196,149,.14); --t6:rgba(224,167,44,.16);
+  --note-bg:#20222a; --warn-bg:#2e2513; --warn-ink:#e8c071; --kr-bg:#17263b; --kr-ink:#9cc3f5; --ok-bg:#15291f; --ok-ink:#7fd3a6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121318; --paper:#1a1b21; --ink:#ecedf2; --ink-2:#b9bbc6; --ink-3:#8a8c97; --line:#2b2d36; --line-2:#3a3c47;
+  --accent:#5cc4d4; --accent-bg:#14323a;
+  --c1:#5c9cf0; --c2:#f0874f; --c3:#ec74a6; --c4:#9a8cf2; --c5:#3cc495; --c6:#e0a72c;
+  --t1:rgba(92,156,240,.14); --t2:rgba(240,135,79,.15); --t3:rgba(236,116,166,.14); --t4:rgba(154,140,242,.15); --t5:rgba(60,196,149,.14); --t6:rgba(224,167,44,.16);
+  --note-bg:#20222a; --warn-bg:#2e2513; --warn-ink:#e8c071; --kr-bg:#17263b; --kr-ink:#9cc3f5; --ok-bg:#15291f; --ok-ink:#7fd3a6; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65;margin:0}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding-block:24px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.crumbs{font-size:13px;color:var(--ink-3);margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap}
+.crumbs a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(28px,4.6vw,42px);line-height:1.12;margin:6px 0 12px;font-weight:700;text-wrap:balance;letter-spacing:-.01em}
+.lead{font-size:18px;color:var(--ink-2);margin:0 0 10px;max-width:760px}
+.meta{font-size:13px;color:var(--ink-3);max-width:760px}
+.page{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:24px}
+@media (min-width:1080px){.page{grid-template-columns:230px minmax(0,1fr)}
+  nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start;max-height:calc(100vh - 32px);overflow:auto}}
+nav.toc{font-size:13.5px;min-width:0}
+nav.toc .tt{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:0 0 6px}
+nav.toc ol{list-style:none;margin:0 0 14px;padding:0}
+nav.toc li{margin:0}
+nav.toc a{display:block;padding:4px 8px;border-radius:6px;color:var(--ink-2);text-decoration:none;border-left:2px solid transparent}
+nav.toc a:hover{background:var(--note-bg)}
+nav.toc a.on{color:var(--ink);background:var(--note-bg);border-left-color:var(--accent);border-radius:0 6px 6px 0}
+nav.toc a.q{font-weight:600;color:var(--ink)}
+.tmain{min-width:0;max-width:780px}
+.qcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 22px}
+.qcard .qn{font-family:var(--f-mono);font-size:13px;color:var(--accent)}
+.qcard .qw{font-size:19px;font-weight:600;line-height:1.35;margin:4px 0 12px;text-wrap:balance}
+.plan{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.plan a{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--note-bg);color:var(--ink);text-decoration:none;border:1px solid var(--line)}
+.plan a:hover{border-color:var(--accent)}
+.oral{background:var(--accent-bg);border-radius:10px;padding:14px 18px;margin:0 0 26px}
+.oral .h{font-weight:600;margin-bottom:6px;color:var(--accent);font-size:14px;font-family:var(--f-mono);letter-spacing:.03em}
+.oral ol{margin:0;padding-left:20px}
+.oral li{margin-bottom:4px}
+section{margin-bottom:30px;scroll-margin-top:16px}
+h2{font-size:23px;line-height:1.25;margin:34px 0 10px;font-weight:600;text-wrap:balance}
+h2.qhead{font-size:28px;margin-top:46px;padding-top:20px;border-top:2px solid var(--line-2)}
+h3{font-size:18px;margin:20px 0 6px;font-weight:600}
+h2 .n,h3 .n{font-family:var(--f-mono);font-size:13px;color:var(--ink-3);font-weight:500;margin-right:8px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin-bottom:5px}
+b,strong{font-weight:600}
+.src{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3)}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:11px;line-height:1.5;padding:0 7px;border-radius:4px;background:var(--note-bg);color:var(--ink-2);vertical-align:1px;white-space:normal;max-width:100%}
+.tag.kr{background:var(--kr-bg);color:var(--kr-ink)}
+.tag.ev{background:var(--ok-bg);color:var(--ok-ink)}
+.tag.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.tag.ex{background:var(--accent-bg);color:var(--accent)}
+.note{background:var(--note-bg);border-radius:8px;padding:12px 16px;margin:14px 0;font-size:15px}
+.note.kr{background:var(--kr-bg)}
+.note.warn{background:var(--warn-bg)}
+.note.ex{background:var(--accent-bg)}
+.note .h{font-weight:600;display:block;margin-bottom:4px}
+.tbl{overflow-x:auto;margin:10px 0 16px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink-2);font-size:13px}
+figure{margin:16px 0 20px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 14px 10px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:13px;color:var(--ink-3);margin-top:8px}
+.sv-t{fill:var(--ink);font-family:var(--f-body);font-size:14px;font-weight:600}
+.sv-s{fill:var(--ink-2);font-family:var(--f-body);font-size:12.5px}
+.sv-m{fill:var(--ink-3);font-family:var(--f-mono);font-size:11px}
+.sv-box{fill:var(--paper);stroke:var(--line-2);stroke-width:1}
+.sv-arr{stroke:var(--ink-3);stroke-width:1.5;fill:none}
+.flow{display:grid;gap:10px;margin:14px 0 18px}
+.flow .step{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.flow .step b{display:block}
+.flow .arrow{text-align:center;color:var(--ink-3);font-size:14px;line-height:1}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0 16px}
+.cols>div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.cols>div h4{margin:0 0 6px;font-size:15px}
+.summary li{margin-bottom:7px}
+.abbr{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:14.5px}
+.abbr dt{font-weight:600}
+.abbr dd{margin:0;color:var(--ink-2)}
+.refs li{font-size:14px;color:var(--ink-2)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:13px;color:var(--ink-2);margin:6px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px}
+/* оглавление сайта */
+.sec{margin:30px 0 10px}
+.sec h2{margin:0 0 4px}
+.sec .sd{color:var(--ink-3);font-size:14px;margin-bottom:10px}
+.qlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.qlist li{margin:0}
+.qitem{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;color:var(--ink)}
+a.qitem:hover{border-color:var(--accent)}
+.qitem .num{font-family:var(--f-mono);font-size:13px;color:var(--accent);padding-top:2px}
+.qitem .txt{font-size:15px;line-height:1.45}
+.st{font-family:var(--f-mono);font-size:11px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.st.done{background:var(--ok-bg);color:var(--ok-ink)}
+.st.todo{background:var(--note-bg);color:var(--ink-3)}
+.progress{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 0;font-size:14px;color:var(--ink-2)}
+.progress b{font-family:var(--f-mono);font-weight:500;color:var(--ink)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+.filters button{font:inherit;font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--paper);color:var(--ink-2);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.filters button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+footer.pg{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+
+[data-slug="bradikardii"]{--accent:#1f5a8a;--accent-bg:#e8f0f7}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-slug="bradikardii"]{--accent:#7fb3e0;--accent-bg:#172a3a}}
+:root[data-theme="dark"] [data-slug="bradikardii"]{--accent:#7fb3e0;--accent-bg:#172a3a}
+[data-slug="gemodinamicheskie-arterialnye-gipertenzii"]{--accent:#476f89;--accent-bg:#e8f2f8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-slug="gemodinamicheskie-arterialnye-gipertenzii"]{--accent:#8ac8ee;--accent-bg:#183448}}
+:root[data-theme="dark"] [data-slug="gemodinamicheskie-arterialnye-gipertenzii"]{--accent:#8ac8ee;--accent-bg:#183448}
+[data-slug="gepatomegaliya"]{--accent:#47765d;--accent-bg:#edf4ee}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-slug="gepatomegaliya"]{--accent:#90c5a1;--accent-bg:#20372a}}
+:root[data-theme="dark"] [data-slug="gepatomegaliya"]{--accent:#90c5a1;--accent-bg:#20372a}
+[data-slug="ingibitory-apf-pri-arterialnoj-gipertenzii"]{--accent:#8a4650;--accent-bg:#faecee}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-slug="ingibitory-apf-pri-arterialnoj-gipertenzii"]{--accent:#e29aa1;--accent-bg:#392127}}
+:root[data-theme="dark"] [data-slug="ingibitory-apf-pri-arterialnoj-gipertenzii"]{--accent:#e29aa1;--accent-bg:#392127}
+[data-slug="kardiomegaliya"]{--accent:#b3401a;--accent-bg:#fbefe9}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-slug="kardiomegaliya"]{--accent:#f0936b;--accent-bg:#3a2219}}
+:root[data-theme="dark"] [data-slug="kardiomegaliya"]{--accent:#f0936b;--accent-bg:#3a2219}
+[data-slug="koarktaciya-aorty"]{--accent:#8a4650;--accent-bg:#faecee}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-slug="koarktaciya-aorty"]{--accent:#e29aa1;--accent-bg:#392127}}
+:root[data-theme="dark"] [data-slug="koarktaciya-aorty"]{--accent:#e29aa1;--accent-bg:#392127}
+[data-slug="kombinirovannaya-terapiya-arterialnoj-gipertenzii"]{--accent:#8a4650;--accent-bg:#faecee}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-slug="kombinirovannaya-terapiya-arterialnoj-gipertenzii"]{--accent:#e29aa1;--accent-bg:#392127}}
+:root[data-theme="dark"] [data-slug="kombinirovannaya-terapiya-arterialnoj-gipertenzii"]{--accent:#e29aa1;--accent-bg:#392127}
+[data-slug="lechenie-hronicheskoj-serdechnoj-nedostatochnosti"]{--accent:#8a4650;--accent-bg:#faecee}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-slug="lechenie-hronicheskoj-serdechnoj-nedostatochnosti"]{--accent:#e29aa1;--accent-bg:#392127}}
+:root[data-theme="dark"] [data-slug="lechenie-hronicheskoj-serdechnoj-nedostatochnosti"]{--accent:#e29aa1;--accent-bg:#392127}
+[data-slug="nepravilnyj-ritm"]{--accent:#2f6b3a;--accent-bg:#eaf3ec}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-slug="nepravilnyj-ritm"]{--accent:#7cc98a;--accent-bg:#17301c}}
+:root[data-theme="dark"] [data-slug="nepravilnyj-ritm"]{--accent:#7cc98a;--accent-bg:#17301c}
+[data-slug="ostryj-koronarnyj-sindrom"]{--accent:#8a2b2b;--accent-bg:#f6e9e9}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-slug="ostryj-koronarnyj-sindrom"]{--accent:#e08c8c;--accent-bg:#3a1818}}
+:root[data-theme="dark"] [data-slug="ostryj-koronarnyj-sindrom"]{--accent:#e08c8c;--accent-bg:#3a1818}
+[data-slug="renovaskulyarnaya-arterialnaya-gipertenziya"]{--accent:#8a4650;--accent-bg:#faecee}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-slug="renovaskulyarnaya-arterialnaya-gipertenziya"]{--accent:#e29aa1;--accent-bg:#392127}}
+:root[data-theme="dark"] [data-slug="renovaskulyarnaya-arterialnaya-gipertenziya"]{--accent:#e29aa1;--accent-bg:#392127}
+[data-slug="renoparenhimatoznye-arterialnye-gipertenzii"]{--accent:#8a4650;--accent-bg:#faecee}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-slug="renoparenhimatoznye-arterialnye-gipertenzii"]{--accent:#e29aa1;--accent-bg:#392127}}
+:root[data-theme="dark"] [data-slug="renoparenhimatoznye-arterialnye-gipertenzii"]{--accent:#e29aa1;--accent-bg:#392127}
+[data-slug="simptomaticheskie-arterialnye-gipertenzii"]{--accent:#385c9b;--accent-bg:#eaf0fa}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-slug="simptomaticheskie-arterialnye-gipertenzii"]{--accent:#91b8f5;--accent-bg:#1e2d4d}}
+:root[data-theme="dark"] [data-slug="simptomaticheskie-arterialnye-gipertenzii"]{--accent:#91b8f5;--accent-bg:#1e2d4d}
+[data-slug="sindrom-konna"]{--accent:#8c643b;--accent-bg:#f7efe5}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-slug="sindrom-konna"]{--accent:#e3b67f;--accent-bg:#35291e}}
+:root[data-theme="dark"] [data-slug="sindrom-konna"]{--accent:#e3b67f;--accent-bg:#35291e}
+[data-slug="sindrom-i-bolezn-icenko-kushinga"]{--accent:#7658a8;--accent-bg:#f1edfa}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-slug="sindrom-i-bolezn-icenko-kushinga"]{--accent:#b99be8;--accent-bg:#2c2340}}
+:root[data-theme="dark"] [data-slug="sindrom-i-bolezn-icenko-kushinga"]{--accent:#b99be8;--accent-bg:#2c2340}
+[data-slug="tahikardii"]{--accent:#b3401a;--accent-bg:#fbefe9}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-slug="tahikardii"]{--accent:#f0936b;--accent-bg:#3a2219}}
+:root[data-theme="dark"] [data-slug="tahikardii"]{--accent:#f0936b;--accent-bg:#3a2219}
+[data-slug="trepetanie-predserdij"]{--accent:#2f6b3a;--accent-bg:#eaf3ec}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-slug="trepetanie-predserdij"]{--accent:#7cc98a;--accent-bg:#17301c}}
+:root[data-theme="dark"] [data-slug="trepetanie-predserdij"]{--accent:#7cc98a;--accent-bg:#17301c}
+[data-slug="feohromocitoma"]{--accent:#8a4650;--accent-bg:#faecee}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-slug="feohromocitoma"]{--accent:#e29aa1;--accent-bg:#392127}}
+:root[data-theme="dark"] [data-slug="feohromocitoma"]{--accent:#e29aa1;--accent-bg:#392127}
+[data-slug="fibrillyaciya-zheludochkov"]{--accent:#7b2946;--accent-bg:#f7eaf0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-slug="fibrillyaciya-zheludochkov"]{--accent:#e982aa;--accent-bg:#321b28}}
+:root[data-theme="dark"] [data-slug="fibrillyaciya-zheludochkov"]{--accent:#e982aa;--accent-bg:#321b28}
+[data-slug="hronicheskaya-serdechnaya-nedostatochnost"]{--accent:#8a4650;--accent-bg:#faecee}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-slug="hronicheskaya-serdechnaya-nedostatochnost"]{--accent:#e29aa1;--accent-bg:#392127}}
+:root[data-theme="dark"] [data-slug="hronicheskaya-serdechnaya-nedostatochnost"]{--accent:#e29aa1;--accent-bg:#392127}
+/* Сайт: общая оболочка поверх стилей разборов. Те же шрифты и токены, что у страниц тем;
+   сверху узкая панель с поиском, ниже один вид за раз. */
+:root{--bar:58px}
+@media (max-width:760px){:root{--bar:92px}}
+html{scroll-behavior:auto}
+body{padding-top:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+[id]{scroll-margin-top:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.bar{position:relative;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding-block:9px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand{font-weight:700;color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap}
+.bar-nav{display:flex;gap:4px;font-size:14px}
+.bar-nav a{color:var(--ink-2);text-decoration:none;padding:4px 10px;border-radius:6px;white-space:nowrap}
+.bar-nav a:hover{background:var(--note-bg)}
+.bar-nav a.on{background:var(--note-bg);color:var(--ink);font-weight:500}
+.search{margin-left:auto;flex:1 1 200px;max-width:320px;min-width:0}
+.search input{width:100%;font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg);color:var(--ink)}
+.search input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media (max-width:760px){.brand{display:none}.search{flex:1 1 100%;max-width:none;margin-left:0}.bar-nav{order:0;margin-inline:-10px 0}}
+@media (min-width:1080px){nav.toc{top:calc(env(safe-area-inset-top,0px) + 14px);max-height:calc(100vh - 28px)}}
+.wrap{padding-block:26px 90px}
+.home h1{margin-bottom:10px}
+.progress b{font-size:15px}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:22px 0 8px;max-width:780px}
+.howto a{display:grid;gap:2px;padding:12px 16px;border:1px solid var(--line-2);border-radius:10px;background:var(--paper);color:var(--ink);text-decoration:none;min-width:0}
+.howto a:hover{border-color:var(--accent)}
+.howto b{color:var(--accent)}
+.howto span{font-size:14px;color:var(--ink-2)}
+h2.grp{font-size:15px;line-height:1.4;font-weight:500;color:var(--ink-2);margin:32px 0 10px;max-width:780px}
+.tlist{display:grid;border-top:1px solid var(--line);max-width:780px}
+.trow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:2px 16px;padding:14px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.trow:hover .tt2{color:var(--accent)}
+.tq{grid-row:1 / span 3;font-family:var(--f-mono);font-size:12.5px;color:var(--accent);padding-top:3px}
+.tt2{font-size:18px;font-weight:600;line-height:1.3}
+.tl{font-size:14.5px;color:var(--ink-2);line-height:1.5}
+.tm{font-size:12.5px;color:var(--ink-3);margin-top:3px}
+@media (max-width:560px){.trow{grid-template-columns:minmax(0,1fr)}.tq{grid-row:auto}}
+.home .note{max-width:780px;margin-top:34px}
+.is-hidden{display:none!important}
+.filters button:disabled{opacity:.5}
+#chk-reset{border-style:dashed}
+.cards{display:grid;gap:14px;margin-top:20px;max-width:780px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 20px;min-width:0}
+.card[data-state="know"]{border-color:var(--ok-ink)}
+.card[data-state="repeat"]{border-color:var(--warn-ink)}
+.ck{font-family:var(--f-mono);font-size:12px;color:var(--accent);margin-bottom:6px}
+.cq{font-size:16.5px;line-height:1.5}
+.cq p:last-child{margin-bottom:8px}
+.ca{border-top:1px solid var(--line);margin-top:10px;padding-top:12px;font-size:15.5px;min-width:0}
+.oral-h{font-family:var(--f-mono);font-size:12.5px;color:var(--accent);margin-bottom:6px}
+.clink{font-size:14px;margin:10px 0 2px}
+.cb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cb button,#ask-send{font:inherit;font-size:14px;padding:5px 14px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg);color:var(--ink);cursor:pointer}
+.cb .reveal{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:500}
+.cb .mark[aria-pressed="true"][data-v="know"]{background:var(--ok-bg);color:var(--ok-ink);border-color:var(--ok-ink)}
+.cb .mark[aria-pressed="true"][data-v="repeat"]{background:var(--warn-bg);color:var(--warn-ink);border-color:var(--warn-ink)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.empty{color:var(--ink-2);margin-top:20px}
+.s-count{color:var(--ink-2);margin:6px 0 16px}
+.s-item{display:block;padding:12px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);max-width:780px}
+.s-item b{display:block;font-weight:600;line-height:1.35}
+.s-item:hover b{color:var(--accent)}
+.s-where{font-family:var(--f-mono);font-size:12px;color:var(--accent)}
+.s-snip{display:block;font-size:14px;color:var(--ink-2);line-height:1.5;margin-top:3px}
+mark{background:var(--warn-bg);color:var(--warn-ink);padding:0 2px;border-radius:3px}
+.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%{background:var(--accent-bg)}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){.flash{animation:none}}
+.ask-open{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;font:inherit;font-size:14px;font-weight:500;padding:9px 16px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+.ask{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:7;width:min(420px,calc(100vw - 32px));max-height:min(620px,calc(100vh - var(--bar) - 40px));display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line-2);border-radius:12px;box-shadow:0 10px 34px rgba(10,12,20,.22);padding:12px 14px}
+.ask[hidden]{display:none!important}
+.ask-h{display:flex;justify-content:space-between;align-items:center}
+.ask-h button{font:inherit;font-size:20px;line-height:1;width:30px;height:30px;border:0;background:transparent;color:var(--ink-2);cursor:pointer;border-radius:6px}
+.ask-ctx{font-size:12.5px;color:var(--ink-3);margin:2px 0 8px}
+.ask-log{flex:1 1 auto;overflow:auto;min-height:0;display:grid;gap:8px;align-content:start;font-size:14.5px;line-height:1.5;margin-bottom:8px}
+.ask-m{padding:8px 10px;border-radius:8px;background:var(--note-bg);overflow-wrap:anywhere;white-space:pre-wrap}
+.ask-m.me{background:var(--accent-bg)}
+.ask-m.err{background:var(--warn-bg);color:var(--warn-ink)}
+#ask-form{display:flex;gap:8px;align-items:flex-end}
+#ask-input{flex:1 1 auto;min-width:0;font:inherit;font-size:14.5px;padding:7px 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg);color:var(--ink);resize:vertical}
+
+/* Блоки темы: на главной под строкой темы и в начале оглавления */
+.blk-a{display:block;height:0}
+.tblock[hidden],.tocpart[hidden]{display:none}
+.tmain>.tblock>h2.qhead:first-child{margin-top:0}
+.hblocks{display:flex;flex-wrap:wrap;gap:6px;padding:0 4px 14px;border-bottom:1px solid var(--line)}
+.tlist .trow:has(+ .hblocks){border-bottom:0;padding-bottom:8px}
+.hblocks a{font-size:13.5px;line-height:1.3;padding:5px 10px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--paper)}
+.hblocks a:hover{border-color:var(--accent);color:var(--accent)}
+.blkbar{display:flex;flex-direction:column;gap:3px;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+nav.toc .blkbar a.blk{padding:6px 8px;border-radius:6px;color:var(--ink);font-weight:500;border-left:0;line-height:1.3}
+nav.toc .blkbar a.blk[aria-current="true"]{background:var(--accent);color:var(--paper)}
+@media (max-width:1079px){.blkbar{flex-direction:row;flex-wrap:wrap;gap:6px}
+nav.toc .blkbar a.blk{border:1px solid var(--line-2);border-radius:999px;padding:5px 10px;font-size:13.5px;font-weight:400}
+nav.toc .blkbar a.blk[aria-current="true"]{border-color:var(--accent)}}
+
+/* ================= Оформление 06.11.2026 =================
+   Идея: миллиметровка ЭКГ как материал темы, но только в шапке главной и на карте экзамена.
+   Остальное спокойный справочник: таблицы в рамке, выноски со значком, части темы как разделы книги. */
+:root{--grid:color-mix(in srgb,var(--c3) 7%,transparent);--grid-b:color-mix(in srgb,var(--c3) 14%,transparent)}
+.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.brand{display:inline-flex;align-items:center;gap:7px}
+.brand .ic{font-size:20px;color:var(--c3)}
+.rprog{height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;margin-bottom:-1px}
+.topic{--pad:0}
+
+/* Шапка главной */
+.hero{background-color:var(--paper);background-image:linear-gradient(var(--grid-b) 1px,transparent 1px),linear-gradient(90deg,var(--grid-b) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:50px 50px,50px 50px,10px 10px,10px 10px;border-bottom:1px solid var(--line)}
+.hero-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-block:30px 8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:980px){.hero-in{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;align-items:start;padding-top:40px}}
+.hero h1{font-size:clamp(34px,5vw,52px);margin:8px 0 12px}
+.hero .lead{font-size:17px}
+.hero .howto{margin:18px 0 0;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.howto a{box-shadow:none}
+.trace{display:block;width:100%;height:44px;margin-top:10px}
+.trace path{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round }
+
+/* Карта экзамена: каждый квадрат один вопрос перечня */
+.xmap{background:var(--paper);border:1px solid var(--line-2);border-radius:10px;padding:14px 16px 12px;min-width:0;font-variant-numeric:tabular-nums}
+.xhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-weight:600}
+.xtotal{font-weight:400;color:var(--ink-2);font-size:14px}
+.xtotal b{font-family:var(--f-mono);font-weight:500;color:var(--accent);font-size:17px}
+.xrow{display:grid;grid-template-columns:1.4em minmax(0,9.5em) minmax(0,1fr) 3.8em;gap:4px 8px;align-items:center;padding:5px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.25}
+.xn{font-family:var(--f-mono);color:var(--ink-3)}
+.xt{color:var(--ink-2)}
+.xcells{display:flex;flex-wrap:wrap;gap:2px}
+.xc{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--note-bg);box-shadow:inset 0 0 0 1px var(--line-2)}
+.xc.on{background:var(--accent);box-shadow:none}
+a.xc:hover{outline:2px solid var(--ink);outline-offset:1px}
+.xd{white-space:nowrap;text-align:right;font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
+.xd b{font-weight:500;color:var(--ink)}
+.xleg{display:flex;flex-wrap:wrap;gap:4px 16px;padding-top:9px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3)}
+.xleg span{display:inline-flex;align-items:center;gap:6px}
+@media (max-width:520px){.xrow{grid-template-columns:1.2em minmax(0,1fr) 3.4em}.xcells{grid-column:2 / -1;grid-row:2}}
+
+/* Список тем */
+.home.wrap{padding-top:8px}
+h2.grp{font-size:13px;font-family:var(--f-mono);font-weight:500;letter-spacing:.03em;color:var(--ink-3);margin:30px 0 4px;max-width:880px}
+.tlist{border-top:0;max-width:880px;gap:0}
+.tcard{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 16px;padding:18px 0;border-top:1px solid var(--line)}
+.ticon{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--accent-bg);color:var(--accent);font-size:28px}
+.ticon.big{width:58px;height:58px;font-size:34px;border-radius:14px}
+.tbody{display:grid;gap:8px;min-width:0}
+.trow{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;padding:0;border:0}
+.tq{grid-row:auto;padding:0;font-size:12px}
+.tt2{font-size:20px}
+.tl{font-size:15px;max-width:68ch}
+.tm{margin:0;font-size:12.5px}
+.hblocks{padding:0;border:0}
+.hblocks a{background:transparent;font-size:13px;padding:4px 10px}
+.foot{font-size:13px;color:var(--ink-3);margin:26px 0 0;padding-top:14px;border-top:1px solid var(--line);max-width:880px}
+@media (max-width:520px){.tcard{grid-template-columns:40px minmax(0,1fr);gap:0 12px}.ticon{width:40px;height:40px;font-size:24px;border-radius:10px}}
+
+/* Шапка темы */
+.thead{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.thead-t{min-width:0}
+.thead h1{margin:4px 0 0}
+.page{margin-top:18px}
+.tmain{max-width:860px}
+.tmain>.tblock>p,.tmain>.tblock>ul,.tmain>.tblock>ol{max-width:720px}
+@media (min-width:1080px){.page{grid-template-columns:236px minmax(0,1fr);gap:36px}}
+details.about{background:var(--note-bg);border-radius:10px;padding:0 16px;margin-bottom:6px;font-size:15px}
+details.about>summary{cursor:pointer;padding:11px 0;font-weight:500;color:var(--ink-2);list-style-position:inside}
+details.about[open]{padding-bottom:6px}
+details.about .note{background:var(--paper)}
+
+/* Части темы и заголовки */
+h2.qhead{border-top:0;padding-top:0;margin:44px 0 6px;font-size:clamp(25px,3.4vw,32px);line-height:1.15}
+.tmain>.tblock:not(:first-child)>h2.qhead:first-child{margin-top:18px}
+.ph{display:block;font-family:var(--f-mono);font-size:12.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+h2 .n{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 5px;margin-right:10px;border-radius:7px;background:var(--accent-bg);color:var(--accent);font-size:12.5px;vertical-align:3px}
+h3 .n{color:var(--accent)}
+.tmain h2:not(.qhead){margin-top:40px;scroll-margin-top:16px}
+
+/* Таблицы */
+.tbl{border:1px solid var(--line);border-radius:10px;background:var(--paper);margin:14px 0 20px}
+.tbl table{font-size:14px;line-height:1.5}
+.tbl th{background:var(--note-bg);font-family:var(--f-mono);font-weight:500;font-size:11.5px;letter-spacing:.02em;color:var(--ink-2);padding:9px 12px;border-bottom:1px solid var(--line-2);vertical-align:bottom}
+.tbl td{padding:9px 12px}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font-weight:500}
+.tbl tbody tr:hover{background:color-mix(in srgb,var(--accent-bg) 45%,transparent)}
+
+/* Выноски: у каждого вида свой значок */
+.note{position:relative;border-radius:10px;padding:13px 16px 13px 44px;line-height:1.55}
+.note::before{content:"";position:absolute;left:15px;top:15px;width:18px;height:18px;background:var(--ink-3);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5M12 8h.01'/%3E%3C/svg%3E")}
+.note .h{font-size:13.5px}
+.note.kr::before{background:var(--kr-ink);--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h11l3 3v13H5z'/%3E%3Cpath d='M9 10h6M9 14h6'/%3E%3C/svg%3E")}
+.note.warn::before{background:var(--warn-ink);--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 2.5 20h19z'/%3E%3Cpath d='M12 10v4.5M12 17.5h.01'/%3E%3C/svg%3E")}
+.note.warn .h{color:var(--warn-ink)}
+.note.kr .h{color:var(--kr-ink)}
+.note.ex::before{background:var(--accent);--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8l9-4 9 4-9 4z'/%3E%3Cpath d='M7 10.5V16c3 2 7 2 10 0v-5.5'/%3E%3C/svg%3E")}
+.note.ex .h{color:var(--accent)}
+details.about .note{padding-left:44px}
+
+/* Билет и устный ответ */
+.qcard{border:1px dashed var(--line-2);background:var(--paper);border-radius:12px}
+.qcard .qn{font-size:12px}
+.qcard .qw{font-size:17.5px;font-weight:500;margin-bottom:2px;line-height:1.4}
+.oral{padding:15px 18px;border-radius:12px}
+.oral ol{list-style:none;padding:0;counter-reset:oral;display:grid;gap:8px;margin:8px 0 0}
+.oral li{counter-increment:oral;display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;margin:0;align-items:start}
+.oral li::before{content:counter(oral);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--paper);font-family:var(--f-mono);font-size:12px}
+.ca .oral-h+ol{list-style:none;padding:0;counter-reset:oral;display:grid;gap:7px}
+.ca .oral-h+ol li{counter-increment:oral;display:grid;grid-template-columns:22px minmax(0,1fr);gap:9px;margin:0}
+.ca .oral-h+ol li::before{content:counter(oral);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent-bg);color:var(--accent);font-family:var(--f-mono);font-size:11.5px}
+
+/* Схемы: на телефоне прокручиваются внутри рамки, чтобы подписи оставались читаемыми */
+figure{border-radius:12px;padding:16px 16px 12px;margin:18px 0 22px}
+figure svg{max-width:760px;margin-inline:auto}
+figcaption{font-size:13px;line-height:1.5;color:var(--ink-2);margin-top:10px;max-width:760px}
+@media (max-width:640px){figure{overflow-x:auto;padding:12px}figure svg{width:640px;max-width:none}figcaption{position:sticky;left:0;width:calc(100vw - 58px)}}
+
+/* Следующий блок */
+.blknext{display:grid;gap:1px;margin:30px 0 8px;padding:12px 16px;border:1px solid var(--line-2);border-radius:10px;background:var(--paper);color:var(--ink);text-decoration:none;font-weight:600;max-width:440px}
+.blknext span{font-family:var(--f-mono);font-size:11.5px;font-weight:400;color:var(--ink-3)}
+.blknext:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Самопроверка */
+.chkbar{display:flex;gap:2px;height:7px;max-width:780px;margin-top:10px;border-radius:4px;background:var(--note-bg);overflow:hidden}
+.chkbar i{display:block;width:0;transition:width .2s}
+#chk-k{background:var(--ok-ink)}
+#chk-r{background:var(--warn-ink)}
+.card{border-radius:12px}
+
+/* Список сокращений не должен распирать страницу на телефоне */
+dl.abbr dt,dl.abbr dd{min-width:0;overflow-wrap:anywhere}
+@media (max-width:640px){dl.abbr{display:block}dl.abbr dd{margin:0 0 8px}}
+.tmain p,.tmain li{overflow-wrap:anywhere}
+/* Игра «Приём у терапевта»: встроенное окно на всю ширину, высоту сообщает сама игра */
+#game{background:#12171b}
+.game-frame{display:block;width:100%;height:1100px;border:0;background:#12171b}
+
+/* Липкая шапка таблиц: копия шапки у верхнего края экрана (или под панелью, пока она видна), см. конец site.js.
+   Сама панель сайта с 11.11.2026 не закреплена: уезжает вверх вместе со страницей. */
+.tbl.thfloat{position:fixed;z-index:5;margin:0;overflow:hidden;pointer-events:none;border-radius:0 0 8px 8px;border-top:0;box-shadow:0 3px 10px rgba(10,12,20,.12)}
+.tbl.thfloat[hidden]{display:none}
+.tbl.thfloat table{margin:0}
+.tbl.thfloat th{border-bottom:1px solid var(--line-2)}
+@media print{.tbl.thfloat{display:none!important}}
+
+/* Кнопка «Наверх»: круглая, справа внизу; место по высоте выставляет site.js */
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:16px;z-index:6;display:grid;place-items:center;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid var(--line-2);background:var(--paper);color:var(--ink);cursor:pointer;box-shadow:0 3px 12px rgba(10,12,20,.16)}
+.totop[hidden]{display:none}
+.totop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.totop:hover{border-color:var(--accent);color:var(--accent)}
+.totop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media print{.totop{display:none!important}}
+
+/* Скачать конспект темы в Word (12.11.2026): ссылка на github/files/<slug>.docx, в Claude — через downloads, см. site.js */
+.dlrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:4px 0 16px}
+.dl{display:inline-flex;align-items:center;gap:8px;padding:8px 16px 8px 13px;border-radius:999px;border:1.5px solid var(--accent);color:var(--accent);background:var(--paper);font-size:14.5px;font-weight:600;text-decoration:none;cursor:pointer}
+.dl:hover{background:var(--accent);color:var(--paper)}
+.dl svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dl[aria-busy="true"]{opacity:.6;pointer-events:none}
+.dl-note{font-size:13px;color:var(--ink-3)}
+@media print{.dlrow{display:none}}
+
+/* ================= Оформление «Сакура», 19.11.2026 =================
+   Шапка — весенний пейзаж (разметка в оформление.py, лепестки и режимы в сакура.js).
+   Ниже — тёплая бумажная палитра всего сайта, заголовки шрифтом Lora, карточки с мягкой тенью.
+   Цвета темы (акцент) у каждой темы свои и задаются в build_css, здесь не трогаются. */
+
+:root{
+  --bg:#fcf8f6; --paper:#fffdfc; --ink:#2b2330; --ink-2:#5d5462; --ink-3:#8c8390; --line:#efe6e7; --line-2:#e0d3d6;
+  --note-bg:#f8f0f1; --accent:#b2416f; --accent-bg:#fcebf2;
+  --f-head:"Lora",Georgia,"Times New Roman",serif;
+  --shadow:0 1px 2px rgba(80,40,55,.05),0 10px 28px -14px rgba(120,60,85,.22);
+  /* небо и пейзаж: день */
+  --sky1:#bcdcf0; --sky2:#e3eff4; --sky3:#fde3d6; --sun:#fff4d2; --sun-glow:rgba(255,226,160,.55); --cloud:rgba(255,255,255,.85);
+  --far1:#cad7e6; --far2:#aec0d6; --ridge:#8ea4c2; --pulse:#e4517e;
+  --grove:#7fae74; --hill:#9fcb8c; --hill2:#8dbc80; --road:#ddd5c6; --meadow:#b9dd9d; --meadow2:#acd590; --trail:#efdfc2; --tuft:#86b872;
+  --fl1:#ffffff; --fl2:#f5b9cf; --fl3:#ffe07c;
+  --wall:#ecd6b2; --wall-s:#d6bb93; --roof:#a2503f; --roof2:#8a4235; --chim:#8b5a49; --win:#bfe1f2; --frame:#ffffff; --door:#7b5338;
+  --sign:#ffffff; --cross:#d7354f; --smoke:#ffffff; --fence:#c9a77f; --ytree:#6fa564; --trunk-s:#7a5844;
+  --car:#ffffff; --car-g:#9ccbe6; --car-s:#d7354f; --car-l:#ffd56a; --wheel:#38323a;
+  --coat:#4b6c99; --scarf:#e2678f; --skin:#f1c8a7; --hair:#4b3427; --leg:#3b3442; --dog:#b88051; --dog-e:#8b5a37; --leash:#c13f62;
+  --bark:#5b3b3e; --b1:#fbd7e4; --b2:#f5b5cc; --b3:#e892b4; --b4:#fde3ed; --fw:#fff0f5; --core:#de6f96;
+  --petal1:#f7c3d5; --petal2:#f2a6c1; --petal3:#fbdde8; --petal4:#ea8db1;
+  --title:#3a2340; --title-glow:0 0 18px rgba(255,255,255,.95),0 0 40px rgba(255,255,255,.7);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15131a; --paper:#1e1a23; --ink:#f0e9f1; --ink-2:#c3b8c6; --ink-3:#958a99; --line:#2e2834; --line-2:#3e3645;
+  --note-bg:#241f2a; --accent:#f08db6; --accent-bg:#3b2130;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 30px -14px rgba(0,0,0,.6);
+  --sky1:#10152d; --sky2:#28284a; --sky3:#583a5a; --sun:#f3ecd6; --sun-glow:rgba(243,236,214,.22); --cloud:rgba(150,150,190,.18);
+  --far1:#262c4a; --far2:#2f3759; --ridge:#7083b8; --pulse:#ff7ba6;
+  --grove:#183129; --hill:#1f3b35; --hill2:#1b332f; --road:#3a3944; --meadow:#25463a; --meadow2:#214036; --trail:#4a4450; --tuft:#2f5646;
+  --fl1:#cfd2e6; --fl2:#c48aa6; --fl3:#c9b46a;
+  --wall:#5d4c40; --wall-s:#4b3d33; --roof:#5c2e2b; --roof2:#4b2523; --chim:#4a3631; --win:#ffd27a; --frame:#a8977f; --door:#3a2a21;
+  --sign:#d9d3cc; --cross:#c2394f; --smoke:#8e8aa3; --fence:#5d4c3d; --ytree:#1f3d30; --trunk-s:#3d2c25;
+  --car:#c9cdd8; --car-g:#ffe7a0; --car-s:#b8394f; --car-l:#ffe08a; --wheel:#17151a;
+  --coat:#6c87b2; --scarf:#d16b8f; --skin:#d6a98a; --hair:#2c211b; --leg:#26222c; --dog:#8a6243; --dog-e:#5e3f2a; --leash:#c45373;
+  --bark:#3a2629; --b1:#d58aa9; --b2:#c2739a; --b3:#9f5680; --b4:#e7a9c2; --fw:#f1c6d7; --core:#8c3a60;
+  --petal1:#efb1c9; --petal2:#de96b5; --petal3:#f5cbdb; --petal4:#cf7ea2;
+  --title:#fbeef4; --title-glow:0 0 18px rgba(16,18,40,.9),0 0 40px rgba(16,18,40,.7);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15131a; --paper:#1e1a23; --ink:#f0e9f1; --ink-2:#c3b8c6; --ink-3:#958a99; --line:#2e2834; --line-2:#3e3645;
+  --note-bg:#241f2a; --accent:#f08db6; --accent-bg:#3b2130;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 30px -14px rgba(0,0,0,.6);
+  --sky1:#10152d; --sky2:#28284a; --sky3:#583a5a; --sun:#f3ecd6; --sun-glow:rgba(243,236,214,.22); --cloud:rgba(150,150,190,.18);
+  --far1:#262c4a; --far2:#2f3759; --ridge:#7083b8; --pulse:#ff7ba6;
+  --grove:#183129; --hill:#1f3b35; --hill2:#1b332f; --road:#3a3944; --meadow:#25463a; --meadow2:#214036; --trail:#4a4450; --tuft:#2f5646;
+  --fl1:#cfd2e6; --fl2:#c48aa6; --fl3:#c9b46a;
+  --wall:#5d4c40; --wall-s:#4b3d33; --roof:#5c2e2b; --roof2:#4b2523; --chim:#4a3631; --win:#ffd27a; --frame:#a8977f; --door:#3a2a21;
+  --sign:#d9d3cc; --cross:#c2394f; --smoke:#8e8aa3; --fence:#5d4c3d; --ytree:#1f3d30; --trunk-s:#3d2c25;
+  --car:#c9cdd8; --car-g:#ffe7a0; --car-s:#b8394f; --car-l:#ffe08a; --wheel:#17151a;
+  --coat:#6c87b2; --scarf:#d16b8f; --skin:#d6a98a; --hair:#2c211b; --leg:#26222c; --dog:#8a6243; --dog-e:#5e3f2a; --leash:#c45373;
+  --bark:#3a2629; --b1:#d58aa9; --b2:#c2739a; --b3:#9f5680; --b4:#e7a9c2; --fw:#f1c6d7; --core:#8c3a60;
+  --petal1:#efb1c9; --petal2:#de96b5; --petal3:#f5cbdb; --petal4:#cf7ea2;
+  --title:#fbeef4; --title-glow:0 0 18px rgba(16,18,40,.9),0 0 40px rgba(16,18,40,.7);
+  color-scheme:dark}
+body{background:var(--bg)}
+body::before{background:var(--sky1)}
+
+/* ---------- Шапка ---------- */
+.masthead{--sh:380px;position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 45%,var(--sky3) 78%,var(--sky3) 100%)}
+.masthead.slim{--sh:132px}
+@media (max-width:760px){.masthead{--sh:250px}.masthead.slim{--sh:86px}}
+.masthead .bar{z-index:5;background:color-mix(in srgb,var(--paper) 55%,transparent);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);border-bottom:1px solid color-mix(in srgb,var(--paper) 50%,transparent)}
+.brand .ic{fill:var(--accent);stroke:none;color:var(--accent)}
+.bar-nav a:hover,.bar-nav a.on{background:color-mix(in srgb,var(--paper) 75%,transparent)}
+.search input{background:color-mix(in srgb,var(--paper) 80%,transparent);border-color:color-mix(in srgb,var(--line-2) 80%,transparent);border-radius:999px;padding-inline:16px}
+.scene{position:relative;height:var(--sh);transition:height .35s ease}
+.land{position:absolute;left:50%;bottom:0;width:max(100%,calc(var(--sh) * 4));height:auto;transform:translateX(-50%);display:block}
+.masthead.slim .land{width:max(100%,600px)}
+.tree{position:absolute;left:0;bottom:0;height:min(calc(var(--sh) + 46px),40vw);width:auto;overflow:visible;z-index:2}
+@media (max-width:760px){.tree{height:calc(var(--sh) * .92)}}
+.masthead.slim .tree{height:250px;bottom:auto;top:-62px}
+@media (max-width:760px){.masthead.slim .tree{height:190px;top:-52px}}
+.petals{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.sun{position:absolute;left:46%;top:12%;width:58px;height:58px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 14px var(--sun-glow),0 0 60px 26px var(--sun-glow)}
+.masthead.slim .sun{display:none}
+@media (max-width:760px){.sun{left:auto;right:12%;top:10%;width:42px;height:42px}}
+.cloud{position:absolute;height:22px;border-radius:999px;background:var(--cloud);animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;bottom:6px;border-radius:50%;background:inherit}
+.cloud::before{left:18%;width:44%;aspect-ratio:1}
+.cloud::after{left:48%;width:32%;aspect-ratio:1}
+.cloud.c1{top:18%;width:130px;animation-duration:150s;animation-delay:-40s}
+.cloud.c2{top:34%;width:90px;animation-duration:190s;animation-delay:-120s;opacity:.8}
+.cloud.c3{top:8%;width:160px;animation-duration:230s;animation-delay:-10s;opacity:.7}
+.masthead.slim .cloud{display:none}
+@keyframes drift{from{left:-180px}to{left:105%}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .scene::before{content:"";position:absolute;inset:0;opacity:.8;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 27% 8%,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 58% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 71% 9%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 83% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 93% 14%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 38% 32%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 65% 40%,#fff 50%,transparent 51%)}}
+:root[data-theme="dark"] .scene::before{content:"";position:absolute;inset:0;opacity:.8;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 27% 8%,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 58% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 71% 9%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 83% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 93% 14%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 38% 32%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 65% 40%,#fff 50%,transparent 51%)}
+
+/* пейзаж */
+.land .far1{fill:var(--far1)} .land .far2{fill:var(--far2)}
+.land .ridge{fill:none;stroke:var(--ridge);stroke-width:1.4;stroke-linejoin:round;opacity:.8}
+.land .pulse{fill:none;stroke:var(--pulse);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:34 1400;stroke-dashoffset:40;filter:drop-shadow(0 0 4px var(--pulse));animation:beat 9s linear infinite}
+@keyframes beat{from{stroke-dashoffset:40}to{stroke-dashoffset:-1000}}
+.land .grove ellipse{fill:var(--grove)} .land .hill{fill:var(--hill)} .land .hill2{fill:var(--hill2)}
+.land .road{fill:none;stroke:var(--road);stroke-width:9}
+.land .meadow{fill:var(--meadow)} .land .meadow2{fill:var(--meadow2)} .land .trail{fill:var(--trail)}
+.land .tufts path{stroke:var(--tuft);stroke-width:1.3;stroke-linecap:round;fill:none}
+.land .fl1{fill:var(--fl1)} .land .fl2{fill:var(--fl2)} .land .fl3{fill:var(--fl3)}
+.land .ytree circle{fill:var(--ytree)} .land .trunk-s{fill:var(--trunk-s)}
+.land .wall{fill:var(--wall)} .land .wall-s{fill:var(--wall-s)} .land .roof{fill:var(--roof)} .land .roof2{fill:var(--roof2)}
+.land .chim{fill:var(--chim)} .land .win{fill:var(--win)} .land .frame{stroke:var(--frame);stroke-width:2;fill:none}
+.land .door{fill:var(--door)} .land .knob{fill:var(--frame)} .land .step{fill:var(--wall-s)}
+.land .sign{fill:var(--sign)} .land .cross{fill:var(--cross)}
+.land .fence path{stroke:var(--fence);stroke-width:2;stroke-linecap:round;fill:none}
+.land .puff{fill:var(--smoke);opacity:0;transform-box:fill-box;transform-origin:center;animation:smoke 7s ease-out infinite}
+.land .puff.p2{animation-delay:-2.3s} .land .puff.p3{animation-delay:-4.6s}
+@keyframes smoke{0%{transform:translate(0,0) scale(.5);opacity:0}15%{opacity:.6}100%{transform:translate(22px,-46px) scale(1.9);opacity:0}}
+.land .car{animation:drive 38s linear infinite}
+.land .car-b{fill:var(--car)} .land .car-g{fill:var(--car-g)} .land .car-s{fill:var(--car-s)} .land .car-l{fill:var(--car-l)} .land .wheel{fill:var(--wheel)}
+@keyframes drive{0%{transform:translateX(1700px)}60%{transform:translateX(-120px)}100%{transform:translateX(-120px)}}
+.land .walker{animation:stroll 95s linear infinite;animation-delay:-38s}
+@keyframes stroll{from{transform:translateX(-90px)}to{transform:translateX(1700px)}}
+.land .coat{fill:var(--coat)} .land .scarf{fill:var(--scarf)} .land .skin{fill:var(--skin)} .land .hair{fill:var(--hair)}
+.land .leg,.land .arm{stroke:var(--leg);stroke-width:3;stroke-linecap:round}
+.land .arm{stroke:var(--coat)}
+.land .leash{fill:none;stroke:var(--leash);stroke-width:1.1}
+.land .dog-b{fill:var(--dog)} .land .dog-e{fill:var(--dog-e)}
+.land .dlg{stroke:var(--dog-e);stroke-width:2.2;stroke-linecap:round}
+.land .tail{fill:none;stroke:var(--dog);stroke-width:2;stroke-linecap:round;transform-box:fill-box;transform-origin:100% 100%;animation:wag .35s ease-in-out infinite alternate}
+.land .lg,.land .dlg{transform-box:fill-box;transform-origin:50% 0;animation:swing .55s ease-in-out infinite alternate}
+.land .lg.b,.land .dlg.b{animation-direction:alternate-reverse}
+.land .dlg{animation-duration:.3s}
+.land .bob{animation:bob .55s ease-in-out infinite alternate}
+.land .bob.d{animation-duration:.3s}
+@keyframes swing{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-1px)}}
+@keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+
+/* сакура */
+.tree .br{fill:none;stroke:var(--bark);stroke-linecap:round}
+.tree .tw{fill:none;stroke:var(--bark);stroke-width:2.4;stroke-linecap:round}
+.tree .root{fill:var(--bark)}
+.tree .b1{fill:var(--b1)} .tree .b2{fill:var(--b2)} .tree .b3{fill:var(--b3)} .tree .b4{fill:var(--b4)}
+.tree .shade{opacity:.9}
+.tree .fw ellipse{fill:var(--fw)} .tree .core{fill:var(--core)}
+.tree .crown{transform-box:view-box;transform-origin:110px 446px;animation:sway 9s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-.6deg)}to{transform:rotate(.7deg)}}
+
+/* название на небе */
+.scene-title{position:absolute;z-index:4;top:calc(var(--bar) + 44px);right:max(24px,5vw);width:min(560px,46%);text-align:right;color:var(--title)}
+.scene-title .eyebrow{color:var(--title);opacity:.75;text-shadow:var(--title-glow)}
+.scene-title h1{font-family:var(--f-head);font-weight:700;font-size:clamp(38px,4.6vw,60px);line-height:1.04;margin:10px 0 10px;letter-spacing:-.01em;color:var(--title);text-shadow:var(--title-glow)}
+.motto{font-family:var(--f-head);font-style:italic;font-weight:500;font-size:clamp(17px,1.7vw,22px);margin:0;color:var(--title);text-shadow:var(--title-glow)}
+.motto::before,.motto::after{content:"❀";font-style:normal;color:var(--accent);margin:0 .45em;font-size:.8em;vertical-align:.08em}
+.masthead.slim .scene-title{display:none}
+@media (max-width:760px){
+  .scene-title{position:relative;top:auto;right:auto;width:auto;text-align:left;background:var(--bg);padding:20px 16px 4px;padding-left:max(16px,env(safe-area-inset-left,0px))}
+  .scene-title .eyebrow,.scene-title h1,.motto{color:var(--ink);text-shadow:none}
+  .scene-title h1{font-size:34px;margin:8px 0}
+  .motto::before{display:none}
+}
+
+/* пауза анимации */
+.scene-pause{position:absolute;z-index:4;right:max(12px,env(safe-area-inset-right,0px));bottom:12px;display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid color-mix(in srgb,var(--paper) 60%,transparent);background:color-mix(in srgb,var(--paper) 60%,transparent);color:var(--ink);cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.scene-pause svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.scene-pause .i-play{display:none;fill:currentColor;stroke-width:1.5}
+.masthead.paused .scene-pause .i-pause{display:none}
+.masthead.paused .scene-pause .i-play{display:block}
+.scene-pause:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:760px){.masthead:not(.slim) .scene-pause{bottom:auto;top:calc(var(--bar) + var(--sh) - 46px)}}
+.masthead.paused .scene *,.masthead.paused .scene *::before,.masthead.paused .scene *::after{animation-play-state:paused!important}
+@media print{.masthead .scene,.petals,.scene-pause{display:none}}
+
+/* ---------- Главная: под шапкой ---------- */
+.intro-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-block:28px 6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:980px){.intro-in{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;align-items:start;padding-top:34px}}
+@media (max-width:760px){.intro-in{padding-top:10px}}
+.intro .lead{font-size:17px;line-height:1.6}
+.intro .howto{margin:18px 0 0;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.howto a{border-radius:16px;border-color:var(--line);box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.howto a:hover{transform:translateY(-2px)}
+.xmap{border-radius:18px;border-color:var(--line);box-shadow:var(--shadow);padding:16px 18px 14px}
+.xhead{font-family:var(--f-head);font-size:18px}
+.xc{border-radius:4px}
+
+h1,h2.qhead,.thead h1,.tt2,h2.grp{font-family:var(--f-head)}
+h1{letter-spacing:-.005em}
+h2.grp{font-size:21px;font-weight:600;letter-spacing:0;color:var(--ink);margin:34px 0 12px;display:flex;align-items:center;gap:10px}
+h2.grp::before{content:"";width:18px;height:18px;flex:none;background:var(--accent);-webkit-mask:var(--fl) center/contain no-repeat;mask:var(--fl) center/contain no-repeat;--fl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23000'%3E%3Cpath id='p' d='M12 10.2c-1.4-2.6-1.6-5.2 0-7.2l.9 1.4.9-1.3c1 2.3.3 4.7-1.8 7.1z'/%3E%3Cuse href='%23p' transform='rotate(72 12 12)'/%3E%3Cuse href='%23p' transform='rotate(144 12 12)'/%3E%3Cuse href='%23p' transform='rotate(216 12 12)'/%3E%3Cuse href='%23p' transform='rotate(288 12 12)'/%3E%3C/g%3E%3C/svg%3E")}
+.tlist{gap:14px}
+.tcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow)}
+.tcard:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.tt2{font-size:22px;font-weight:600}
+.ticon{border-radius:14px}
+.hblocks a{border-radius:999px}
+.foot{border-top-color:var(--line)}
+
+/* ---------- Страницы тем и остальные разделы ---------- */
+.thead h1{font-weight:700}
+h2.qhead{font-weight:600}
+.tbl{border-radius:14px}
+.note{border-radius:14px}
+figure{border-radius:16px}
+.card{border-radius:16px;box-shadow:var(--shadow)}
+.blknext,.dl,.cb button,#ask-send,.filters button{border-radius:999px}
+.blknext{border-radius:14px}
+details.about{border-radius:14px}
+.totop{box-shadow:var(--shadow)}
+@media (min-width:1080px){nav.toc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 12px;box-shadow:var(--shadow)}}
+
+/* Строка связи внизу каждой страницы (19.11.2026) */
+.site-foot{border-top:1px solid var(--line)}
+.site-foot-in{max-width:1180px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));font-size:13px;line-height:1.5;color:var(--ink-3)}
+@media (max-width:760px){.site-foot-in{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}}
+.site-foot a{color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:2px}
+.site-foot a:hover{color:var(--accent);text-decoration-color:currentColor}
+.wrap{padding-bottom:40px}
+@media print{.site-foot{display:none}}
+
+/* 20.11.2026: пункты «каркаса ответа» (в темах и в «Проверить себя») — без сетки. Раньше метка источника
+   становилась отдельной ячейкой сетки и попадала в узкую колонку номера — текст вставал столбиком. */
+.oral li,.ca .oral-h+ol li{display:flow-root;position:relative;padding-left:34px;min-height:24px}
+.ca .oral-h+ol li{padding-left:31px;min-height:22px}
+.oral li::before,.ca .oral-h+ol li::before{position:absolute;left:0;top:0}
+.oral li .tag,.ca .oral-h+ol li .tag{white-space:nowrap}
+.oral li .tag.end,.ca .oral-h+ol li .tag.end{float:right;margin:4px 0 0 10px;opacity:.9}
+
+</style><style>
+.ns-content{max-width:820px;margin-inline:auto}.ns-content .ns-study{display:grid;gap:.75rem;margin:1rem 0}.ns-content .ns-study-row{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;gap:.75rem;align-items:center}.ns-content .ns-study-track{height:1rem;background:var(--note-bg);border-radius:4px}.ns-content .ns-study-track i{display:block;height:100%;background:var(--c1);border-radius:4px}.ns-content .ns-study-row:nth-child(2) i{background:var(--c2)}
+.ns-content{--font-size-base:16px;--foreground:var(--ink);--background:var(--paper);--muted-foreground:var(--ink-2);--viz-series-1:var(--c1);--viz-series-2:var(--c2);--viz-series-3:var(--c5);--viz-series-4:var(--c3);color:var(--ink);min-width:0}
+.ns-content section{margin:2.5rem 0;scroll-margin-top:100px}.ns-content h2{font-size:1.6rem;margin:0 0 1rem}.ns-content h3{font-size:1.15rem;margin:1.8rem 0 .6rem}.ns-content p,.ns-content li{font-size:1rem;line-height:1.7}.ns-content p{margin:.8rem 0}.ns-content .ns-caption{font-size:.875rem;color:var(--ink-2)}
+.ns-content .ns-flow{list-style:decimal;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.5rem;padding:1.2rem 1.4rem;background:var(--accent-bg);border-radius:12px}.ns-content .ns-flow li{padding-left:.2rem}.ns-content .ns-table{overflow-x:auto;margin:1.2rem 0}.ns-content table{border-collapse:collapse;width:100%;min-width:450px;font-size:.94rem}.ns-content th,.ns-content td{text-align:left;vertical-align:top;padding:.7rem;border-bottom:1px solid var(--line)}.ns-content th{background:var(--note-bg)}
+.ns-content details{border:1px solid var(--line);padding:.9rem 1rem;margin:.65rem 0;border-radius:10px}.ns-content summary{cursor:pointer;font-weight:600;line-height:1.6}.ns-content button{font:inherit;padding:.55rem .85rem;border:1px solid var(--line-2);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer;white-space:normal}.ns-content button[aria-pressed=true]{background:var(--accent);color:var(--paper)}.ns-content .viz-controls{display:flex;gap:.5rem;flex-wrap:wrap}.ns-content .text-muted{color:var(--ink-2)}.ns-content .text-small{font-size:.875rem}.ns-content .ns-source{overflow-wrap:anywhere}.ns-content .ns-transport-labels{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;gap:1rem}.ns-content .ns-transport svg{width:100%;display:block;max-height:130px}.ns-content .ns-transport{padding:1.2rem 0}.ns-content .ns-subnav{display:flex;gap:.5rem;flex-wrap:wrap}.ns-content .ns-subnav a{border:1px solid var(--line);border-radius:8px;padding:.35rem .6rem;text-decoration:none}
+@media(max-width:500px){.ns-content .ns-transport-labels{font-size:.875rem;gap:.4rem}.ns-content .ns-flow{grid-template-columns:1fr;padding-left:1.8rem}}
+</style></head><body><div class="wrap"><h1>Нефротический синдром</h1><p class="lead">Вопросы 4.5 и 4.6 · Госпитальная терапия</p><main class="ns-content tmain"><nav class="ns-subnav" aria-label="Разделы темы"><a href="#nefroticheskij-sindrom-norma">Фильтр и нормальное образование мочи</a><a href="#nefroticheskij-sindrom-q45">Определение и клинические проявления</a><a href="#nefroticheskij-sindrom-causes">Причины и роль морфологии</a><a href="#nefroticheskij-sindrom-edema">Отёки при разном наполнении сосудов</a><a href="#nefroticheskij-sindrom-diagnosis">Диагностический маршрут и дифференциальный диагноз</a><a href="#nefroticheskij-sindrom-complications">Осложнения и признаки ухудшения</a><a href="#nefroticheskij-sindrom-q46">Лечение и профилактика осложнений</a><a href="#nefroticheskij-sindrom-exam">Экзамен самопроверка и источники</a></nav><section id="nefroticheskij-sindrom-norma"><h2>Фильтр и нормальное образование мочи</h2>
+<p>Нефротический синдром (НС) возникает при увеличении потерь белка через клубочковый фильтр. Для понимания нужно различать движение крови по капиллярам и фильтрацию плазмы в пространство капсулы Боумена. Вся кровь в мочу не переходит.</p>
+<p>Фильтрационный барьер включает фенестрированный эндотелий с гликокаликсом, базальную мембрану и щелевые диафрагмы между ножками подоцитов. Его избирательность определяется совместной работой этих структур. Объяснение «альбумин удерживается только отрицательным зарядом» чрезмерно упрощает механизм.</p>
+<ol class="ns-flow"><li>Плазма в клубочковом капилляре</li><li>Избирательная фильтрация</li><li>Реабсорбция части белка проксимальными канальцами</li><li>Небольшая конечная экскреция белка</li></ol>
+<div class="ns-transport" data-barrier>
+ <div class="ns-transport-labels"><b>Кровь</b><b>Клубочковый фильтр</b><b>Канальцевая жидкость</b></div>
+ <svg viewBox="0 0 600 100" role="img" aria-label="Условная схема прохождения белка через повреждённый клубочковый фильтр">
+ <path d="M285 8V92M300 8V92M315 8V92" stroke="var(--ink-2)" stroke-width="2"/>
+ <circle cx="75" cy="50" r="12" fill="var(--c2)" data-protein/>
+ <path d="M350 50H540M530 40L540 50L530 60" fill="none" stroke="var(--c2)" stroke-width="2"/>
+ </svg>
+ <button type="button" data-barrier-play>Показать потерю белка</button>
+ <p class="ns-caption">Круг обозначает белок. Схема без масштаба: при повреждении барьера растёт поступление белка в фильтрат.</p>
+</div>
+<p>Проксимальные канальцы не могут компенсировать неограниченную белковую нагрузку. Альбумин появляется в конечной моче; его концентрация в плазме зависит от величины потерь, синтеза, катаболизма, воспаления и распределения между жидкостными пространствами.</p>
+<p class="ns-caption">Фундамент: Тареева, 2000, гл. 7, PDF-с. 146–148. Campbell–Walsh–Wein Urology, 12-е изд., гл. 86, PDF-с. 8837–8840 — физиология фильтрации. Иллюстрация авторская.</p>
+</section><section id="nefroticheskij-sindrom-q45"><h2>Определение и клинические проявления</h2>
+<p><b>Ядро синдрома — выраженная протеинурия и гипоальбуминемия.</b> Отёки, гиперлипидемия и липидурия типичны, но выражены неодинаково. Сохранная фильтрационная функция не исключает тяжёлую потерю белка.</p>
+<div class="ns-table"><table><thead><tr><th>Источник</th><th>Белок в моче</th><th>Альбумин крови</th></tr></thead><tbody><tr><td>ИГМУ, 2025, PDF-с. 17</td><td>Более 3 г/сут</td><td>Менее 32 г/л</td></tr><tr><td>КР Минздрава России 816_1, раздел «Термины и определения»</td><td>≥3,5 г/сут/1,73 м²</td><td>Менее 30 г/л</td></tr><tr><td>KDIGO, 2021, взрослые</td><td>Нефротический диапазон — более 3,5 г/сут</td><td>Гипоальбуминемия; критерий уточняют в контексте болезни</td></tr></tbody></table></div>
+<p>Различие порогов здесь касается не только международных рекомендаций: российские рекомендации также используют более строгий порог, чем кафедральная шпаргалка. В устном ответе нужно назвать источник критерия. Суточную экскрецию и величину, индексированную на площадь поверхности тела, не следует смешивать.</p>
+<ol class="ns-flow"><li>Протеинурия нефротического диапазона</li><li>Проверить альбумин крови</li><li>Гипоальбуминемия подтверждает полноту синдрома</li><li>Установить причину</li></ol>
+<p>Изолированная протеинурия нефротического диапазона без гипоальбуминемии встречается, например, при некоторых адаптивных формах клубочкового поражения. Нельзя автоматически приравнивать её к полному НС. Отёки могут начинаться с век и зависимых участков, затем становиться генерализованными — вплоть до анасарки и полостных выпотов. Локализация отёков сама по себе не устанавливает диагноз.</p>
+<p>Нефротический и нефритический синдромы могут сочетаться. Преобладание альбуминурии с низким альбумином характерно для первого; активный мочевой осадок, эритроцитарные цилиндры, гипертензия и быстрое ухудшение функции заставляют искать нефритический компонент.</p>
+<p class="ns-caption">Источник критерия РФ: <a class="ns-source" href="https://cr.minzdrav.gov.ru/preview-cr/816_1" target="_blank" rel="noopener">КР 816_1</a>; международное определение: <a class="ns-source" href="https://kdigo.org/wp-content/uploads/2021/10/KDIGO-2021-Guideline-for-the-Management-of-Glomerular-Diseases.pdf" target="_blank" rel="noopener">KDIGO, 2021, рис. 4</a>.</p>
+</section><section id="nefroticheskij-sindrom-causes"><h2>Причины и роль морфологии</h2>
+<p>НС — синдром, а не единая болезнь. Подоцитарное повреждение не обязательно сопровождается воспалением клубочка; поэтому весь спектр причин нельзя объединять словом «гломерулонефрит».</p>
+<div class="ns-table"><table><thead><tr><th>Причина</th><th>Клиническая подсказка</th><th>Что меняется в тактике</th></tr></thead><tbody><tr><td>Болезнь минимальных изменений</td><td>Возможен внезапный дебют с выраженными отёками</td><td>У взрослых диагноз обычно морфологический; лечение подоцитопатии</td></tr><tr><td>Фокально-сегментарный гломерулосклероз (ФСГС)</td><td>Протеинурия, иногда гипертензия и снижение функции</td><td>Различить первичную, адаптивную, лекарственную, вирусную и генетическую формы</td></tr><tr><td>Мембранозная нефропатия</td><td>Частая причина НС у взрослых; повышенный риск венозных тромбозов</td><td>Серология, поиск ассоциированных состояний, оценка риска</td></tr><tr><td>Диабетическая болезнь почек</td><td>Диабет и соответствующая динамика почечного поражения</td><td>Нефропротекция; атипичное течение требует поиска дополнительной причины</td></tr><tr><td>Амилоидоз</td><td>Системное воспаление или моноклональная секреция; осадок может быть маловыраженным</td><td>Подтвердить и типировать амилоид: лечение зависит от его белка-предшественника</td></tr><tr><td>Волчаночное и инфекционно-ассоциированное поражение</td><td>Внепочечные признаки, инфекции, изменения комплемента</td><td>Терапия по конкретному механизму; исключение инфекции до иммуносупрессии</td></tr></tbody></table></div>
+<ol class="ns-flow"><li>Синдром</li><li>Клинико-лабораторный контекст</li><li>Серология и при показаниях биопсия</li><li>Нозологический диагноз</li><li>Лечение причины</li></ol>
+<p>ФСГС — прежде всего морфологический паттерн: рубцевание части клубочков и части капиллярных петель. Наличие этого паттерна не является самостоятельным основанием для назначения глюкокортикоидов. Российские КР требуют определить его происхождение до выбора иммуносупрессии.</p>
+<p class="ns-caption">Основа: ИГМУ, 2025, PDF-с. 18; <a class="ns-source" href="https://cr.minzdrav.gov.ru/preview-cr/816_1" target="_blank" rel="noopener">КР 816_1, разделы 1.2, 2 и 3.2</a>.</p>
+</section><section id="nefroticheskij-sindrom-edema"><h2>Отёки при разном наполнении сосудов</h2>
+<p>Снижение онкотического давления плазмы уменьшает силу, противодействующую выходу жидкости из капилляров. Итоговый обмен зависит также от гидростатического давления, сосудистой проницаемости, свойств интерстиция и лимфооттока. Поэтому одинаковый альбумин крови не гарантирует одинаковую тяжесть отёков.</p>
+<p>В модели <i>underfill</i> — недостаточного наполнения сосудов — перераспределение жидкости в ткани уменьшает эффективное артериальное наполнение. Активируются ренин-ангиотензин-альдостероновая система (РААС) и антидиуретический гормон; возникает вторичная задержка натрия и воды. В модели <i>overfill</i> — переполнения — первичная почечная задержка натрия увеличивает внеклеточный объём и капиллярное давление.</p>
+<div id="nephrotic-edema" data-ns-edema>
+  <h2>Отёки: два механизма</h2>
+  <div class="viz-controls" aria-label="Механизм отёков">
+    <button class="btn" type="button" data-mode="normal" aria-pressed="true">Исходное состояние</button>
+    <button class="btn" type="button" data-mode="underfill" aria-pressed="false">Недостаточное наполнение</button>
+    <button class="btn" type="button" data-mode="overfill" aria-pressed="false">Переполнение</button>
+  </div>
+  <div class="ne-labels"><span>Сосудистое русло</span><span>Ткани</span></div>
+  <svg class="ne-scene" role="img" aria-labelledby="ne-title ne-desc">
+    <title id="ne-title">Схематическое распределение жидкости</title>
+    <desc id="ne-desc">Исходное состояние. При недостаточном наполнении жидкость перераспределяется из сосудов в ткани. При первичной задержке натрия увеличиваются и внутрисосудистый объём, и тканевая жидкость. Размеры условные.</desc>
+    <defs><clipPath id="ne-left-clip"><rect class="ne-left-clip"/></clipPath><clipPath id="ne-right-clip"><rect class="ne-right-clip"/></clipPath></defs>
+    <rect class="ne-vessel-bg"/><rect class="ne-tissue-bg"/>
+    <rect class="ne-blood" clip-path="url(#ne-left-clip)"/>
+    <rect class="ne-tissue" clip-path="url(#ne-right-clip)"/>
+    <path class="ne-transfer" fill="none"/>
+    <circle class="ne-drop" r="5" visibility="hidden"/>
+  </svg>
+  <div class="ne-labels ne-values"><span data-volume>Объём обычный</span><span data-edema>Отёка нет</span></div>
+  <div class="ne-sequence" aria-live="polite">Обычная проницаемость клубочкового фильтра и баланс натрия.</div>
+  <span class="text-small text-muted">Условная модель без количественного масштаба. Механизмы могут сочетаться.</span>
+  <style>
+    #nephrotic-edema {display:grid;gap:calc(var(--font-size-base) * .75);color:var(--foreground)}
+    #nephrotic-edema .ne-labels {display:grid;grid-template-columns:1fr 1fr;gap:2em;text-align:center}
+    #nephrotic-edema .ne-scene {display:block;width:100%;height:164px}
+    #nephrotic-edema .ne-vessel-bg,#nephrotic-edema .ne-tissue-bg {fill:color-mix(in srgb,var(--foreground) 6%,transparent)}
+    #nephrotic-edema .ne-blood {fill:var(--viz-series-1)}
+    #nephrotic-edema .ne-tissue {fill:var(--viz-series-2)}
+    #nephrotic-edema .ne-transfer {stroke:var(--foreground);stroke-width:1.5}
+    #nephrotic-edema .ne-drop {fill:var(--foreground)}
+    #nephrotic-edema .ne-sequence {min-height:3em}
+  </style>
+  
+</div>
+
+<p>Одна из молекулярных связей: фильтрация плазминогена → образование плазмина в просвете канальца → активация эпителиального натриевого канала ENaC (epithelial sodium channel) → усиление реабсорбции натрия. Это один из механизмов, а не универсальное объяснение каждого случая.</p>
+<p>Экспериментальная работа Svenningsen и соавт., 2009, показала активацию канала плазмином. В наблюдательном исследовании Chen и соавт., 2019, у 203 пациентов содержание плазминогена/плазмина в моче ассоциировалось с выраженностью отёков. Ассоциация поддерживает гипотезу, но не заменяет рандомизированное испытание лечения.</p>
+<p>Объёмный статус оценивают по совокупности данных: ортостатическая реакция, давление, пульс, динамика массы и диуреза, признаки венозного застоя, креатинин и клинический контекст. Уровень альбумина или диаметр нижней полой вены по отдельности не делят всех больных на две группы.</p>
+<p class="ns-caption">Тареева, 2000, печатная с. 152 / PDF-с. 153; ИГМУ, 2020, PDF-с. 139; <a class="ns-source" href="https://pubmed.ncbi.nlm.nih.gov/19073825/" target="_blank" rel="noopener">Svenningsen, 2009</a>; <a class="ns-source" href="https://pubmed.ncbi.nlm.nih.gov/31269481/" target="_blank" rel="noopener">Chen, 2019</a>.</p>
+</section><section id="nefroticheskij-sindrom-diagnosis"><h2>Диагностический маршрут и дифференциальный диагноз</h2>
+<p>Последовательность обследования должна ответить на три вопроса: есть ли НС, какова его причина и есть ли осложнение, требующее первоочередных действий.</p>
+<ol class="ns-flow"><li>Подтвердить белковые потери</li><li>Оценить альбумин и функцию почек</li><li>Определить объёмный статус</li><li>Искать системную причину</li><li>Решить вопрос о биопсии</li></ol>
+<ul><li><b>Моча:</b> общий анализ с микроскопией осадка; количественная оценка белка. Суточный сбор должен быть полным; отношение белок/креатинин в порции имеет собственные ограничения.</li><li><b>Кровь:</b> альбумин, общий белок, креатинин с расчётной скоростью клубочковой фильтрации (рСКФ), натрий, калий, липидный профиль и общий анализ крови. При остром изменении креатинина расчётная СКФ не отражает текущую фильтрацию с обычной точностью.</li><li><b>Причина:</b> лекарства и инфекции, диабет, аутоиммунные симптомы, семейный анамнез; по показаниям — комплемент, аутоантитела, тесты на инфекции, электрофорез и иммунофиксация белков, свободные лёгкие цепи иммуноглобулинов.</li><li><b>Визуализация:</b> ультразвуковое исследование (УЗИ) почек оценивает структуру и исключает обструкцию; специальное исследование сосудов назначают при подозрении на тромбоз.</li></ul>
+<p>У взрослого с впервые возникшим НС неясного происхождения биопсия часто определяет лечение. Исключение возможно при типичной мембранозной нефропатии с положительными антителами к рецептору фосфолипазы A₂ M-типа — anti-PLA2R (antibodies to M-type phospholipase A₂ receptor). При нетипичном течении или подозрении на дополнительное поражение биопсия может понадобиться и при положительном тесте.</p>
+<div class="ns-table"><table><thead><tr><th>Ситуация</th><th>Что отличает от классического НС</th></tr></thead><tbody><tr><td>Сердечная недостаточность</td><td>Застой и сердечная патология; тяжёлая потеря белка не обязательна</td></tr><tr><td>Цирроз печени</td><td>Снижение синтеза альбумина и портальная гипертензия; исследовать белок мочи</td></tr><tr><td>Белок-теряющая энтеропатия</td><td>Потери белка через кишечник при отсутствии сопоставимой почечной экскреции</td></tr><tr><td>Нефритический синдром</td><td>Активный осадок и воспалительное поражение; возможен смешанный вариант</td></tr><tr><td>Протеинурия переполнения</td><td>Избыток лёгких цепей или других белков; полоска на альбумин может недооценить общую потерю</td></tr></tbody></table></div>
+<details><summary>Задача на единицы</summary><p>В моче белок 4 г/л, диурез 0,4 л/сут. Суточная потеря составляет 1,6 г, если сбор полный и концентрация измерена в перемешанной суточной моче. По одной концентрации 4 г/л нельзя объявить протеинурию нефротического диапазона. В реальной ситуации нужно проверить полноту сбора и причину низкого диуреза.</p></details>
+<p class="ns-caption">ИГМУ, 2025, PDF-с. 17–19; Тареева, 2000, гл. 7; <a class="ns-source" href="https://cr.minzdrav.gov.ru/preview-cr/816_1" target="_blank" rel="noopener">КР 816_1, раздел 2</a>; <a class="ns-source" href="https://kdigo.org/wp-content/uploads/2021/10/KDIGO-2021-Guideline-for-the-Management-of-Glomerular-Diseases.pdf" target="_blank" rel="noopener">KDIGO, практическое положение 3.1.1</a>.</p>
+</section><section id="nefroticheskij-sindrom-complications"><h2>Осложнения и признаки ухудшения</h2>
+<div class="ns-table"><table><thead><tr><th>Осложнение</th><th>Механизм</th><th>Когда заподозрить</th></tr></thead><tbody><tr><td>Венозный тромбоз и тромбоэмболия</td><td>Сдвиг баланса коагуляции, потери антикоагулянтов, изменение синтеза белков; гиповолемия может усиливать риск</td><td>Односторонний отёк ноги, внезапная одышка; боль в пояснице и гематурия при тромбозе почечной вены</td></tr><tr><td>Инфекция</td><td>Потери защитных белков, кожные дефекты, иммуносупрессия</td><td>Лихорадка, болезненная кожа, кашель; боль в животе при возможном перитоните</td></tr><tr><td>Острое повреждение почек (ОПП)</td><td>Гипоперфузия, активная болезнь, инфекция, лекарства или тромбоз</td><td>Рост креатинина, снижение диуреза; нормальный диурез не исключает ОПП</td></tr><tr><td>Гиповолемический нефротический криз</td><td>Критическое уменьшение эффективного наполнения</td><td>Гипотензия, тахикардия, абдоминальная боль, коллапс; исключить сепсис и тромбоз</td></tr><tr><td>Перегрузка жидкостью</td><td>Выраженная задержка натрия и воды</td><td>Нарастание одышки, гипоксемии и признаков застоя</td></tr><tr><td>Метаболические нарушения</td><td>Изменение обмена липопротеинов и потери транспортных белков</td><td>Дислипидемия; интерпретация общих концентраций гормонов и кальция требует учёта белкового связывания</td></tr></tbody></table></div>
+<ol class="ns-flow"><li>Новое ухудшение</li><li>Оценить гемодинамику и дыхание</li><li>Исключить тромбоз, инфекцию и ОПП</li><li>Устранить осложнение и пересмотреть объёмную терапию</li></ol>
+<p>Низкий общий кальций при гипоальбуминемии не обязательно означает низкий ионизированный кальций. Низкая общая концентрация белок-связанного гормона также не доказывает недостаточность железы. Учебную формулу «гипокортицизм и гипотиреоз от потери гормонов» нужно применять осторожно: оценивают клиническую картину, регулирующие и свободные гормональные показатели, учитывая ограничения анализов.</p>
+<p>У пациента с гипотензией и болью в животе нельзя сразу ставить нефротический криз: сходно проявляются инфекция, кровотечение и тромбоз. У пациента с отёками нельзя автоматически считать, что внутрисосудистый объём повышен.</p>
+<p class="ns-caption">ИГМУ, 2025, PDF-с. 18; ИГМУ, 2020, PDF-с. 139–140; Тареева, 2000, печатные с. 152–153.</p>
+</section><section id="nefroticheskij-sindrom-q46"><h2>Лечение и профилактика осложнений</h2>
+<p>Лечение имеет две параллельные цели: контролировать последствия потери белка и добиться ремиссии причинного заболевания. Уменьшение отёков само по себе не означает прекращение повреждения клубочка.</p>
+<ol class="ns-flow"><li>Определить объёмный статус</li><li>Осторожно скорректировать жидкость</li><li>Снизить белковые потери</li><li>Лечить причину</li><li>Предупредить тромбозы и инфекции</li></ol>
+<h3>Отёки и питание</h3>
+<p>Петлевой диуретик и ограничение натрия — основа контроля отёков. В KDIGO указан ориентир менее 2 г натрия в сутки: это примерно 5 г поваренной соли, а не 2 г соли. Ограничение жидкости индивидуально: оно особенно актуально при гипонатриемии и перегрузке, но не должно назначаться одинаково всем.</p>
+<p>Для фуросемида инструкция DailyMed у взрослых приводит начальную пероральную дозу 20–80 мг. Это общий диапазон для отёков, не универсальная схема НС: необходимая доза зависит от предшествующей терапии, функции почек, всасывания и ответа. При выраженном отёке кишечника переходят к парентеральному пути; при резистентности рассматривают последовательную блокаду разных сегментов нефрона. Контролируют массу, диурез, давление, креатинин, натрий и калий. Быстрое уменьшение отёков ценой гипотензии и ухудшения функции — нежелательный результат.</p>
+<p>Альбумин внутривенно не назначают только ради нормализации лабораторной цифры. Его рассматривают выборочно; при тяжёлой гипоальбуминемии и резистентности к диуретикам эффект часто временный. При перегрузке объёмом инфузия способна ухудшить состояние. Плазма не является стандартной заменой альбумина для обычного лечения НС.</p>
+<p>Нутритивную поддержку подбирают по функции почек и белково-энергетическому статусу. Потери белка не компенсируют бесконтрольной высокобелковой диетой: это может увеличить клубочковую нагрузку и протеинурию.</p>
+<h3>Нефропротекция</h3>
+<p>Ингибиторы ангиотензинпревращающего фермента (иАПФ) или блокаторы рецепторов ангиотензина II (БРА) уменьшают внутриклубочковое давление и протеинурию. Выбирают один из этих классов, контролируют калий и креатинин. При выраженной гиповолемии, ОПП и гиперкалиемии тактику пересматривают; иАПФ и БРА не применяют при беременности. Другие средства нефропротекции подбирают по причине болезни, функции почек и соответствующим КР.</p>
+<h3>Тромбозы и инфекции</h3>
+<p>Подтверждённый тромбоз требует лечебной антикоагуляции. Профилактика зависит от риска тромбоза и кровотечения; особенно важны мембранозная нефропатия, выраженная гипоальбуминемия, иммобилизация и тромбоз в анамнезе. Препарат и дозу подбирают с учётом функции почек, взаимодействий и особенностей связывания с белком. Аспирин не является равноценной заменой профилактики венозного тромбоза.</p>
+<p>До иммуносупрессии оценивают инфекционные риски и вакцинацию. Антибиотики не назначают каждому пациенту только из-за низкого альбумина. Специальную профилактику, в том числе пневмоцистной инфекции, определяет конкретный иммуносупрессивный режим. По показаниям контролируют липиды и назначают гиполипидемическую терапию; однократное повышение холестерина не заменяет оценки риска.</p>
+<h3>Терапия причины</h3>
+<div class="ns-table"><table><thead><tr><th>Диагноз</th><th>Принцип выбора</th></tr></thead><tbody><tr><td>Первичный ФСГС с НС</td><td>Глюкокортикоиды или определённые схемы с ингибиторами кальциневрина; КР РФ 816_1: убедительность B, достоверность 3</td></tr><tr><td>Вторичный или генетический ФСГС</td><td>Устранение причины и поддерживающая терапия; автоматическое назначение стероидов не оправдано</td></tr><tr><td>Болезнь минимальных изменений</td><td>Обычно глюкокортикоиды; дальнейшая схема зависит от ответа, рецидивов и противопоказаний</td></tr><tr><td>Мембранозная нефропатия</td><td>Оценка риска; выбор иммуносупрессии при соответствующих показаниях</td></tr><tr><td>Амилоидоз, диабет, инфекционно-ассоциированное поражение</td><td>Лечение белкового предшественника, метаболической причины или инфекции соответственно</td></tr></tbody></table></div>
+<p>Пример нозологической дозы: в КР РФ 816_1 для монотерапии первичного ФСГС описан преднизолон 1 мг/кг/сут, максимум 80 мг/сут, 8 недель с последующим постепенным снижением. <b>Это схема для установленного первичного ФСГС, а не рецепт для любого НС.</b> Подробный выбор альтернатив и мониторинг относятся к отдельному разбору этой болезни.</p>
+<div class="ns-study" role="img" aria-label="Исследование MENTOR: полная или частичная ремиссия через 24 месяца, ритуксимаб 60 процентов, циклоспорин 20 процентов, по 65 пациентов в группе"><div class="ns-study-row"><span>Ритуксимаб · 60%</span><div class="ns-study-track"><i style="width:60%"></i></div></div><div class="ns-study-row"><span>Циклоспорин · 20%</span><div class="ns-study-track"><i style="width:20%"></i></div></div><span class="ns-caption">MENTOR, 2019 · Полная или частичная ремиссия через 24 месяца · По 65 участников · Полная длина полосы — 100%</span></div><details><summary>Откуда известно, что выбор препарата зависит от причины</summary><p>MENTOR — Multicenter Randomized Controlled Trial of Rituximab versus Cyclosporine in Idiopathic Membranous Nephropathy, многоцентровое рандомизированное исследование ритуксимаба против циклоспорина при идиопатической мембранозной нефропатии (2019). Среди 130 участников полная или частичная ремиссия через 24 месяца сохранялась у 60% в группе ритуксимаба и 20% в группе циклоспорина. Разница 40 процентных пунктов, 95%-й доверительный интервал 25–55. Этот результат касается исследованной популяции с мембранозной нефропатией; его нельзя переносить на все причины НС.</p></details>
+<p class="ns-caption">Практические положения о диуретиках, альбумине и антикоагуляции: <a class="ns-source" href="https://kdigo.org/wp-content/uploads/2021/10/KDIGO-2021-Guideline-for-the-Management-of-Glomerular-Diseases.pdf" target="_blank" rel="noopener">KDIGO, 2021, разделы 1.4 и 1.7</a>; классовая нефропротекция: <a class="ns-source" href="https://cr.minzdrav.gov.ru/preview-cr/469_3" target="_blank" rel="noopener">КР РФ 469_3</a>; нозологическая терапия: <a class="ns-source" href="https://cr.minzdrav.gov.ru/preview-cr/816_1" target="_blank" rel="noopener">КР РФ 816_1, раздел 3.2</a>; дозовый ориентир фуросемида: <a class="ns-source" href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=477990fa-4eee-473d-a1b4-c5f10e57f2ee" target="_blank" rel="noopener">DailyMed, инструкция США</a>; <a class="ns-source" href="https://pubmed.ncbi.nlm.nih.gov/31269364/" target="_blank" rel="noopener">MENTOR, 2019</a>. Пункты KDIGO Practice Point — практические положения без отдельного рейтинга силы и качества; их не обозначают как 1A.</p>
+</section><section id="nefroticheskij-sindrom-exam"><h2>Экзамен самопроверка и источники</h2>
+<details open><summary>4.5 Нефротический синдром — каркас устного ответа</summary><p>НС — выраженная клубочковая протеинурия с гипоальбуминемией; типичны отёки и дислипидемия. Назвать критерии с указанием источника. Причины: подоцитопатии, мембранозная нефропатия, диабетическое поражение, амилоидоз и вторичные иммунные болезни. Патогенез: повреждение фильтра, потеря белка, изменения онкотических сил, первичная и вторичная задержка натрия. Подтвердить синдром, определить функцию и объёмный статус, найти причину; по показаниям биопсия. Основные осложнения: тромбозы, инфекции, ОПП, гиповолемический криз и перегрузка жидкостью.</p></details>
+<details><summary>4.6 Лечение — каркас устного ответа</summary><p>Лечение причины и поддерживающая терапия идут параллельно. Оценить объёмный статус; ограничить натрий, подобрать диурез и мониторинг. Снизить протеинурию при переносимости нефропротекции. Альбумин — по индивидуальным показаниям. Оценить тромботический риск и кровотечения, инфекционные риски и вакцинацию. Иммуносупрессия зависит от нозологии. Контроль эффективности: динамика белковых потерь, альбумина, функции почек, массы и осложнений.</p></details>
+<h3>Проверьте понимание</h3>
+<details><summary>Может ли у отёчного пациента быть гиповолемия?</summary><p>Да. При недостаточном эффективном наполнении жидкость накоплена в тканях, но её внутрисосудистого объёма недостаточно. Одни отёки не определяют тактику инфузии или диуреза.</p></details><details><summary>Доказывает ли белок 4 г/л нефротическую протеинурию?</summary><p>Нет: необходимо количество за сутки либо корректный количественный показатель в порции. Результат зависит от диуреза и полноты сбора.</p></details><details><summary>Зачем исследовать альбумин при потере 5 г белка в сутки?</summary><p>Чтобы отличить нефротический диапазон протеинурии от полного синдрома, оценить выраженность белковых нарушений и риск осложнений.</p></details><details><summary>Нужно ли назначать преднизолон при любой массивной протеинурии?</summary><p>Нет. Сначала устанавливают причину. При вторичном адаптивном ФСГС, диабетическом поражении или амилоидозе подход отличается от первичной подоцитопатии.</p></details><details><summary>Можно ли считать низкий общий кальций доказательством гипокальциемии?</summary><p>Нет. При гипоальбуминемии уменьшается связанная фракция; при клиническом сомнении оценивают ионизированный кальций.</p></details><details><summary>Что важнее после начала диуретика — масса или креатинин?</summary><p>Оценивают оба показателя вместе с давлением, диурезом, электролитами и самочувствием. Снижение массы не должно заслонять гипоперфузию и ухудшение функции.</p></details>
+<h3>Расхождения и сила данных</h3>
+<p>ИГМУ использует пороги более 3 г белка в сутки и альбумин менее 32 г/л; КР РФ 816_1 — ≥3,5 г/сут/1,73 м² и альбумин менее 30 г/л. Две модели отёков описаны в учебнике Тареевой и не являются взаимоисключающими. Предписания методички об инфузиях белковых препаратов и антимикробной профилактике не следует превращать в обязательную схему для каждого больного.</p>
+<p>Официальные карточки 816_1, 469_3 и 894_1 проверены через API рубрикатора 29.11.2026: отмечены как применяемые. Документ по мембранозной нефропатии на сайте Национальной ассоциации нефрологов находится в категории проектов; его нельзя обозначать как действующие КР Минздрава. Российские КР и KDIGO здесь подписаны отдельно. Исследование MENTOR — рандомизированное; работа Chen — наблюдательная; работа Svenningsen — экспериментальная.</p>
+<h3>Источники</h3>
+<ol><li>Учебное пособие ИГМУ «Шпаргалка по нефрологии», 2025, PDF-с. 17–21. Структура вопроса и кафедральные формулировки.</li><li>Учебное пособие ИГМУ «Азбука нефрологии», 2020, PDF-с. 138–140. Механизмы и клинические варианты.</li><li>Нефрология под редакцией И. Е. Тареевой, 2000, глава 7; печатные с. 145–147 и 152–153 (PDF-с. 146–148 и 153–154). Потери белка, объёмный статус, метаболические нарушения. Числа и исторические подходы не заменяют современные КР.</li><li>Campbell–Walsh–Wein Urology, 12-е изд., гл. 86, PDF-с. 8837–8840. Базовая физиология фильтрации.</li><li><a class="ns-source" href="https://cr.minzdrav.gov.ru/preview-cr/816_1" target="_blank" rel="noopener">КР Минздрава России 816_1 — ФСГС</a>, 2024; определения, диагностика и нозологическая терапия.</li><li><a class="ns-source" href="https://cr.minzdrav.gov.ru/preview-cr/469_3" target="_blank" rel="noopener">КР Минздрава России 469_3 — хроническая болезнь почек</a>, 2024; нефропротекция.</li><li><a class="ns-source" href="https://kdigo.org/wp-content/uploads/2021/10/KDIGO-2021-Guideline-for-the-Management-of-Glomerular-Diseases.pdf" target="_blank" rel="noopener">KDIGO, 2021 — клубочковые болезни</a>, общие положения; последующие обновления отдельных глав не смешаны с общими принципами.</li><li><a class="ns-source" href="https://rusnephrology.org/guidelines" target="_blank" rel="noopener">Национальная ассоциация нефрологов — статус российских документов</a>.</li><li><a class="ns-source" href="https://pubmed.ncbi.nlm.nih.gov/19073825/" target="_blank" rel="noopener">Svenningsen и соавт., 2009</a>; <a class="ns-source" href="https://pubmed.ncbi.nlm.nih.gov/31269481/" target="_blank" rel="noopener">Chen и соавт., 2019</a>; <a class="ns-source" href="https://pubmed.ncbi.nlm.nih.gov/31269364/" target="_blank" rel="noopener">MENTOR, 2019</a>.</li><li><a class="ns-source" href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=477990fa-4eee-473d-a1b4-c5f10e57f2ee" target="_blank" rel="noopener">DailyMed — фуросемид</a>. Источник указанного дозового диапазона; это инструкция США.</li></ol>
+<h3>Сокращения</h3><p>НС — нефротический синдром; ФСГС — фокально-сегментарный гломерулосклероз; КР — клинические рекомендации; ОПП — острое повреждение почек; рСКФ — расчётная скорость клубочковой фильтрации; РААС — ренин-ангиотензин-альдостероновая система; иАПФ — ингибиторы ангиотензинпревращающего фермента; БРА — блокаторы рецепторов ангиотензина II; УЗИ — ультразвуковое исследование; ИГМУ — Иркутский государственный медицинский университет; KDIGO — Kidney Disease: Improving Global Outcomes, международная инициатива по улучшению исходов заболеваний почек; ENaC — epithelial sodium channel, эпителиальный натриевый канал; anti-PLA2R — антитела к рецептору фосфолипазы A₂ M-типа. MENTOR расшифрован в блоке лечения.</p>
+<p><b>Для повторения:</b> потеря белка плюс низкий альбумин; отёки не доказывают гиперволемию; сначала причина, затем выбор иммуносупрессии; безопасность диуреза и профилактики осложнений контролируют в динамике.</p>
+</section></main></div><script>
+(()=>{const root=document.querySelector('.ns-content');if(!root)return;
+root.querySelector('[data-barrier-play]').addEventListener('click',()=>{const p=root.querySelector('[data-protein]');p.getAnimations().forEach(a=>a.cancel());if(!matchMedia('(prefers-reduced-motion: reduce)').matches)p.animate([{transform:'translateX(0)'},{transform:'translateX(455px)'}],{duration:2200,iterations:1});});
+const er=root.querySelector('[data-ns-edema]');if(!er)return;
+const svg=er.querySelector('.ne-scene'),drop=er.querySelector('.ne-drop');
+const modes={normal:{a:.55,b:.18,v:'Объём обычный',e:'Отёка нет',t:'Обычная проницаемость клубочкового фильтра и баланс натрия.'},underfill:{a:.28,b:.72,v:'Объём снижен',e:'Отёк',t:'Потеря альбумина → снижение онкотического давления → перераспределение жидкости в ткани → вторичная задержка натрия.'},overfill:{a:.85,b:.72,v:'Объём повышен',e:'Отёк',t:'Первичная почечная задержка натрия → увеличение объёма жидкости → рост капиллярного давления → отёки.'}};
+let state='normal',a=.55,b=.18,raf=0,w=0;
+const set=(q,attrs)=>Object.entries(attrs).forEach(([k,v])=>er.querySelector(q).setAttribute(k,v));
+function draw(){w=svg.clientWidth;if(w<60)return;svg.setAttribute('viewBox',`0 0 ${w} 164`);const bw=(w-72)/2,c={y:8,width:bw,height:148,rx:20};set('.ne-vessel-bg',{...c,x:12});set('.ne-tissue-bg',{...c,x:w/2+24});set('.ne-left-clip',{...c,x:12});set('.ne-right-clip',{...c,x:w/2+24});set('.ne-blood',{x:12,y:156-148*a,width:bw,height:148*a});set('.ne-tissue',{x:w/2+24,y:156-148*b,width:bw,height:148*b});set('.ne-transfer',{d:state==='normal'?'':`M${w/2-14} 82H${w/2+14} M${w/2+8} 76L${w/2+14} 82L${w/2+8} 88`});}
+er.querySelectorAll('[data-mode]').forEach(btn=>btn.addEventListener('click',()=>{cancelAnimationFrame(raf);state=btn.dataset.mode;const m=modes[state],aa=a,bb=b,begin=performance.now(),duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:1600;er.querySelector('[data-volume]').textContent=m.v;er.querySelector('[data-edema]').textContent=m.e;er.querySelector('.ne-sequence').textContent=m.t;svg.querySelector('desc').textContent=m.t;er.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));function tick(now){const t=duration?Math.min(1,(now-begin)/duration):1,ee=t*t*(3-2*t);a=aa+(m.a-aa)*ee;b=bb+(m.b-bb)*ee;draw();drop.setAttribute('cx',w/2-10+20*t);drop.setAttribute('cy',82);drop.setAttribute('visibility',state!=='normal'&&t<1?'visible':'hidden');if(t<1)raf=requestAnimationFrame(tick);}tick(begin);}));new ResizeObserver(draw).observe(svg);draw();})();
+</script></body></html>
