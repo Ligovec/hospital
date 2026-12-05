@@ -681,6 +681,7 @@ details.about{border-radius:14px}
  <div class="ns-filter-modes" role="group" aria-label="Состояние клубочкового фильтра">
   <button type="button" data-filter-mode="normal" aria-pressed="true">Здоровый фильтр</button>
   <button type="button" data-filter-mode="damaged" aria-pressed="false">Повреждённый фильтр</button>
+  <button type="button" data-filter-toggle>Пауза</button>
  </div>
  <div class="ns-filter-labels"><b>Кровь в капилляре</b><b>Барьер</b><b>Фильтрат</b></div>
  <svg class="ns-filter-scene" viewBox="0 0 640 224" aria-hidden="true">
@@ -702,7 +703,7 @@ details.about{border-radius:14px}
  </svg>
  <p class="ns-caption">Синий круг — вода, оранжевый — альбумин, красный — эритроцит.</p>
  <p class="ns-filter-result" data-filter-result aria-live="polite">Вода проходит в фильтрат. Основная часть альбумина остаётся в крови.</p>
- <p class="ns-caption">Слои слева направо: эндотелий с гликокаликсом, клубочковая базальная мембрана и щелевые диафрагмы подоцитов. Разрыв условно показывает увеличение проницаемости для альбумина. Нажмите на выбранное состояние ещё раз, чтобы повторить движение.</p>
+ <p class="ns-caption">Слои слева направо: эндотелий с гликокаликсом, клубочковая базальная мембрана и щелевые диафрагмы подоцитов. Разрыв условно показывает увеличение проницаемости для альбумина.</p>
 </div>
 <p>Проксимальные канальцы не могут компенсировать неограниченную белковую нагрузку. Альбумин появляется в конечной моче; его концентрация в плазме зависит от величины потерь, синтеза, катаболизма, воспаления и распределения между жидкостными пространствами.</p>
 <p class="ns-caption">Фундамент: Тареева, 2000, гл. 7, PDF-с. 146–148. Campbell–Walsh–Wein Urology, 12-е изд., гл. 86, PDF-с. 8837–8840 — физиология фильтрации. Иллюстрация авторская.</p>
@@ -824,36 +825,72 @@ details.about{border-radius:14px}
 const filter = root.querySelector('[data-filter]');
 if (filter) {
   const buttons = [...filter.querySelectorAll('[data-filter-mode]')];
+  const toggle = filter.querySelector('[data-filter-toggle]');
   const layers = filter.querySelectorAll('[data-filter-layer]');
   const protein = filter.querySelector('[data-filter-protein]');
   const water = filter.querySelector('[data-filter-water]');
   const leak = filter.querySelector('[data-filter-leak]');
   const result = filter.querySelector('[data-filter-result]');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = reducedMotion.matches;
+  let visible = false;
+  let animations = [];
+  const travel = [
+    {transform:'translateX(0)', opacity:1, offset:0},
+    {transform:'translateX(0)', opacity:0, offset:.12},
+    {transform:'translateX(-352px)', opacity:0, offset:.13},
+    {transform:'translateX(-352px)', opacity:1, offset:.24},
+    {transform:'translateX(0)', opacity:1, offset:.84},
+    {transform:'translateX(0)', opacity:1, offset:1}
+  ];
+
+  function syncPlayback() {
+    toggle.textContent = paused ? 'Продолжить анимацию' : 'Пауза';
+    for (const animation of animations) {
+      if (paused || !visible) animation.pause();
+      else animation.play();
+    }
+  }
+
+  function startCycle(damaged) {
+    for (const animation of animations) animation.cancel();
+    animations = [water.animate(travel, {duration:2300, iterations:Infinity})];
+    if (damaged) animations.push(protein.animate(travel, {duration:3000, iterations:Infinity}));
+    syncPlayback();
+  }
+
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    syncPlayback();
+  });
+  reducedMotion.addEventListener('change', event => {
+    paused = event.matches;
+    syncPlayback();
+  });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncPlayback();
+  }).observe(filter.querySelector('.ns-filter-scene'));
+
   for (const button of buttons) {
     button.addEventListener('click', () => {
-      const damaged = button.dataset.filterMode === 'damaged';
-      for (const particle of [water, protein]) {
-        particle.getAnimations().forEach(animation => animation.cancel());
-      }
-      filter.dataset.state = button.dataset.filterMode;
+      const mode = button.dataset.filterMode;
+      if (mode === filter.dataset.state) return;
+      const damaged = mode === 'damaged';
+      filter.dataset.state = mode;
       for (const choice of buttons) choice.setAttribute('aria-pressed', String(choice === button));
       for (const layer of layers) {
         const x = layer.dataset.filterLayer;
         layer.setAttribute('d', damaged ? `M${x} 22V88 M${x} 124V202` : `M${x} 22V202`);
       }
-      for (const element of [leak, protein]) {
-        element.style.display = damaged ? '' : 'none';
-      }
+      for (const element of [leak, protein]) element.style.display = damaged ? '' : 'none';
       result.textContent = damaged
         ? 'Через повреждённый барьер в фильтрат проходит больше альбумина. Вода продолжает фильтроваться.'
         : 'Вода проходит в фильтрат. Основная часть альбумина остаётся в крови.';
-      if (reducedMotion.matches) return;
-      const travel = [{transform:'translateX(-352px)'}, {transform:'translateX(0)'}];
-      water.animate(travel, {duration:1050, easing:'ease-in-out'});
-      if (damaged) protein.animate(travel, {duration:1450, easing:'ease-in-out'});
+      startCycle(damaged);
     });
   }
+  startCycle(false);
 }
 root.querySelectorAll('[data-cause-play]').forEach(btn=>btn.addEventListener('click',()=>{const fig=btn.closest('.ns-cause').querySelector('.ns-cause-figure');fig.classList.remove('is-playing');void fig.offsetWidth;fig.classList.add('is-playing');}));
 const er=root.querySelector('[data-ns-edema]');if(!er)return;
