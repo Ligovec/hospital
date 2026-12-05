@@ -676,28 +676,34 @@ details.about{border-radius:14px}
 <p>Нефротический синдром (НС) возникает при увеличении потерь белка через клубочковый фильтр. Для понимания нужно различать движение крови по капиллярам и фильтрацию плазмы в пространство капсулы Боумена. Вся кровь в мочу не переходит.</p>
 <p>Фильтрационный барьер включает фенестрированный эндотелий с гликокаликсом, базальную мембрану и щелевые диафрагмы между ножками подоцитов. Его избирательность определяется совместной работой этих структур. Объяснение «альбумин удерживается только отрицательным зарядом» чрезмерно упрощает механизм.</p>
 <div class="ns-route"><h3>Путь белка от капилляра до мочи</h3><ol class="ns-flow"><li>Плазма проходит через клубочковый фильтр</li><li>В норме большая часть альбумина остаётся в крови</li><li>Небольшое профильтрованное количество захватывает проксимальный каналец</li><li>При повреждении фильтра нагрузка на каналец растёт; белок появляется в моче</li></ol></div>
-<div class="ns-filter" data-filter>
- <h3>Что проходит через клубочковый фильтр?</h3>
- <p>Переключите состояние барьера. Синяя частица обозначает воду и малые растворённые вещества; оранжевая — альбумин; красная — эритроцит.</p>
- <div class="ns-filter-modes" aria-label="Состояние клубочкового фильтра"><button type="button" data-filter-mode="normal" aria-pressed="true">Здоровый фильтр</button><button type="button" data-filter-mode="damaged" aria-pressed="false">Повреждённый фильтр</button></div>
- <div class="ns-filter-labels"><b>Капилляр: кровь</b><b>Три слоя барьера</b><b>Капсула Боумена: фильтрат</b></div>
- <svg class="ns-filter-scene" viewBox="0 0 600 150" role="img" aria-label="В норме вода проходит через барьер, альбумин в основном удерживается. При повреждении альбумин поступает в фильтрат. Эритроцит остаётся в капилляре.">
- <rect x="8" y="10" width="230" height="130" rx="16" class="ns-filter-capillary"/><rect x="362" y="10" width="230" height="130" rx="16" class="ns-filter-capsule"/>
- <path d="M270 12V138M300 12V138M330 12V138" class="ns-filter-layers"/>
- <circle cx="68" cy="75" r="19" class="ns-filter-rbc"/><circle cx="150" cy="53" r="11" class="ns-filter-albumin" data-albumin/><circle cx="150" cy="107" r="6" class="ns-filter-water" data-water/>
- <circle cx="430" cy="106" r="6" class="ns-filter-water ns-filter-water-result"/><circle cx="430" cy="53" r="11" class="ns-filter-albumin ns-filter-albumin-result" data-albumin-result/>
- </svg>
- <p class="ns-filter-result" data-filter-result aria-live="polite"><b>Здоровый фильтр:</b> вода и небольшие растворённые вещества проходят; альбумин в основном остаётся в крови. Эритроцит не фильтруется.</p>
- <p class="ns-caption">Слои слева направо: эндотелий с гликокаликсом → клубочковая базальная мембрана → щелевая диафрагма подоцитов. Частицы и расстояния условные. При выраженном повреждении возможна и гематурия, но при нефротическом синдроме она не обязательна.</p>
-</div>
-<figure class="ns-filter ns-filter-video">
+<div class="ns-filter" data-filter data-state="normal">
  <h3>Как вода и альбумин проходят через фильтр</h3>
- <video controls playsinline preload="none" width="960" height="560" style="display:block;width:100%;height:auto;aspect-ratio:12/7;border-radius:8px;background:#1a1b21" poster="glomerular-filter-poster.png" aria-label="Здоровый и повреждённый клубочковый фильтр">
-  <source src="glomerular-filter.mp4" type="video/mp4">
-  <a href="glomerular-filter.mp4">Открыть ролик</a>
- </video>
- <figcaption class="ns-caption">Две сцены, 11 секунд. Синий цвет обозначает воду, оранжевый — альбумин, красный — эритроцит. Разрыв в схеме условно обозначает повышенную проницаемость барьера.</figcaption>
-</figure>
+ <div class="ns-filter-modes" role="group" aria-label="Состояние клубочкового фильтра">
+  <button type="button" data-filter-mode="normal" aria-pressed="true">Здоровый фильтр</button>
+  <button type="button" data-filter-mode="damaged" aria-pressed="false">Повреждённый фильтр</button>
+ </div>
+ <div class="ns-filter-labels"><b>Кровь в капилляре</b><b>Барьер</b><b>Фильтрат</b></div>
+ <svg class="ns-filter-scene" viewBox="0 0 640 224" aria-hidden="true">
+  <rect x="1" y="1" width="638" height="222" rx="14" fill="#1a1b21"/>
+  <rect x="16" y="16" width="247" height="192" rx="12" fill="#30232e"/>
+  <rect x="377" y="16" width="247" height="192" rx="12" fill="#202b3b"/>
+  <g fill="none" stroke-width="5" stroke-linecap="round">
+   <path data-filter-layer="292" d="M292 22V202" stroke="#9a8cf2"/>
+   <path data-filter-layer="320" d="M320 22V202" stroke="#b9bbc6"/>
+   <path data-filter-layer="348" d="M348 22V202" stroke="#ec74a6"/>
+  </g>
+  <path d="M118 160H531m-10-6 10 6-10 6" fill="none" stroke="#5c9cf0" stroke-opacity=".6" stroke-width="2"/>
+  <path data-filter-leak style="display:none" d="M118 106H531m-10-6 10 6-10 6" fill="none" stroke="#f0874f" stroke-opacity=".65" stroke-width="2"/>
+  <circle cx="72" cy="58" r="20" fill="#e25b62"/>
+  <circle cx="72" cy="58" r="9" fill="#993f51"/>
+  <g fill="#f0874f"><circle cx="70" cy="106" r="10"/><circle cx="113" cy="106" r="10"/></g>
+  <circle data-filter-protein cx="482" cy="106" r="10" fill="#f0874f" style="display:none"/>
+  <circle data-filter-water cx="482" cy="160" r="8" fill="#5c9cf0"/>
+ </svg>
+ <p class="ns-caption">Синий круг — вода, оранжевый — альбумин, красный — эритроцит.</p>
+ <p class="ns-filter-result" data-filter-result aria-live="polite">Вода проходит в фильтрат. Основная часть альбумина остаётся в крови.</p>
+ <p class="ns-caption">Слои слева направо: эндотелий с гликокаликсом, клубочковая базальная мембрана и щелевые диафрагмы подоцитов. Разрыв условно показывает увеличение проницаемости для альбумина. Нажмите на выбранное состояние ещё раз, чтобы повторить движение.</p>
+</div>
 <p>Проксимальные канальцы не могут компенсировать неограниченную белковую нагрузку. Альбумин появляется в конечной моче; его концентрация в плазме зависит от величины потерь, синтеза, катаболизма, воспаления и распределения между жидкостными пространствами.</p>
 <p class="ns-caption">Фундамент: Тареева, 2000, гл. 7, PDF-с. 146–148. Campbell–Walsh–Wein Urology, 12-е изд., гл. 86, PDF-с. 8837–8840 — физиология фильтрации. Иллюстрация авторская.</p>
 </section><section id="nefroticheskij-sindrom-q45"><h2>Определение и клинические проявления</h2>
@@ -815,8 +821,40 @@ details.about{border-radius:14px}
 <p><b>Для повторения:</b> потеря белка плюс низкий альбумин; отёки не доказывают гиперволемию; сначала причина, затем выбор иммуносупрессии; безопасность диуреза и профилактики осложнений контролируют в динамике.</p>
 </section></main></div><script>
 (()=>{const root=document.querySelector('.ns-content');if(!root)return;
-const filter=root.querySelector('[data-filter]');
-filter.querySelectorAll('[data-filter-mode]').forEach(btn=>btn.addEventListener('click',()=>{const damaged=btn.dataset.filterMode==='damaged',water=filter.querySelector('[data-water]'),albumin=filter.querySelector('[data-albumin]');filter.dataset.state=damaged?'damaged':'normal';filter.querySelector('[data-filter-result]').innerHTML=damaged?'<b>Повреждённый фильтр:</b> через барьер проходит больше альбумина. Проксимальный каналец не успевает вернуть его весь; развивается протеинурия.':'<b>Здоровый фильтр:</b> вода и небольшие растворённые вещества проходят; альбумин в основном остаётся в крови. Эритроцит не фильтруется.';filter.querySelectorAll('[data-filter-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));[water,albumin].forEach(x=>x.getAnimations().forEach(a=>a.cancel()));if(!matchMedia('(prefers-reduced-motion: reduce)').matches){water.animate([{transform:'translateX(0)'},{transform:'translateX(280px)'}],{duration:1600});albumin.animate(damaged?[{transform:'translateX(0)'},{transform:'translateX(280px)'}]:[{transform:'translateX(0)'},{transform:'translateX(110px)'},{transform:'translateX(0)'}],{duration:1800});}}));
+const filter = root.querySelector('[data-filter]');
+if (filter) {
+  const buttons = [...filter.querySelectorAll('[data-filter-mode]')];
+  const layers = filter.querySelectorAll('[data-filter-layer]');
+  const protein = filter.querySelector('[data-filter-protein]');
+  const water = filter.querySelector('[data-filter-water]');
+  const leak = filter.querySelector('[data-filter-leak]');
+  const result = filter.querySelector('[data-filter-result]');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const damaged = button.dataset.filterMode === 'damaged';
+      for (const particle of [water, protein]) {
+        particle.getAnimations().forEach(animation => animation.cancel());
+      }
+      filter.dataset.state = button.dataset.filterMode;
+      for (const choice of buttons) choice.setAttribute('aria-pressed', String(choice === button));
+      for (const layer of layers) {
+        const x = layer.dataset.filterLayer;
+        layer.setAttribute('d', damaged ? `M${x} 22V88 M${x} 124V202` : `M${x} 22V202`);
+      }
+      for (const element of [leak, protein]) {
+        element.style.display = damaged ? '' : 'none';
+      }
+      result.textContent = damaged
+        ? 'Через повреждённый барьер в фильтрат проходит больше альбумина. Вода продолжает фильтроваться.'
+        : 'Вода проходит в фильтрат. Основная часть альбумина остаётся в крови.';
+      if (reducedMotion.matches) return;
+      const travel = [{transform:'translateX(-352px)'}, {transform:'translateX(0)'}];
+      water.animate(travel, {duration:1050, easing:'ease-in-out'});
+      if (damaged) protein.animate(travel, {duration:1450, easing:'ease-in-out'});
+    });
+  }
+}
 root.querySelectorAll('[data-cause-play]').forEach(btn=>btn.addEventListener('click',()=>{const fig=btn.closest('.ns-cause').querySelector('.ns-cause-figure');fig.classList.remove('is-playing');void fig.offsetWidth;fig.classList.add('is-playing');}));
 const er=root.querySelector('[data-ns-edema]');if(!er)return;
 root.querySelectorAll('[data-edema-show]').forEach(btn=>btn.addEventListener('click',()=>{er.querySelector(`[data-mode="${btn.dataset.edemaShow}"]`).click();er.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});}));
