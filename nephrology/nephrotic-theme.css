@@ -1,0 +1,27 @@
+:root {
+  --ink-2: var(--muted); --line-2: var(--line); --note-bg: var(--soft); --accent-bg: var(--accent-soft);
+  --c1: var(--bar); --c2: #a55025; --c3: #92436b; --c5: #197258;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --c2: #f0874f; --c3: #ec74a6; --c5: #3cc495 }
+}
+.ns-content.lesson-body { max-width: none; margin: 0 }
+.ns-content.lesson-body > section { margin: 0; scroll-margin-top: 1.5rem }
+.ns-content.lesson-body > section > h2 { font-size: clamp(1.48rem,3.2vw,2.15rem); margin: .28rem 0 1.25rem }
+.ns-content.lesson-body p,.ns-content.lesson-body li { line-height: 1.65 }
+.ns-content .ns-table { border: 1px solid var(--line); border-radius: 10px }
+.ns-content th { background: var(--soft) }
+.ns-content .ns-filter,.ns-content .ns-study { background: var(--soft); border-radius: 13px; padding: clamp(.85rem,2.2vw,1.4rem) }
+.ns-content .ns-filter-result,.ns-content .ns-study-track { background: var(--paper) }
+.ns-content .ns-morph { margin: 1rem 0; padding: .8rem; background: var(--soft) }
+.ns-content .ns-morph svg { background: var(--morph-panel); margin-top: .2rem }
+.ns-content .ns-morph-caption { background: var(--paper); border: 1px solid var(--line) }
+.ns-content .ns-morph-key { padding-inline-start: 0 }
+.ns-content .ns-cause { border-radius: 11px }
+.ns-content button { min-height: 42px; font-size: .9rem; border-radius: 7px }
+.ns-content button[aria-pressed=true] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 650 }
+.ns-content .ns-study-row:nth-of-type(2) i { background: var(--bar-other) }
+@media(max-width: 32rem) {
+  .ns-content .ns-table table { min-width: 0; font-size: .88rem; overflow-wrap: anywhere }
+  .ns-content .ns-table :is(th,td) { padding: .45rem }
+}

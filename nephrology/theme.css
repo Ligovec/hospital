@@ -1,0 +1,116 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f5f7fb; --paper: #fff; --soft: #edf3fa; --ink: #162336;
+  --muted: #46596f; --line: #d7e1ec; --accent: #145769; --accent-soft: #dceff1;
+  --warm: #914521; --warm-soft: #fff0e7; --bar: #247786; --bar-other: #657f9c;
+  --diagram: #1a1e2a; --diagram-ink: #e8effa;
+  --shadow: 0 16px 48px #243d5810;
+  font: 16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121721; --paper: #1a2230; --soft: #222e41; --ink: #ebf1fa;
+    --muted: #bac8d9; --line: #34445a; --accent: #8edbe0; --accent-soft: #1d383e;
+    --warm: #ffc19c; --warm-soft: #412e30; --bar: #6bc6d0; --bar-other: #91aac9;
+    --shadow: 0 16px 48px #00000025;
+  }
+}
+*,*::before,*::after { box-sizing: border-box }
+body { margin: 0; color: var(--ink); background: var(--bg) }
+main { width: min(100% - 2rem, 75rem); margin: 0 auto; padding: 2rem 0 4rem }
+h1,h2,h3,h4 { line-height: 1.22; text-wrap: balance }
+h1 { margin: .45rem 0 .885rem; font-size: clamp(2.1rem, 5.5vw, 4.25rem); letter-spacing: -.05em; max-width: 20ch }
+h2 { font-size: clamp(1.48rem, 3.2vw, 2.15rem); letter-spacing: -.025em; margin: .28rem 0 1.25rem }
+h3 { font-size: clamp(1.15rem, 2.3vw, 1.42rem); letter-spacing: -.015em; margin: 2rem 0 .65rem }
+h4 { font-size: 1rem; margin: 0 0 .45rem }
+p { margin: .65rem 0 1rem }
+a { color: var(--accent); text-underline-offset: .17em; overflow-wrap: anywhere }
+:where(a,button,summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+:where(section,h3,figure)[id] { scroll-margin-top: 1.5rem }
+.kicker,.small,figcaption { font-size: .88rem; color: var(--muted) }
+.kicker { margin: 0; font-weight: 680; color: var(--accent) }
+.lesson-hero { position: relative; padding: clamp(1.25rem, 4.7vw, 3.6rem); margin-bottom: 1.5rem;
+  background: linear-gradient(138deg,var(--accent-soft),var(--paper) 70%); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow) }
+.lesson-hero p:last-child { max-width: 56ch; color: var(--muted); font-size: clamp(1.03rem, 2vw, 1.2rem); margin: 0 }
+.lesson-layout { display: grid; grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr); align-items: start; gap: clamp(1rem, 3vw, 2rem) }
+.lesson-toc { position: sticky; top: 1.2rem; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: .8rem }
+.lesson-toc p { margin: .25rem .4rem .55rem; font-size: .82rem; font-weight: 700; color: var(--muted) }
+.lesson-toc a { display: block; padding: .5rem .55rem; border-radius: 7px; color: var(--ink); text-decoration: none; line-height: 1.35; font-weight: 600 }
+.lesson-toc a:hover { background: var(--soft); color: var(--accent) }
+.lesson-toc a.sub { padding-left: 1.45rem; color: var(--muted); font-weight: 450; font-size: .87rem }
+.lesson-body { min-width: 0; display: grid; gap: 1.25rem }
+.lesson-body>section { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
+  padding: clamp(1rem, 3vw, 2.1rem); box-shadow: var(--shadow) }
+.lesson-body>section>p:last-child { margin-bottom: 0 }
+.lesson-body li+li { margin-top: .55rem }
+.lesson-body ul { padding-inline-start: 1.35em }
+.lead-note { background: var(--accent-soft); padding: 1rem 1.15rem; border-radius: 10px; border-inline-start: 3px solid var(--accent) }
+.attention { background: var(--warm-soft); padding: .85rem 1rem; border-radius: 10px; border-inline-start: 3px solid var(--warm) }
+.lesson-body ol.steps { display: grid; gap: .75rem; list-style: none; counter-reset: step; padding: 0 }
+.steps>li { position: relative; counter-increment: step; background: var(--soft); margin: 0 !important; border-radius: 10px; padding: .8rem .85rem .8rem 3.25rem }
+.steps>li::before { content: counter(step); position: absolute; top: .8rem; left: .85rem; width: 1.75rem; height: 1.75rem; display: grid;
+  place-items: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700 }
+.compare,.care-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap: .75rem }
+.compare article,.care-grid>li { border: 1px solid var(--line); border-radius: 10px; padding: .85rem; background: var(--soft) }
+ul.care-grid { padding: 0; list-style: none }
+.care-grid>li { margin: 0 !important }
+.care-grid>li>strong { display: block; margin-bottom: .35rem; color: var(--accent) }
+figure { margin: 1.3rem 0; padding: clamp(.85rem, 2.2vw, 1.4rem); background: var(--soft);
+  border: 1px solid var(--line); border-radius: 13px }
+figure h3 { margin: .15rem 0 .65rem }
+figure svg { width: 100%; height: auto; display: block; margin: .75rem 0 .65rem; border-radius: 8px; background: var(--diagram) }
+.controls { display: flex; flex-wrap: wrap; gap: .4rem }
+button { font: inherit; font-size: .9rem; line-height: 1.35; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 7px; padding: .5rem .65rem; min-height: 42px; cursor: pointer }
+button[aria-pressed=true] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 650 }
+[data-play] { margin-inline-start: auto; border-color: var(--accent); color: var(--accent); font-weight: 650 }
+.figure-legend { display: flex; flex-wrap: wrap; column-gap: 1rem; row-gap: .35rem; color: var(--muted); font-size: .83rem }
+.figure-legend span { display: inline-flex; gap: .35rem; align-items: baseline }
+.figure-legend i { width: .68rem; height: .68rem; border-radius: 50%; background: var(--mark); flex: none }
+[data-status] { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: .65rem .75rem; margin: .6rem 0 }
+figcaption { margin-top: .65rem; line-height: 1.5 }
+.bars { display: grid; gap: .7rem; margin: 1rem 0 .25rem }
+.bars strong { display: block; font-size: .91rem; margin-bottom: .25rem }
+.bar { height: 1rem; background: var(--line); overflow: hidden; border-radius: 4px }
+.bar i { display: block; background: var(--bar); height: 100% }
+.bars>div:nth-child(2) i { background: var(--bar-other) }
+.scale { display: flex; justify-content: space-between; font-size: .83rem; color: var(--muted) }
+details { background: var(--soft); border: 1px solid var(--line); border-radius: 9px; margin: .55rem 0; padding: .75rem .85rem }
+summary { cursor: pointer; font-weight: 640 }
+details[open] summary { color: var(--accent) }
+details p { margin-bottom: .2rem }
+[data-demo] [data-stage] { opacity: 0 }
+[data-demo][data-step="1"] [data-stage="1"], [data-demo][data-step="2"] [data-stage] { opacity: 1 }
+[data-demo][data-step="2"] .leukocyte { transform: translateY(-29px) }
+[data-demo][data-step="2"] :is(.water,.volume-upper) { opacity: .08 }
+[data-demo] [data-stage],.leukocyte,.water { transition: opacity .4s ease,transform .6s ease }
+[data-demo][data-paused="true"] :is([data-stage],.leukocyte,.water) { transition: none }
+@media(prefers-reduced-motion:reduce) { [data-demo] [data-stage],.leukocyte,.water { transition: none } }
+@media(max-width: 48rem) {
+  main { padding-top: 1rem }
+  .lesson-layout { grid-template-columns: minmax(0,1fr) }
+  .lesson-toc { position: static; display: flex; flex-wrap: wrap; gap: .25rem .5rem }
+  .lesson-toc p { flex: 0 0 100% }
+  .lesson-toc a.sub { display: none }
+}
+@media(max-width: 28rem) {
+  main { width: min(100% - 1rem,75rem) }
+  .lesson-body>section { padding: .85rem }
+  [data-play] { margin-inline-start: 0 }
+}
+@media print {
+  main { width: 100%; padding: 0 }
+  .lesson-layout { display: block }
+  .lesson-toc,.controls { display: none }
+  .lesson-hero,.lesson-body>section { box-shadow: none }
+  .lesson-body>section { border: 0; padding: 0 }
+  figure,.compare article,details { break-inside: avoid }
+}
+
+.section-back { display: inline-flex; margin-bottom: .75rem; font-size: .9rem; font-weight: 650; text-decoration: none }
+.catalog { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,21rem),1fr)); gap: 1rem }
+.catalog article { padding: clamp(1rem,3vw,1.45rem); background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow) }
+.catalog h3 { margin: .45rem 0 .55rem }
+.catalog a { font-weight: 650 }
+.catalog p:last-child { margin-bottom: 0 }
+.catalog-status { font-size: .84rem; color: var(--accent); font-weight: 680 }
+.catalog-status.pending { color: var(--muted) }
