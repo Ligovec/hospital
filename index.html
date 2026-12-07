@@ -16,7 +16,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
 <style>
 /* Экзамен АиГ — общие стили для оглавления и страниц-разборов.
    Layout: колонка текста ≤760px; на широком экране слева липкое оглавление вопроса. */
@@ -44,7 +44,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.65;margin:0}
 a{color:var(--accent)}
 .wrap{max-width:1180px;margin:0 auto;padding-block:24px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .crumbs{font-size:13px;color:var(--ink-3);margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap}
@@ -470,7 +470,7 @@ dl.abbr dt,dl.abbr dd{min-width:0;overflow-wrap:anywhere}
 :root{
   --bg:#fcf8f6; --paper:#fffdfc; --ink:#2b2330; --ink-2:#5d5462; --ink-3:#8c8390; --line:#efe6e7; --line-2:#e0d3d6;
   --note-bg:#f8f0f1; --accent:#b2416f; --accent-bg:#fcebf2;
-  --f-head:"Lora",Georgia,"Times New Roman",serif;
+  --f-head:var(--f-body);
   --shadow:0 1px 2px rgba(80,40,55,.05),0 10px 28px -14px rgba(120,60,85,.22);
   /* небо и пейзаж: день */
   --sky1:#bcdcf0; --sky2:#e3eff4; --sky3:#fde3d6; --sun:#fff4d2; --sun-glow:rgba(255,226,160,.55); --cloud:rgba(255,255,255,.85);

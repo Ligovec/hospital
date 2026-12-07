@@ -5,7 +5,7 @@
   --warm: #914521; --warm-soft: #fff0e7; --bar: #247786; --bar-other: #657f9c;
   --diagram: #1a1e2a; --diagram-ink: #e8effa;
   --shadow: 0 16px 48px #243d5810;
-  font: 16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font: 17px/1.65 "Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
