@@ -1,0 +1,227 @@
+.organ-catalog-tools {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.5rem 1rem;
+  margin:1.55rem 0 .85rem;
+}
+.section-proto .organ-catalog-tools h2 { margin:0 }
+.organ-controls {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.45rem .7rem;
+}
+.organ-control {
+  display:inline-flex;
+  align-items:center;
+  gap:.35rem;
+  padding:.42rem .7rem;
+  color:var(--study-accent,var(--catalog-accent));
+  background:var(--paper);
+  border:1px solid currentColor;
+  border-radius:8px;
+  font:inherit;
+  font-size:.84rem;
+  cursor:pointer;
+}
+.organ-control:hover { background:var(--study-tint,var(--catalog-soft)) }
+.organ-control:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+.organ-controls .organ-control svg { flex:none; width:16px; height:16px; margin:0 }
+.organ-icon-play,[data-organ-motion="paused"] .organ-icon-pause { display:none }
+[data-organ-motion="paused"] .organ-icon-play { display:inline }
+.organ-state { font-size:.8rem; color:var(--ink-2) }
+.organ-state:empty { display:none }
+
+.sp-card[data-section] {
+  grid-template-rows:auto min-content min-content min-content 1fr;
+}
+.organ-card-caption {
+  font-size:.85rem;
+  color:var(--study-accent);
+  line-height:1.3;
+}
+.organ-stage {
+  display:grid;
+  place-items:center;
+  width:100%;
+  min-width:0;
+  background:
+    radial-gradient(ellipse at 50% 48%,var(--study-tint),transparent 74%),
+    radial-gradient(circle,color-mix(in srgb,var(--study-accent) 24%,transparent) 1px,transparent 1.5px) 0 0/14px 14px;
+  border:1px solid color-mix(in srgb,var(--study-accent) 20%,var(--line));
+  border-radius:11px;
+}
+.organ-stage.organ-stage-small { background:none; border:0 }
+.organ-stage .organ-svg { display:block; width:100%; max-width:16rem; height:auto; margin:0 }
+.organ-stage-small .organ-svg { max-width:9.5rem }
+
+.study-hero .organ-demo {
+  grid-template-columns:minmax(0,1fr);
+  justify-items:stretch;
+  gap:.6rem;
+  padding:.65rem;
+}
+.organ-demo .organ-caption {
+  max-width:none;
+  width:auto;
+  padding:0 .2rem;
+  text-align:left;
+}
+.organ-demo .organ-caption > strong { font-size:1.06rem }
+.organ-demo .organ-caption .organ-anatomy-name { margin-top:.12rem }
+.organ-phases {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.35rem;
+  margin:.6rem 0;
+}
+.organ-demo .organ-phases span {
+  margin:0;
+  padding:.22rem .45rem;
+  color:var(--study-accent);
+  background:var(--study-tint);
+  border:1px solid color-mix(in srgb,var(--study-accent) 28%,var(--line));
+  border-radius:5px;
+  font-size:.76rem;
+}
+.organ-demo .organ-caption .organ-explained { color:var(--ink); margin:.45rem 0 }
+.organ-demo .organ-caption .organ-structure { font-size:.84rem }
+.organ-demo .organ-controls { margin-top:.7rem }
+
+.organ-move { animation-iteration-count:infinite; animation-play-state:paused }
+[data-organ-motion="playing"] .organ-move { animation-play-state:running }
+.heart-beat {
+  transform-origin:115px 78px;
+  animation-name:heart-beat;
+  animation-duration:2.6s;
+}
+.heart-ejection {
+  stroke-dasharray:20 100;
+  animation-name:heart-ejection;
+  animation-duration:2.6s;
+  animation-timing-function:linear;
+}
+@keyframes heart-beat {
+  0%, 62%, 100% { transform:scale(1) }
+  32% { transform:scale(.91,.87) }
+}
+@keyframes heart-ejection {
+  0%, 11% { opacity:0; stroke-dashoffset:20 }
+  20%, 35% { opacity:.9 }
+  49%, 100% { opacity:0; stroke-dashoffset:-100 }
+}
+.knee-load,.knee-meniscus {
+  animation-duration:3.6s;
+  animation-name:knee-load;
+  animation-timing-function:ease-in-out;
+}
+.knee-meniscus {
+  transform-origin:120px 101px;
+  animation-name:knee-meniscus;
+}
+@keyframes knee-load {
+  0%, 100% { transform:translateY(0) }
+  47%, 56% { transform:translateY(-3.2px) }
+}
+@keyframes knee-meniscus {
+  0%, 100% { transform:scale(1) }
+  47%, 56% { transform:translateY(-1px) scale(1.09,.68) }
+}
+.marrow-focus,.marrow-cells { animation-duration:4.8s }
+.marrow-focus { animation-name:marrow-focus }
+.marrow-cells { animation-name:marrow-cells }
+@keyframes marrow-focus {
+  0%, 55%, 100% { opacity:0 }
+  20%, 37% { opacity:1 }
+}
+@keyframes marrow-cells {
+  0%, 19%, 100% { opacity:1 }
+  40% { opacity:.25 }
+  70% { opacity:1; transform:translateY(-2px) }
+}
+.urine-flow {
+  stroke-dasharray:29 100;
+  animation-name:urine-flow;
+  animation-duration:3.7s;
+  animation-timing-function:linear;
+}
+@keyframes urine-flow {
+  0% { opacity:0; stroke-dashoffset:30 }
+  14%, 72% { opacity:1 }
+  91%, 100% { opacity:0; stroke-dashoffset:-102 }
+}
+.gut-wave {
+  animation-name:gut-wave;
+  animation-duration:3.8s;
+  animation-timing-function:linear;
+}
+@keyframes gut-wave {
+  0% { opacity:0; transform:translate(-5px,0) }
+  18%, 72% { opacity:1 }
+  44% { transform:translate(15px,-2px) }
+  87%, 100% { opacity:0; transform:translate(37px,0) }
+}
+.lungs-breath,.lungs-diaphragm { animation-duration:4.8s; animation-timing-function:ease-in-out }
+.lungs-breath { transform-origin:120px 52px; animation-name:lungs-breath }
+.lungs-diaphragm { animation-name:lungs-diaphragm; transform-origin:120px 156px }
+@keyframes lungs-breath {
+  0%, 100% { transform:scale(1) }
+  44%, 50% { transform:scale(1.09,1.08) }
+}
+@keyframes lungs-diaphragm {
+  0%, 100% { transform:translateY(0) scaleY(1) }
+  44%, 50% { transform:translateY(8px) scaleY(.55) }
+}
+.bronchus-ring,.bronchus-lumen {
+  transform-origin:150px 118px;
+  animation-duration:4.4s;
+  animation-timing-function:ease-in-out;
+}
+.bronchus-ring { animation-name:bronchus-ring }
+.bronchus-lumen { animation-name:bronchus-lumen }
+@keyframes bronchus-ring {
+  0%, 100% { stroke-width:3px }
+  47%, 64% { stroke-width:9px }
+}
+@keyframes bronchus-lumen {
+  0%, 100% { transform:scale(1.16) }
+  47%, 64% { transform:scale(.59) }
+}
+.muscle-contract {
+  animation-name:muscle-contract;
+  animation-duration:4s;
+  animation-timing-function:ease-in-out;
+  transform-origin:120px 90px;
+}
+@keyframes muscle-contract {
+  0%, 100% { transform:scale(1) }
+  44%, 60% { transform:scale(.82,1.19) }
+}
+@media (max-width:50rem) {
+  .organ-stage .organ-svg { max-width:13rem }
+  .organ-stage-small .organ-svg { max-width:8rem }
+}
+@media (max-width:34rem) {
+  .organ-stage-small .organ-svg { max-width:6.25rem }
+  .sp-card[data-section] {
+    grid-template-columns:5.25rem minmax(0,1fr);
+    grid-template-rows:repeat(3,min-content) 1fr;
+    column-gap:.7rem;
+  }
+  .sp-card[data-section] .organ-stage-small { grid-column:1; grid-row:1 / 5; align-self:center }
+  .sp-card[data-section] .sp-name,.sp-card[data-section] .organ-card-caption,
+  .sp-card[data-section] .sp-count,.sp-card[data-section] .sp-progress { grid-column:2; justify-self:stretch }
+  .sp-card[data-section] .sp-name { overflow-wrap:anywhere }
+}
+.gut-wall {
+  animation-name:gut-wall;
+  animation-duration:3.8s;
+  animation-timing-function:linear;
+}
+@keyframes gut-wall {
+  0%, 100% { stroke-width:6px; d:path("M78 108q-11 12-4 19 4 4 27-1 19-3 29 4 7 6-6 9-13 3-27 1-15-2-16 5-1 6 10 6 13-1 28-1 13 0 14-7") }
+  25% { d:path("M78 108q-11 12-4 16 4 2 27 2 19-3 29 4 7 6-6 9-13 3-27 1-15-2-16 5-1 6 10 6 13-1 28-1 13 0 14-7") }
+  60% { d:path("M78 108q-11 12-4 19 4 4 27-1 19-6 29 2 7 8-6 11-13 3-27 1-15-2-16 5-1 6 10 6 13-1 28-1 13 0 14-7") }
+}
