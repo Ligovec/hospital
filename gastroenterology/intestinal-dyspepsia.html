@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кишечная диспепсия · Госпитальная терапия · 5.7–5.8</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..700&amp;display=swap">
+<script>
+(() => {
+  let choice = 'dark';
+  try {
+    const saved = localStorage.getItem('hospital-gastro-preview-theme');
+    if (['dark', 'light', 'system'].includes(saved)) choice = saved;
+  } catch {}
+  const root = document.documentElement;
+  root.dataset.themeChoice = choice;
+  root.dataset.theme = choice === 'system'
+    ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    : choice;
+})();
+</script>
+<style>
+:root{color-scheme:light;--bg:#fcfaf5;--paper:#fffdf9;--ink:#212c22;--muted:#4e594d;--line:#dcded1;--leaf:#325e43;--deep:#193d2e;--cream:#e9efdf;--warm:#f6eadf;--red:#992b39;--redwash:#f7d8d8;--blue:#245c8d;--bluewash:#e1edf6;--green:#316446;--gut:#edc6ad;--wall:#fae3c9;--outline:#7a493d;--gold:#ffdf91;--shadow:0 12px 40px #172f1c0c}
+[data-theme=dark]{color-scheme:dark;--bg:#14221b;--paper:#1b2b22;--ink:#edf1e9;--muted:#bbcbbb;--line:#3a5142;--leaf:#a1dbad;--deep:#142e23;--cream:#233b2e;--warm:#393128;--red:#ff9daa;--redwash:#67333a;--blue:#a8d1ff;--bluewash:#2a4256;--green:#a4deb6;--gut:#a56f5d;--wall:#695643;--outline:#f2b89e;--gold:#ffde92;--shadow:0 12px 40px #101f1770}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1.6rem}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.63 "Golos Text",system-ui,sans-serif}a{color:var(--leaf);text-underline-offset:.18em}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}h1,h2,h3,p{margin:0}p+p{margin-top:.7rem}h2,h3{line-height:1.18;letter-spacing:-.025em}h2{font-size:clamp(1.75rem,4vw,2.7rem);margin:.35rem 0 1rem}h3{font-size:1.28rem;margin:1.5rem 0 .45rem}svg{display:block;width:100%;height:auto}.wrap{width:min(1110px,calc(100% - 3rem));margin:auto}.bar{background:var(--paper);border-bottom:1px solid var(--line);font-size:.87rem;font-weight:650}.bar .wrap{min-height:58px;display:flex;justify-content:space-between;align-items:center;gap:14px}.divider{padding:0 .35em;color:var(--leaf)}.skip{position:absolute;left:1rem;translate:0 -150%;background:var(--paper);padding:.5rem}.skip:focus{translate:0 0}.bar button,.control{border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-size:.86rem;line-height:1.25;font-weight:650;padding:.58rem .75rem;min-height:42px}
+.hero{background:#193e30;color:#f6fbf3;border-bottom:5px solid #bbd0a2}.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:3rem;padding:3.3rem 0 3.65rem;align-items:end}.kicker{color:var(--leaf);font-size:.79rem;letter-spacing:.065em;font-weight:750}.hero .kicker{color:#c6dfa7}.hero h1{line-height:.98;font-size:clamp(3rem,8vw,5.7rem);letter-spacing:-.071em;margin:.4rem 0 1.15rem}.lead{max-width:38ch;color:#e3ede3;font-size:clamp(1rem,2vw,1.19rem)}.hero-menu{display:grid;gap:9px}.hero-menu a{min-height:48px;display:flex;align-items:baseline;gap:.65rem;line-height:1.28;padding:.7rem .75rem;border-radius:8px;border:1px solid #ffffff42;color:#f6fbf3;text-decoration:none}.hero-menu a:hover{background:#ffffff16}.hero-menu span{color:#c6dfa7;font-weight:750}.hero-menu b{margin-left:auto;color:#c6dfa7}
+.content{padding-top:.4rem}.content>section{padding:2.35rem 0;border-bottom:1px solid var(--line)}.content>section:last-child{border:0}.prose-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:1rem 0}.prose-grid article{min-width:0;border-top:3px solid var(--leaf);background:var(--paper);padding:.85rem 1rem;border-radius:3px 3px 12px 12px;box-shadow:var(--shadow)}.prose-grid h3{margin:0 0 .5rem}.prose-grid p{font-size:.95rem}.callout{border-left:4px solid var(--leaf);border-radius:0 9px 9px 0;background:var(--cream);padding:.8rem 1rem;margin:1rem 0}.alert{background:var(--warm);border-color:var(--red)}.source,.muted{color:var(--muted);font-size:.87rem}.source{margin:.8rem 0 0;overflow-wrap:anywhere}.source a{display:inline}
+.figure{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:1.35rem 0;padding:1.15rem;box-shadow:var(--shadow)}.figure h3{margin:0 0 .3rem}.figure .intro{color:var(--muted);font-size:.9rem}.figure figcaption{font-size:.87rem;color:var(--muted);margin:.75rem 0 0}.figure .art{margin-top:.85rem;border-radius:12px;background:var(--cream);padding:.7rem}.figure .art svg{max-height:300px;max-width:670px;margin:auto}.art text{fill:var(--ink);font:650 16px system-ui}.art .small{font-size:13px;font-weight:600;fill:var(--muted)}.art .organ-stroke{stroke:var(--gut)}.art .outline{stroke:var(--outline)}.art .pathology{stroke:var(--red)}.art .luminal{fill:var(--redwash)}.art .wall{fill:var(--wall)}.art .mark{fill:var(--red);stroke:var(--paper);stroke-width:2}.art .call{stroke:var(--muted);stroke-width:1.2;fill:none}.art .tile{fill:var(--paper);stroke:var(--line)}
+.tab-buttons,.actions{display:flex;flex-wrap:wrap;gap:.44rem;margin-top:.7rem}.tab-buttons button[aria-pressed=true]{color:var(--leaf);border-color:var(--leaf);background:var(--cream);box-shadow:inset 0 -2px var(--leaf)}.control:hover{border-color:var(--leaf)}.actions{align-items:center}.actions .range{display:flex;align-items:center;gap:.55rem;flex:1;min-width:175px;font-size:.81rem;color:var(--muted)}.actions input{accent-color:var(--leaf);min-width:85px;flex:1}.status{border-top:1px solid var(--line);margin-top:.65rem;padding-top:.55rem;min-height:4.15em;font-size:.93rem}.status strong{color:var(--leaf)}[data-scenes] [data-when]{display:none}[data-scenes][data-state="0"] [data-when~="0"],[data-scenes][data-state="1"] [data-when~="1"],[data-scenes][data-state="2"] [data-when~="2"],[data-scenes][data-state="3"] [data-when~="3"]{display:initial}
+.route-art{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}.route-node{min-width:0;padding:.58rem;background:var(--paper);border:1px solid var(--line);border-radius:9px;font-size:.83rem;color:var(--muted);line-height:1.35}.route-node b{display:block;color:var(--ink);margin-bottom:.2em}.route-node.is-active{border-color:var(--leaf);box-shadow:inset 0 -3px var(--leaf);color:var(--ink)}.route-node.is-active b{color:var(--leaf)}
+.fig-compare{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}.fig-compare .art{min-width:0;display:grid;align-items:center}.vessel{fill:none;stroke:var(--blue);stroke-width:3}.cell{fill:var(--wall);stroke:var(--outline);stroke-width:1.3}.toxin{fill:var(--red)}.microbe{fill:var(--green)}.arrow{stroke:var(--leaf);fill:none;stroke-width:2}.cipher{fill:var(--gold);stroke:var(--outline);stroke-width:.7}.lesion{fill:var(--redwash);stroke:var(--red);stroke-width:2}.drift{offset-rotate:0deg;animation:travel 1.36s ease-in-out both}.drift.d2{animation-delay:.22s}.drift.d3{animation-delay:.44s}@keyframes travel{0%{offset-distance:0%;opacity:0}16%{opacity:1}91%{opacity:1}100%{offset-distance:100%;opacity:.18}}.ring-fire{transform-box:fill-box;transform-origin:center;animation:flare 1.12s ease-out both}@keyframes flare{from{transform:scale(.62);opacity:.35}to{transform:scale(1);opacity:1}}.draw-trace{stroke-dasharray:1;stroke-dashoffset:1;animation:draw-in 1.13s ease-out forwards}@keyframes draw-in{to{stroke-dashoffset:0}}
+.matrix{margin:1rem 0;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper)}table{width:100%;border-collapse:collapse;line-height:1.45;font-size:.9rem;min-width:650px}caption{text-align:left;padding:.75rem 1rem;font-weight:720}th,td{text-align:left;vertical-align:top;padding:.65rem .75rem;border-block-start:1px solid var(--line)}thead{background:var(--cream)}th[scope=row]{width:14%}.steps{padding-left:1.55em}.steps li{padding-left:.2em;margin:.55em 0}.steps li::marker{font-weight:750;color:var(--leaf)}details{border:1px solid var(--line);border-radius:10px;background:var(--paper);margin:.58rem 0}summary{padding:.75rem .95rem;font-weight:680;cursor:pointer}details p{padding:0 .95rem .85rem}footer{background:var(--paper);border-top:1px solid var(--line);color:var(--muted);font-size:.81rem;padding:1rem 0}
+@media(max-width:750px){.hero-grid{gap:1.3rem;grid-template-columns:1fr;padding:2.2rem 0 2.45rem}.prose-grid{grid-template-columns:1fr}.route-art{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.wrap{width:calc(100% - 1.65rem)}.figure{padding:.72rem}.figure .art{padding:.3rem}.fig-compare{grid-template-columns:1fr;gap:0}.status{min-height:0}table{min-width:0}table tbody tr{display:grid;grid-template-columns:1fr}table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}th[scope=row]{width:auto;background:var(--cream)}td::before{display:block;font-weight:750;color:var(--leaf)}td:nth-child(2)::before{content:"СРК"}td:nth-child(3)::before{content:"Язвенный колит"}td:nth-child(4)::before{content:"Болезнь Крона"}.bar .wrap{font-size:.77rem}.bar button{font-size:.76rem}.art .small{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}.drift{animation:none!important}}
+
+:root{--stage:#f1eee5;--stage-line:#dedbce;--art-text:#304139;--uc:#a82e54;--uc-tip:#ffd4d7;--cd:#743a91;--cd-tip:#f5dcff;--road-warm:#f9eee2;--road-blue:#e9f2f4;--road-lilac:#f2ecf6}
+[data-theme=dark]{--stage:#24362d;--stage-line:#486052;--art-text:#ecf0e5;--uc:#ff80a6;--uc-tip:#ffd2df;--cd:#dfa3fa;--cd-tip:#46274f;--road-warm:#3e332a;--road-blue:#273d42;--road-lilac:#3a3042}
+.hero h1{letter-spacing:-.043em;font-size:clamp(2.85rem,7.2vw,5.25rem)}
+.atlas{padding:0;overflow:hidden;border-radius:20px;margin-block:1.55rem}
+.atlas .fig-head{padding:1.05rem 1.15rem .72rem}
+.atlas h3{margin:0 0 .36rem;line-height:1.19}
+.atlas .scene-image{margin:0 .82rem}
+.atlas .art{margin:0;padding:.48rem;background:var(--stage);border:1px solid var(--stage-line);border-radius:13px;overflow:hidden;color:var(--art-text)}
+.atlas .art svg{max-width:740px;max-height:300px}
+.atlas .art .diagram-label{fill:var(--art-text);font:650 15px system-ui}
+.atlas .art .label-lines{fill:none;stroke:var(--art-text);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.72}
+.atlas .art .dot-trail{stroke:var(--uc);stroke-dasharray:3 5}
+.atlas .art .tissue-ink{fill:#4c201a}
+.atlas .atlas-twin{display:grid;grid-template-columns:1.07fr 1fr;gap:.55rem}
+.atlas .atlas-twin .art{display:grid;align-items:center}
+.atlas .roadmap{padding:1rem}
+.route-root{width:min(100%,36ch);margin:auto;text-align:center;background:var(--paper)}
+.atlas .route-node{border-radius:9px;padding:.65rem .69rem;line-height:1.32;border:1px solid var(--stage-line)}
+.atlas .route-node strong,.atlas .route-node small{display:block}
+.atlas .route-node strong{color:var(--ink);font-size:.92rem;margin-bottom:.3rem}
+.atlas .route-node small{font-size:.78rem;color:var(--muted)}
+.route-bus{width:67%;height:28px;display:grid;grid-template-columns:repeat(3,1fr);margin:auto;position:relative}
+.route-bus::before{content:"";position:absolute;inset:0 auto 50% 50%;border-left:2px solid var(--stage-line)}
+.route-bus::after{content:"";position:absolute;inset:50% 0 auto;border-top:2px solid var(--stage-line)}
+.route-bus i{position:absolute;height:50%;bottom:0;border-left:2px solid var(--stage-line)}
+.route-bus i:nth-child(2){left:50%}.route-bus i:nth-child(3){right:0}
+.route-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.route-inflammatory{background:var(--road-warm)}.route-antibiotics{background:var(--road-blue)}.route-absorption{background:var(--road-lilac)}
+.atlas[data-state="0"] .route-root,.atlas[data-state="1"] .route-inflammatory,.atlas[data-state="2"] .route-antibiotics,.atlas[data-state="3"] .route-absorption{border-color:var(--leaf);box-shadow:inset 0 -3px var(--leaf)}
+.atlas[data-state="1"] .route-bus i:nth-child(1),.atlas[data-state="2"] .route-bus i:nth-child(2),.atlas[data-state="3"] .route-bus i:nth-child(3){border-color:var(--leaf);z-index:1}
+.micro-art .commensal{fill:#3e795f}
+.micro-art .pathogen{fill:#783d81}
+.micro-art .epithelium{fill:url(#lining-fill);stroke:#975d53;stroke-width:1.15}
+.micro-art .nucleus{fill:#945b74;opacity:.92}
+.micro-art .erosion{stroke:#a44c5d}
+.atlas .phases{margin:.75rem .84rem 0;gap:.43rem}
+.atlas .phase{display:inline-flex;align-items:center;gap:.38rem;padding:.38rem .55rem;justify-content:flex-start;text-align:left;min-height:44px}
+.atlas .phase span{display:grid;place-items:center;background:var(--cream);border-radius:50%;min-width:1.32rem;height:1.32rem;font-size:.73rem;color:var(--leaf)}
+.atlas .phase[aria-pressed=true] span{background:var(--leaf);color:var(--bg)}
+.atlas .status{border:0;background:var(--cream);padding:.62rem .8rem;margin:.63rem .84rem 0;border-radius:10px;display:block;min-height:4.6em}
+.atlas .status strong{display:block}
+.legend{font-weight:680;white-space:normal}.legend::before{content:"";display:inline-block;width:.83em;height:.64em;border-radius:4px;margin-right:.23em}.legend.uc::before{background:var(--uc)}.legend.cd::before{background:repeating-linear-gradient(45deg,var(--cd),var(--cd) 2px,var(--cd-tip) 2px,var(--cd-tip) 4px)}
+.atlas .player{margin:.65rem .84rem 0}
+.atlas .player .control{min-height:44px}.atlas .player [data-back],.atlas .player [data-next]{width:44px;font-size:1.27rem;padding:.35rem}
+.atlas .player .play{min-width:8.5rem}.atlas .player .range{min-width:155px}
+.atlas figcaption{margin:.7rem 0 0;padding:.65rem 1rem;border-top:1px solid var(--line);font-size:.82rem}
+@media(max-width:640px){
+ .atlas .atlas-twin{grid-template-columns:1fr}
+ .atlas .atlas-twin .art svg{max-height:250px}
+ .atlas .fig-head{padding:.75rem .78rem .62rem}
+ .atlas .scene-image,.atlas .phases,.atlas .player,.atlas .status{margin-inline:.55rem}
+ .atlas .roadmap{padding:.55rem}
+ .route-options{grid-template-columns:1fr;width:calc(100% - 1.15rem);margin-inline-start:auto;position:relative;gap:.35rem}
+ .route-options::before{content:"";position:absolute;inset:-.4rem auto 1.3rem -.66rem;border-left:2px solid var(--stage-line)}
+ .route-options .route-node{position:relative;padding:.4rem .59rem}
+ .route-options .route-node::before{content:"";position:absolute;left:-.66rem;top:50%;width:.66rem;border-top:2px solid var(--stage-line)}
+ .route-root{text-align:left;margin-bottom:.38rem;width:auto}
+ .route-bus{display:none}
+ .atlas .route-node strong{font-size:.84rem;margin-bottom:.05rem}.atlas .route-node small{font-size:.76rem}
+ .atlas .art .diagram-label{font-size:16px}
+ .atlas .micro-art svg{max-height:none}
+ .atlas .status{min-height:0}
+}
+@media(max-width:400px){
+ .atlas .art{padding:.26rem}
+ .atlas .phases .phase{font-size:.77rem;min-height:42px}
+ .atlas .player .range{flex-basis:100%}
+ .legend{white-space:normal}
+}
+@media print{.player,.phases,.bar button{display:none!important}.atlas{break-inside:avoid;box-shadow:none}}
+
+/* Палитра раздела 5 по section-layout.css сайта госпитальной терапии. */
+:root{
+ --bg:#fcf8f6;--paper:#fffdfc;--ink:#2b2330;--muted:#5d5462;--line:#e0d3d6;
+ --leaf:#8a4c24;--cream:#faeddf;--warm:#f9e7da;--red:#982940;--redwash:#f3d9d8;
+ --blue:#385f89;--bluewash:#e7eef6;--green:#316446;--stage:#f4e8df;--stage-line:#ded0c4;
+ --art-text:#382b2e;--road-warm:#f9e9df;--road-blue:#e9eef4;--road-lilac:#f3e8ec;
+ --hero-edge:#dbc2ad;--shadow:0 1px 2px #5028370d,0 10px 28px -14px #783c5538;
+}
+:root[data-theme="dark"]{
+ --bg:#15131a;--paper:#1e1a23;--ink:#f0e9f1;--muted:#c3b8c6;--line:#3e3645;
+ --leaf:#f2bb8a;--cream:#3c2a20;--warm:#382522;--red:#ff9aac;--redwash:#633640;
+ --blue:#a8d1ff;--bluewash:#2b364b;--green:#a4deb6;--stage:#2c2227;--stage-line:#504040;
+ --art-text:#f3e8ee;--road-warm:#39282b;--road-blue:#2d3041;--road-lilac:#392939;
+ --hero-edge:#6f4f3c;--shadow:0 1px 2px #0005,0 10px 30px -14px #000a;
+}
+body{font-family:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.65}
+.wrap{width:min(1100px,calc(100% - 3rem))}
+.bar{font-size:.87rem;font-weight:600;background:var(--paper)}
+.bar .wrap{min-height:62px;padding-block:.4rem}
+.bar-nav{display:flex;flex-wrap:wrap;column-gap:.38rem;align-items:baseline}
+.bar-nav a{color:var(--ink);text-decoration:none}.bar-nav a:hover{text-decoration:underline}
+.bar-nav .divider{padding:0}
+.theme-picker{display:flex;align-items:center;gap:.45rem;color:var(--muted);font-size:.8rem}
+.theme-picker select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;min-height:42px;padding:.35rem .45rem}
+.theme-picker select:focus-visible{outline:2px solid var(--leaf);outline-offset:3px}
+.hero{background:linear-gradient(135deg,var(--cream),var(--paper) 86%);border-bottom:1px solid var(--hero-edge);color:var(--ink)}
+.hero-grid{grid-template-columns:1.44fr 1fr;gap:2rem;padding:2.05rem 0 2.15rem;align-items:center}
+.hero .kicker{color:var(--leaf);font-weight:650}
+.hero h1{font-size:clamp(2rem,4.7vw,2.64rem);line-height:1.1;letter-spacing:-.025em;margin:.4rem 0 .58rem}
+.lead{max-width:51ch;color:var(--muted);font-size:1.06rem}
+.hero-menu{gap:.44rem}
+.hero-menu a{min-height:42px;background:var(--paper);border-color:var(--line);color:var(--ink);font-size:.92rem;padding:.53rem .65rem}
+.hero-menu a:hover{background:var(--cream);border-color:var(--hero-edge)}
+.hero-menu span,.hero-menu b{color:var(--leaf)}
+.content>section{padding:1.95rem 0}
+.content h2{font-size:clamp(1.65rem,4vw,2.1rem);letter-spacing:-.018em}
+.prose-grid article{border-top-width:2px}
+.atlas .phase span{color:var(--leaf)}
+.atlas .phase[aria-pressed=true] span{color:var(--paper)}
+.atlas .figure-explanation{border-top:1px solid var(--line);margin:1rem .84rem 0;padding:.85rem .14rem .15rem}
+.figure-explanation h4{margin:0 0 .58rem;color:var(--ink);font-size:1rem;line-height:1.25}
+.explanation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.66rem}
+.explanation-grid p{margin:0;padding:.58rem .7rem .65rem;background:var(--bg);border:1px solid var(--line);border-radius:9px;font-size:.88rem;line-height:1.52}
+.explanation-grid strong{display:block;color:var(--leaf);margin-bottom:.24rem}
+.figure-explanation .source{font-size:.8rem}
+.atlas figcaption{color:var(--muted);font-size:.82rem;padding:.55rem .95rem}
+@media(max-width:750px){
+ .hero-grid{grid-template-columns:1fr;gap:1rem;padding:1.35rem 0 1.5rem}
+ .explanation-grid{grid-template-columns:1fr;gap:.43rem}
+}
+@media(max-width:520px){
+ .bar .wrap{flex-wrap:wrap;column-gap:.6rem;row-gap:.2rem}
+ .bar-nav,.theme-picker{font-size:.76rem}
+ .theme-picker{margin-inline-start:auto}
+ .wrap{width:calc(100% - 1.65rem)}
+ .atlas .figure-explanation{margin-inline:.55rem}
+}
+@media print{.theme-picker{display:none}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="bar"><div class="wrap">
+<nav class="bar-nav" aria-label="Раздел сайта"><a href="../index.html#home">Госпитальная терапия</a><span class="divider" aria-hidden="true">/</span><a href="../index.html#section-5">Гастроэнтерология</a></nav>
+<div class="theme-picker"><label for="theme">Тема</label>
+<select id="theme"><option value="dark" selected>Тёмная</option><option value="light">Светлая</option><option value="system">Как в системе</option></select>
+</div></div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid"><div><p class="kicker">Экзаменационные вопросы 5.7 и 5.8</p><h1>Кишечная диспепсия</h1><p class="lead">Как понять, что стоит за болью, вздутием и диареей, и выбрать исследование, которое изменит тактику.</p></div><div class="hero-menu"><a href="#q57"><span>5.7</span> Синдром раздражённого кишечника, язвенный колит, болезнь Крона <b aria-hidden="true">↓</b></a><a href="#q58"><span>5.8</span> Диарея после антибиотиков и целиакия <b aria-hidden="true">↓</b></a><a href="#practice">Клинические задачи <b aria-hidden="true">↓</b></a></div></div></section>
+<div class="wrap content">
+<section id="start"><p class="kicker">Диагностический маршрут</p><h2>Начни с характера симптомов</h2>
+<p>Кишечная диспепсия — учебное обозначение сочетания боли, вздутия и нарушения стула. При хронической диарее, обычно от четырёх недель, выясни, есть ли кровь, ночные симптомы, похудение или дефициты. Спроси про антибиотики и госпитализацию, лекарства со слабительным эффектом, путешествия, еду и семейный анамнез. Связь с дефекацией важна, но сама по себе не устанавливает причину.</p>
+<div class="callout alert"><strong>Сначала оцени срочность.</strong> Гипотония, тяжёлое обезвоживание, значимое кровотечение, перитонеальные симптомы или болезненное вздутие с прекращением отхождения стула требуют срочной оценки. Кровь в стуле, железодефицитная анемия, необъяснимое похудение, ночная диарея и лихорадка требуют поиска органической причины.</div>
+<figure class="figure atlas" id="route" data-scenes data-state="0" aria-labelledby="route-title">
+<div class="fig-head"><h3 id="route-title">Что исследовать первым</h3><p class="intro">Выбери клинический признак, чтобы увидеть следующий шаг.</p></div>
+<div class="scene-image">
+<div class="art roadmap">
+<div class="route-node route-root"><strong>Боль · вздутие · изменение стула</strong><small>Сначала оцени срочность и длительность симптомов</small></div>
+<div class="route-bus" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="route-options">
+ <div class="route-node route-inflammatory"><strong>Кровь или ночная диарея</strong><small>Поиск воспаления</small></div>
+ <div class="route-node route-antibiotics"><strong>Диарея после антибиотика</strong><small>Оценка на <i>C. difficile</i></small></div>
+ <div class="route-node route-absorption"><strong>Железодефицит или похудение</strong><small>Поиск мальабсорбции</small></div>
+</div></div></div>
+<div class="tab-buttons phases" role="group" aria-label="Выбрать этап"><button type="button" class="control phase" data-step="0" aria-pressed="true"><span aria-hidden="true">1</span>Первичная оценка</button><button type="button" class="control phase" data-step="1" aria-pressed="false"><span aria-hidden="true">2</span>Воспаление</button><button type="button" class="control phase" data-step="2" aria-pressed="false"><span aria-hidden="true">3</span>Недавний антибиотик</button><button type="button" class="control phase" data-step="3" aria-pressed="false"><span aria-hidden="true">4</span>Мальабсорбция</button></div>
+<div class="status" aria-live="polite"><strong>Первичная оценка</strong> Уточни длительность, форму стула, кровь, обезвоживание и лекарства. При нестабильном состоянии нужна срочная оценка.</div><template data-note="0"><strong>Первичная оценка</strong> Уточни длительность, форму стула, кровь, обезвоживание и лекарства. При нестабильном состоянии нужна срочная оценка.</template><template data-note="1"><strong>Воспаление</strong> Кровь, ночная диарея и похудение требуют поиска органической причины. Оцени лабораторные признаки воспаления и необходимость илеоколоноскопии.</template><template data-note="2"><strong>Недавний антибиотик</strong> При новой необъяснимой диарее три и более раз за сутки оцени вероятность инфекции Clostridioides difficile и показания к исследованию неоформленного стула.</template><template data-note="3"><strong>Мальабсорбция</strong> При дефиците железа, стеаторее или похудении рассмотри целиакию и другие причины мальабсорбции. Серологию целиакии выполняют на фоне глютена.</template>
+<div class="actions player" role="group" aria-label="Управление анимацией">
+<button type="button" class="control" data-back aria-label="Предыдущий этап">‹</button>
+<button type="button" class="control play" data-play aria-pressed="false">▶ Воспроизвести</button>
+<button type="button" class="control" data-next aria-label="Следующий этап">›</button>
+<label class="range"><span data-counter>1 из 4</span><input type="range" min="0" max="3" value="0" step="1" aria-label="Этап анимации"></label>
+</div><section class="figure-explanation" aria-labelledby="route-explanation"><h4 id="route-explanation">Как читать схему</h4><div class="explanation-grid"><p><strong>Читай сверху вниз</strong>Сначала оцени, стабилен ли пациент. Три нижние ветви показывают, какие признаки задают направление поиска. Они могут сочетаться у одного пациента.</p><p><strong>Почему важен тип жалоб</strong>Кровь или ночная диарея повышают вероятность органической причины. Недавние антибиотики заставляют подумать об инфекции <i>Clostridioides difficile</i>. Железодефицит без явной кровопотери может быть следствием нарушения всасывания.</p><p><strong>Как выбрать исследование</strong>Кровь и ночная диарея ведут к оценке воспаления и решению вопроса об эндоскопии. При новой необъяснимой диарее после антибиотика исследуют неоформленный стул на <i>C. difficile</i>. При подозрении на целиакию начинают с серологии на фоне употребления глютена.</p></div><p class="source"><a href="https://academic.oup.com/ecco-jcc/article/19/7/jjaf106/8219802">Европейские рекомендации по диагностике воспалительных заболеваний кишечника, 2025</a> · <a href="https://base.garant.ru/411204693/">Минздрав России, энтероколит, вызванный Clostridioides difficile, 2024</a> · <a href="https://doi.org/10.1002/ueg2.70119">Европейские рекомендации по диагностике целиакии, 2025</a></p></section>
+<figcaption>Ветви могут пересекаться. Очерёдность обследования зависит от состояния пациента.</figcaption></figure>
+<p class="source"><a href="https://base.garant.ru/411220057/">Минздрав России, синдром раздражённого кишечника, 2024, раздел 2</a> · <a href="https://academic.oup.com/ecco-jcc/article/19/7/jjaf106/8219802">Европейские рекомендации по диагностике воспалительных заболеваний кишечника, 2025</a></p>
+</section>
+<section id="q57"><p class="kicker">Вопрос 5.7</p><h2>Синдром раздражённого кишечника, язвенный колит и болезнь Крона</h2>
+<div class="prose-grid">
+<article><h3>Синдром раздражённого кишечника</h3><p>Синдром раздражённого кишечника (СРК) — расстройство взаимодействия кишечника и мозга. Висцеральная гиперчувствительность и изменение моторики объясняют, почему растяжение кишки может причинять боль при отсутствии характерного воспалительного повреждения. Возможны варианты с диареей, запором, смешанный и неклассифицируемый.</p></article>
+<article><h3>Язвенный колит</h3><p>Язвенный колит (ЯК) классически начинается с прямой кишки и распространяется непрерывно вверх по толстой кишке. Воспаление главным образом слизистое. Отсюда кровоточивость, слизь, императивные позывы и тенезмы. Воспаление может ограничиться прямой кишкой.</p></article>
+<article><h3>Болезнь Крона</h3><p>Болезнь Крона (БК) может поражать любой отдел пищеварительного тракта, часто терминальный отдел подвздошной кишки и толстую кишку. Участки поражения перемежаются сохранными. Воспаление может охватывать всю толщину стенки. Этим объясняются стриктуры, свищи, абсцессы и перианальные осложнения.</p></article>
+</div>
+<figure class="figure atlas" id="bowel" data-scenes data-state="0" aria-labelledby="bowel-title">
+<div class="fig-head"><h3 id="bowel-title">Распределение воспаления и глубина поражения</h3><p class="intro">На плане кишки видно, какие участки затронуты. На срезе стенки видно, как глубоко может идти воспаление.</p></div>
+<div class="scene-image"><div class="atlas-twin"><div class="art organ-art"><svg viewBox="0 0 400 290" role="img"><title>Толстая кишка спереди. Слепая кишка расположена справа у пациента, слева на изображении.</title>
+<defs>
+<linearGradient id="colon-fill" x2="0.85" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f8caaa"/><stop offset=".52" stop-color="#db956e"/><stop offset="1" stop-color="#a85d44"/></linearGradient>
+<linearGradient id="colon-light"><stop stop-color="#fff5db" stop-opacity=".85"/><stop offset="1" stop-color="#fff5db" stop-opacity=".05"/></linearGradient>
+<pattern id="colon-spots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#ffd7cc"/><circle cx="6" cy="6" r="1" fill="#ffd7cc"/></pattern>
+</defs>
+<path d="M88 199 C78 208 80 218 88 224 C92 228 89 235 84 239" fill="none" stroke="#9e604c" stroke-width="8" stroke-linecap="round"/>
+<path d="M88 199 C78 208 80 218 88 224 C92 228 89 235 84 239" fill="none" stroke="#df9e7a" stroke-width="5" stroke-linecap="round"/>
+<path d="M88 206 C68 204 62 187 64 168 C67 142 62 109 70 82 C77 61 98 59 121 62 Q179 75 228 62 C268 50 294 61 298 89 C304 122 292 147 300 166 C306 184 285 192 267 190 C244 187 222 201 221 221 C220 230 225 234 224 256" fill="none" stroke="#8f5441" stroke-width="38" stroke-linecap="round" />
+<path d="M88 206 C68 204 62 187 64 168 C67 142 62 109 70 82 C77 61 98 59 121 62 Q179 75 228 62 C268 50 294 61 298 89 C304 122 292 147 300 166 C306 184 285 192 267 190 C244 187 222 201 221 221 C220 230 225 234 224 256" fill="none" stroke="url(#colon-fill)" stroke-width="35" stroke-linecap="round"/>
+<path d="M88 206 C68 204 62 187 64 168 C67 142 62 109 70 82 C77 61 98 59 121 62 Q179 75 228 62 C268 50 294 61 298 89 C304 122 292 147 300 166 C306 184 285 192 267 190 C244 187 222 201 221 221 C220 230 225 234 224 256" transform="translate(-6 -3)" fill="none" stroke="url(#colon-light)" stroke-width="10" stroke-opacity=".48" stroke-linecap="round"/>
+<path transform="translate(67 151) rotate(-10)" d="M-15 -4 Q-4 3 8 -4" fill="none" stroke="#804733" stroke-width="1.6" opacity=".58"/><path transform="translate(67 130) rotate(-4)" d="M-15 -4 Q-4 3 8 -4" fill="none" stroke="#804733" stroke-width="1.6" opacity=".58"/><path transform="translate(68 109) rotate(6)" d="M-15 -4 Q-4 3 8 -4" fill="none" stroke="#804733" stroke-width="1.6" opacity=".58"/><path transform="translate(72 89) rotate(20)" d="M-15 -4 Q-4 3 8 -4" fill="none" stroke="#804733" stroke-width="1.6" opacity=".58"/><path transform="translate(93 66) rotate(79)" d="M-15 -4 Q-4 3 8 -4" fill="none" stroke="#804733" stroke-width="1.6" opacity=".58"/><path transform="translate(119 65) rotate(101)" d="M-15 -4 Q-4 3 8 -4" fill="none" stroke="#804733" stroke-width="1.6" opacity=".58"/><path transform="translate(142 69) rotate(101)" d="M-15 -4 Q-4 3 8 -4" fill="none" stroke="#804733" stroke-width="1.6" opacity=".58"/><path transform="translate(166 70) rotate(94)" d="M-15 -4 Q-4 3 8 -4" fill="none" stroke="#804733" stroke-width="1.6" opacity=".58"/><path transform="translate(191 69) rotate(84)" d="M-15 -4 Q-4 3 8 -4" fill="none" stroke="#804733" stroke-width="1.6" opacity=".58"/><path transform="translate(215 66) rotate(75)" d="M-15 -4 Q-4 3 8 -4" fill="none" stroke="#804733" stroke-width="1.6" opacity=".58"/><path transform="translate(243 61) rotate(83)" d="M-15 -4 Q-4 3 8 -4" fill="none" stroke="#804733" stroke-width="1.6" opacity=".58"/><path transform="translate(267 64) rotate(100)" d="M-15 -4 Q-4 3 8 -4" fill="none" stroke="#804733" stroke-width="1.6" opacity=".58"/><path transform="translate(288 77) rotate(145)" d="M-15 -4 Q-4 3 8 -4" fill="none" stroke="#804733" stroke-width="1.6" opacity=".58"/><path transform="translate(298 99) rotate(180)" d="M-15 -4 Q-4 3 8 -4" fill="none" stroke="#804733" stroke-width="1.6" opacity=".58"/><path transform="translate(297 126) rotate(185)" d="M-15 -4 Q-4 3 8 -4" fill="none" stroke="#804733" stroke-width="1.6" opacity=".58"/><path transform="translate(300 151) rotate(177)" d="M-15 -4 Q-4 3 8 -4" fill="none" stroke="#804733" stroke-width="1.6" opacity=".58"/><path transform="translate(293 171) rotate(153)" d="M-15 -4 Q-4 3 8 -4" fill="none" stroke="#804733" stroke-width="1.6" opacity=".58"/><path transform="translate(275 186) rotate(95)" d="M-15 -4 Q-4 3 8 -4" fill="none" stroke="#804733" stroke-width="1.6" opacity=".58"/><path transform="translate(249 191) rotate(65)" d="M-15 -4 Q-4 3 8 -4" fill="none" stroke="#804733" stroke-width="1.6" opacity=".58"/>
+<path d="M169 183 C142 192 134 172 112 177 C103 179 98 186 91 190" fill="none" stroke="#8f5746" stroke-width="20" stroke-linecap="round"/>
+<path d="M169 183 C142 192 134 172 112 177 C103 179 98 186 91 190" fill="none" stroke="#edb392" stroke-width="17" stroke-linecap="round"/>
+<path d="M169 183 C142 192 134 172 112 177 C103 179 98 186 91 190" transform="translate(0 -3)" fill="none" stroke="#fde2c2" stroke-width="4" stroke-linecap="round"/>
+<g data-when="1" class="lesion-focus">
+<path d="M224 255 C225 235 220 230 221 221 C222 201 244 187 267 190 C285 192 306 184 300 166 C294 151 299 135 300 113" pathLength="1" data-anim="trace" fill="none" stroke="var(--uc)" stroke-width="13" stroke-linecap="round"/>
+<path d="M224 255 C225 235 220 230 221 221 C222 201 244 187 267 190 C285 192 306 184 300 166 C294 151 299 135 300 113" fill="none" stroke="var(--uc-tip)" stroke-width="2.3" stroke-linecap="round" opacity=".84"/>
+</g>
+<g data-when="2" class="lesion-focus" fill="none" stroke-linecap="round">
+<path d="M100 185 Q115 174 128 181 Q148 194 165 184 M65 107 Q62 130 65 144 M154 69 Q170 72 184 69" pathLength="1" data-anim="trace" stroke="var(--cd)" stroke-width="15"/>
+<path d="M100 185 Q115 174 128 181 Q148 194 165 184 M65 107 Q62 130 65 144 M154 69 Q170 72 184 69" stroke="url(#colon-spots)" stroke-width="8"/>
+</g>
+<g class="label-lines">
+<path d="M178 57V34"/><path d="M74 194H27V231"/><path d="M134 183L143 150H165"/>
+<path d="M266 189L287 212H313"/><path d="M226 243H265V262"/>
+</g>
+<text class="diagram-label" x="178" y="24" text-anchor="middle">Ободочная кишка</text>
+<text class="diagram-label" x="18" y="250">Слепая кишка</text>
+<text class="diagram-label" x="166" y="134">Подвздошная</text><text class="diagram-label" x="166" y="150">кишка</text>
+<text class="diagram-label" x="290" y="231">Сигмовидная</text><text class="diagram-label" x="290" y="247">кишка</text>
+<text class="diagram-label" x="246" y="279">Прямая кишка</text></svg></div><div class="art depth-art"><svg viewBox="0 0 370 290" role="img"><title>Условный срез стенки толстой кишки со слизистым, подслизистым и мышечным слоями.</title>
+<defs><pattern id="fibers" width="12" height="7" patternUnits="userSpaceOnUse"><path d="M-3 6l12 -7m0 7l12 -7" stroke="#8e4a4b" stroke-width="1" opacity=".46"/></pattern>
+<pattern id="tissue-dots" width="16" height="11" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1" fill="#935954" opacity=".5"/><circle cx="10" cy="8" r="1" fill="#935954" opacity=".5"/></pattern></defs>
+<text class="diagram-label" x="20" y="78">Просвет кишки</text>
+<path d="M20 111 Q33 101 45 110 T71 109 T97 110 T123 110 T149 109 T175 110 T201 110 L215 110 V150H20Z" fill="#f3b99e"/>
+<rect x="20" y="150" width="195" height="28" fill="#f6dbb3"/>
+<rect x="20" y="178" width="195" height="47" fill="#d38880"/>
+<rect x="20" y="178" width="195" height="47" fill="url(#fibers)"/>
+<path d="M20 111 Q33 101 45 110 T71 109 T97 110 T123 110 T149 109 T175 110 T201 110 L215 110 V150H20Z" fill="url(#tissue-dots)"/>
+<path d="M20 225H215" stroke="#834b45" stroke-width="2"/>
+<path d="M37 118v18q0 7 6 7t6 -7v-18m23 0v18q0 7 6 7t6-7v-18m20 0v18q0 7 6 7t6-7v-18m21 0v18q0 7 6 7t6-7v-18m21 0v18q0 7 6 7t6-7v-18m20 0v18q0 7 6 7t6-7v-18" fill="none" stroke="#a95751" stroke-width="2.4" opacity=".65"/>
+<path d="M29 117 Q53 102 75 113 T119 117 T155 112 Q175 107 204 119V146 H29Z" data-when="1" data-anim="emerge" fill="var(--uc)" fill-opacity=".72" stroke="var(--uc)" stroke-width="2"/>
+<path d="M75 111 Q91 112 96 129 C102 147 126 152 125 181 Q124 200 146 226 L114 226 Q106 217 101 196 C97 175 97 158 85 146 Q71 132 66 109Z" data-when="2" data-anim="emerge" fill="var(--cd)" fill-opacity=".85" stroke="var(--cd)" stroke-width="2"/>
+<path d="M144 224 Q158 234 177 238" data-when="2" stroke="var(--cd)" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 5" fill="none"/>
+<g class="label-lines"><path d="M215 129H228"/><path d="M215 164H228"/><path d="M215 200H228"/></g>
+<text class="diagram-label" x="236" y="134">Слизистая</text>
+<text class="diagram-label" x="236" y="169">Подслизистая</text>
+<text class="diagram-label" x="236" y="205">Мышечный слой</text>
+<text class="diagram-label" x="20" y="265" data-when="2">Глубокая щель может стать ходом свища</text></svg></div></div></div>
+<div class="tab-buttons phases" role="group" aria-label="Выбрать этап"><button type="button" class="control phase" data-step="0" aria-pressed="true"><span aria-hidden="true">1</span>Синдром раздражённого кишечника</button><button type="button" class="control phase" data-step="1" aria-pressed="false"><span aria-hidden="true">2</span>Язвенный колит</button><button type="button" class="control phase" data-step="2" aria-pressed="false"><span aria-hidden="true">3</span>Болезнь Крона</button></div>
+<div class="status" aria-live="polite"><strong>Синдром раздражённого кишечника</strong> Типичных воспалительных очагов нет. Боль может быть связана с повышенной чувствительностью к растяжению и изменением моторики.</div><template data-note="0"><strong>Синдром раздражённого кишечника</strong> Типичных воспалительных очагов нет. Боль может быть связана с повышенной чувствительностью к растяжению и изменением моторики.</template><template data-note="1"><strong>Язвенный колит</strong> Непрерывная <span class="legend uc">розовая полоса</span> идёт от прямой кишки вверх по толстой. Основное поражение — в слизистой.</template><template data-note="2"><strong>Болезнь Крона</strong> <span class="legend cd">Отдельные очаги с точечным рисунком</span> видны в терминальной подвздошной и ободочной кишке. Воспаление может пройти всю стенку и привести к свищу.</template>
+<div class="actions player" role="group" aria-label="Управление анимацией">
+<button type="button" class="control" data-back aria-label="Предыдущий этап">‹</button>
+<button type="button" class="control play" data-play aria-pressed="false">▶ Воспроизвести</button>
+<button type="button" class="control" data-next aria-label="Следующий этап">›</button>
+<label class="range"><span data-counter>1 из 3</span><input type="range" min="0" max="2" value="0" step="1" aria-label="Этап анимации"></label>
+</div><section class="figure-explanation" aria-labelledby="bowel-explanation"><h4 id="bowel-explanation">Как читать схему</h4><div class="explanation-grid"><p><strong>Сравни две части рисунка</strong>На плане кишки цвет показывает, <em>где</em> находится воспаление. На срезе стенки видно, <em>как глубоко</em> оно может распространяться. При синдроме раздражённого кишечника (СРК) типичного воспалительного очага нет.</p><p><strong>Откуда берутся симптомы</strong>При язвенном колите повреждение слизистой прямой кишки объясняет кровь и болезненные ложные позывы. При болезни Крона глубокие язвы могут перейти в свищ или абсцесс, а заживление с фиброзом может сузить просвет и вызвать непроходимость.</p><p><strong>Что искать при обследовании</strong>Протяжённость и состояние слизистой оценивают при илеоколоноскопии с биопсиями. Чтобы оценить тонкую кишку, глубину поражения или осложнения болезни Крона за пределами стенки, добавляют ультразвуковое исследование кишечника или магнитно-резонансную визуализацию по показаниям.</p></div><p class="source"><a href="https://base.garant.ru/409097264/">Минздрав России, язвенный колит, 2024</a> · <a href="https://base.garant.ru/409455267/">Минздрав России, болезнь Крона, 2024</a> · <a href="https://academic.oup.com/ecco-jcc/article/19/7/jjaf106/8219802">Европейские рекомендации по диагностике воспалительных заболеваний кишечника, 2025</a></p></section>
+<figcaption>Вид спереди. Выделены типичные варианты поражения. Схема слоёв условна и не передаёт их толщину в масштабе.</figcaption></figure>
+<div class="matrix"><table><caption>Какие признаки меняют вероятность диагноза</caption><thead><tr><th scope="col">Признак</th><th scope="col">СРК</th><th scope="col">Язвенный колит</th><th scope="col">Болезнь Крона</th></tr></thead><tbody>
+<tr><th scope="row">Жалобы</th><td>Боль связана с дефекацией или изменением стула. Вздутие, диарея или запор.</td><td>Кровь в стуле, срочные позывы, тенезмы. При проктите частота стула может быть обычной.</td><td>Диарея, боль, похудение. Кровь возможна, особенно при колите. Спроси о перианальных свищах.</td></tr>
+<tr><th scope="row">Эндоскопия</th><td>Если выполнена, типичных воспалительных изменений нет.</td><td>Непрерывное воспаление, исчезновение сосудистого рисунка, контактная кровоточивость, эрозии или язвы.</td><td>Афты, глубокие продольные язвы, участки неизменённой слизистой. При выраженном поражении возможна «булыжная мостовая».</td></tr>
+<tr><th scope="row">Биопсии</th><td>При хронической водянистой диарее нужны по показаниям, даже при нормальной слизистой, чтобы исключить микроскопический колит.</td><td>Признаки хронического активного колита, например деформация крипт и базальный плазмоцитоз.</td><td>Фокальные изменения. Неказеозные гранулёмы могут поддержать диагноз после исключения других причин. Отсутствие гранулём ничего не исключает само по себе.</td></tr>
+<tr><th scope="row">Что меняет тактику</th><td>Кровь, похудение, лихорадка, анемия и ночная диарея требуют расширить обследование.</td><td>Острый тяжёлый колит, токсический мегаколон, кровотечение, перфорация.</td><td>Непроходимость из-за стриктуры, свищ, абсцесс, перфорация.</td></tr>
+</tbody></table></div>
+<p class="muted">Типичные рисунки поражения имеют исключения. Например, после терапии язвенный колит может выглядеть прерывистым. Глубину поражения при болезни Крона оценивать по одной поверхностной биопсии нельзя.</p>
+<h3>Как подтвердить или пересмотреть гипотезу</h3>
+<ol class="steps">
+<li><strong>Подозрение на воспаление.</strong> Общий анализ крови, С-реактивный белок, альбумин и фекальный кальпротектин помогают выбрать дальнейшее обследование. Кальпротектин отражает воспаление, может повышаться при инфекции и на фоне некоторых лекарств. Нормальное значение снижает вероятность активного колита, однако не исключает изолированное поражение тонкой кишки или другую органическую причину.</li>
+<li><strong>Подозрение на воспалительное заболевание кишечника (ВЗК).</strong> Исключи инфекцию кала по анамнезу и клинической картине, включая <i>C. difficile</i> при колите и соответствующем контексте. Основное исследование — илеоколоноскопия с биопсиями из нескольких сегментов, в том числе из видимо неизменённых участков. При остром тяжёлом колите объём эндоскопии ограничивают по решению стационара. При подозрении на БК дополнительно оценивают тонкую кишку и стенку методом магнитно-резонансной энтерографии или экспертного ультразвукового исследования кишечника. При перианальных свищах информативна магнитно-резонансная томография малого таза.</li>
+<li><strong>Картина соответствует СРК.</strong> По российским рекомендациям и Римским критериям IV нужна рецидивирующая боль в животе в среднем не реже одного дня в неделю за последние три месяца, с началом симптомов не менее чем за шесть месяцев до диагноза. Нужны хотя бы два признака: связь с дефекацией, изменение частоты стула или его формы. При диарее учитывают целиакию и воспаление. Российские клинические рекомендации 2024 года рекомендуют взрослым с СРК колоноскопию с биопсиями терминального отдела подвздошной и ободочной кишки для исключения органических заболеваний (с. 14–15, убедительность B, достоверность 3). Американская коллегия гастроэнтерологов рекомендует не выполнять колоноскопию рутинно пациентам младше 45 лет с симптомами СРК без тревожных признаков (условная рекомендация, низкое качество доказательств).</li>
+</ol>
+<div class="callout"><strong>Что изменилось в 2026 году.</strong> В международных Римских критериях V для СРК вернули дискомфорт и снизили порог боли или дискомфорта до трёх дней в месяц. В российской редакции рекомендаций 2024 года приведены Римские критерии IV. Для экзамена их лучше озвучивать с названием редакции.</div>
+<p><strong>Ориентир по лечению.</strong> При СРК подход зависит от ведущего симптома и подтипа. При лёгком или умеренном ЯК месалазин применяют с учётом протяжённости и локализации. При ВЗК глюкокортикостероиды могут использоваться для индукции ремиссии, поддерживающее лечение подбирают отдельно. При БК выбор терапии и вмешательства определяется локализацией, активностью, риском прогрессирования и наличием свища, абсцесса или стеноза.</p>
+<p class="source"><a href="https://base.garant.ru/411220057/">СРК, Минздрав России, редакция 2024</a> · <a href="https://base.garant.ru/409097264/">Язвенный колит у взрослых, Минздрав России, 2024</a> · <a href="https://base.garant.ru/409455267/">Болезнь Крона у взрослых, Минздрав России, 2024</a> · <a href="https://academic.oup.com/ecco-jcc/article/19/7/jjaf106/8219802">Европейские рекомендации, 2025, рекомендация 1 (уровень доказательств 5, согласие 94%)</a> · <a href="https://theromefoundation.org/rome-v-criteria/">Римские критерии V, 2026</a> · <a href="https://doi.org/10.14309/AJG.0000000000001036">Американская коллегия гастроэнтерологов, 2021</a></p>
+</section>
+<section id="q58"><p class="kicker">Вопрос 5.8</p><h2>Диарея после антибиотиков и целиакия</h2>
+<h3>От побочного эффекта антибиотика до псевдомембранозного колита</h3>
+<p>Антибиотик-ассоциированная диарея (ААД) возникает во время терапии или после неё при временной связи с антибиотиком и отсутствии лучшего объяснения. Антибиотик может повлиять на моторику и нарушить метаболизм микробиоты. Отдельная причина — инфекция токсигенным <i>Clostridioides difficile</i> (<i>C. difficile</i>). Снижение колонизационной устойчивости облегчает её размножение. Токсины нарушают барьер и вызывают воспаление, иногда с образованием псевдомембран из фибрина, слизи, клеток воспаления и детрита. Псевдомембраны находят не у всех больных.</p>
+<figure class="figure atlas" id="colitis" data-scenes data-state="0" aria-labelledby="colitis-title">
+<div class="fig-head"><h3 id="colitis-title">Как формируется псевдомембрана</h3><p class="intro">Проследи путь от изменения микробиоты до наложений на повреждённой слизистой.</p></div>
+<div class="scene-image"><div class="art micro-art"><svg viewBox="0 0 520 275" role="img"><title>Условная схема слизистой толстой кишки: микробиота, Clostridioides difficile, действие токсинов и псевдомембрана.</title>
+<defs>
+<linearGradient id="lining-fill" x2="0" y2="1"><stop stop-color="#fbd3a9"/><stop offset="1" stop-color="#dc927b"/></linearGradient>
+<linearGradient id="plaque-fill" x2="0" y2="1"><stop stop-color="#fff5c6"/><stop offset="1" stop-color="#e4b85c"/></linearGradient>
+<pattern id="lining-dots" width="18" height="13" patternUnits="userSpaceOnUse"><circle cx="4" cy="6" r="1.2" fill="#995765" opacity=".36"/><circle cx="13" cy="10" r="1" fill="#995765" opacity=".38"/></pattern>
+</defs>
+<text class="diagram-label" x="30" y="34">Просвет толстой кишки</text>
+<path d="M30 154 H490V229Q490 239 478 239H42Q30 239 30 229Z" fill="#e9b5ad"/>
+<path d="M30 197H490V229Q490 239 478 239H42Q30 239 30 229Z" fill="url(#lining-dots)"/>
+<path d="M45 219Q62 211 78 219 T112 219 T146 219 T180 219 T214 219 T248 219 T282 219 T316 219 T350 219 T384 219 T418 219 T452 219" fill="none" stroke="#a55d65" stroke-width="2.4" opacity=".55"/>
+<g data-when="0 1"><path d="M31 152H488" fill="none" stroke="#e8a077" stroke-width="3"/><g transform="translate(53 153)"><path d="M-13 0 Q0 -3 13 0 L12 31 Q0 37 -12 31Z" class="epithelium"/><ellipse cx="0" cy="24" rx="4.3" ry="6" class="nucleus"/></g><g transform="translate(86 153)"><path d="M-13 0 Q0 -3 13 0 L12 31 Q0 37 -12 31Z" class="epithelium"/><ellipse cx="0" cy="24" rx="4.3" ry="6" class="nucleus"/></g><g transform="translate(119 153)"><path d="M-13 0 Q0 -3 13 0 L12 31 Q0 37 -12 31Z" class="epithelium"/><ellipse cx="0" cy="24" rx="4.3" ry="6" class="nucleus"/></g><g transform="translate(152 153)"><path d="M-13 0 Q0 -3 13 0 L12 31 Q0 37 -12 31Z" class="epithelium"/><ellipse cx="0" cy="24" rx="4.3" ry="6" class="nucleus"/></g><g transform="translate(185 153)"><path d="M-13 0 Q0 -3 13 0 L12 31 Q0 37 -12 31Z" class="epithelium"/><ellipse cx="0" cy="24" rx="4.3" ry="6" class="nucleus"/></g><g transform="translate(218 153)"><path d="M-13 0 Q0 -3 13 0 L12 31 Q0 37 -12 31Z" class="epithelium"/><ellipse cx="0" cy="24" rx="4.3" ry="6" class="nucleus"/></g><g transform="translate(251 153)"><path d="M-13 0 Q0 -3 13 0 L12 31 Q0 37 -12 31Z" class="epithelium"/><ellipse cx="0" cy="24" rx="4.3" ry="6" class="nucleus"/></g><g transform="translate(284 153)"><path d="M-13 0 Q0 -3 13 0 L12 31 Q0 37 -12 31Z" class="epithelium"/><ellipse cx="0" cy="24" rx="4.3" ry="6" class="nucleus"/></g><g transform="translate(317 153)"><path d="M-13 0 Q0 -3 13 0 L12 31 Q0 37 -12 31Z" class="epithelium"/><ellipse cx="0" cy="24" rx="4.3" ry="6" class="nucleus"/></g><g transform="translate(350 153)"><path d="M-13 0 Q0 -3 13 0 L12 31 Q0 37 -12 31Z" class="epithelium"/><ellipse cx="0" cy="24" rx="4.3" ry="6" class="nucleus"/></g><g transform="translate(383 153)"><path d="M-13 0 Q0 -3 13 0 L12 31 Q0 37 -12 31Z" class="epithelium"/><ellipse cx="0" cy="24" rx="4.3" ry="6" class="nucleus"/></g><g transform="translate(416 153)"><path d="M-13 0 Q0 -3 13 0 L12 31 Q0 37 -12 31Z" class="epithelium"/><ellipse cx="0" cy="24" rx="4.3" ry="6" class="nucleus"/></g><g transform="translate(449 153)"><path d="M-13 0 Q0 -3 13 0 L12 31 Q0 37 -12 31Z" class="epithelium"/><ellipse cx="0" cy="24" rx="4.3" ry="6" class="nucleus"/></g></g>
+<g data-when="2 3"><g transform="translate(53 153) rotate(0)"><path d="M-13 0 Q0 -3 13 0 L12 31 Q0 37 -12 31Z" class="epithelium"/><ellipse cx="0" cy="24" rx="4.3" ry="6" class="nucleus"/></g><g transform="translate(86 153) rotate(0)"><path d="M-13 0 Q0 -3 13 0 L12 31 Q0 37 -12 31Z" class="epithelium"/><ellipse cx="0" cy="24" rx="4.3" ry="6" class="nucleus"/></g><g transform="translate(119 153) rotate(0)"><path d="M-13 0 Q0 -3 13 0 L12 31 Q0 37 -12 31Z" class="epithelium"/><ellipse cx="0" cy="24" rx="4.3" ry="6" class="nucleus"/></g><g transform="translate(152 153) rotate(0)"><path d="M-13 0 Q0 -3 13 0 L12 31 Q0 37 -12 31Z" class="epithelium"/><ellipse cx="0" cy="24" rx="4.3" ry="6" class="nucleus"/></g><g transform="translate(185 153) rotate(0)"><path d="M-13 0 Q0 -3 13 0 L12 31 Q0 37 -12 31Z" class="epithelium"/><ellipse cx="0" cy="24" rx="4.3" ry="6" class="nucleus"/></g><g transform="translate(218 168) rotate(12)"><path d="M-13 0 Q0 -3 13 0 L12 31 Q0 37 -12 31Z" class="epithelium"/><ellipse cx="0" cy="24" rx="4.3" ry="6" class="nucleus"/></g><g transform="translate(251 168) rotate(12)"><path d="M-13 0 Q0 -3 13 0 L12 31 Q0 37 -12 31Z" class="epithelium"/><ellipse cx="0" cy="24" rx="4.3" ry="6" class="nucleus"/></g><g transform="translate(284 168) rotate(12)"><path d="M-13 0 Q0 -3 13 0 L12 31 Q0 37 -12 31Z" class="epithelium"/><ellipse cx="0" cy="24" rx="4.3" ry="6" class="nucleus"/></g><g transform="translate(317 168) rotate(12)"><path d="M-13 0 Q0 -3 13 0 L12 31 Q0 37 -12 31Z" class="epithelium"/><ellipse cx="0" cy="24" rx="4.3" ry="6" class="nucleus"/></g><g transform="translate(350 153) rotate(0)"><path d="M-13 0 Q0 -3 13 0 L12 31 Q0 37 -12 31Z" class="epithelium"/><ellipse cx="0" cy="24" rx="4.3" ry="6" class="nucleus"/></g><g transform="translate(383 153) rotate(0)"><path d="M-13 0 Q0 -3 13 0 L12 31 Q0 37 -12 31Z" class="epithelium"/><ellipse cx="0" cy="24" rx="4.3" ry="6" class="nucleus"/></g><g transform="translate(416 153) rotate(0)"><path d="M-13 0 Q0 -3 13 0 L12 31 Q0 37 -12 31Z" class="epithelium"/><ellipse cx="0" cy="24" rx="4.3" ry="6" class="nucleus"/></g><g transform="translate(449 153) rotate(0)"><path d="M-13 0 Q0 -3 13 0 L12 31 Q0 37 -12 31Z" class="epithelium"/><ellipse cx="0" cy="24" rx="4.3" ry="6" class="nucleus"/></g><path d="M166 152Q183 192 221 170Q257 177 280 169Q311 184 338 165L363 151" class="erosion" fill="none" stroke-width="4" stroke-linecap="round"/></g>
+<g data-when="0"><g transform="translate(72 83) rotate(31)" class="commensal"><rect x="-12" y="-4.8" width="24" height="9.6" rx="4.8"/><path d="M-6 -1H5" fill="none" stroke="#fff4e6" stroke-width="1.25" opacity=".6"/></g><g transform="translate(107 110) rotate(-21)" class="commensal"><rect x="-12" y="-4.8" width="24" height="9.6" rx="4.8"/><path d="M-6 -1H5" fill="none" stroke="#fff4e6" stroke-width="1.25" opacity=".6"/></g><g transform="translate(158 71) rotate(18)" class="commensal"><rect x="-12" y="-4.8" width="24" height="9.6" rx="4.8"/><path d="M-6 -1H5" fill="none" stroke="#fff4e6" stroke-width="1.25" opacity=".6"/></g><g transform="translate(192 102) rotate(-34)" class="commensal"><rect x="-12" y="-4.8" width="24" height="9.6" rx="4.8"/><path d="M-6 -1H5" fill="none" stroke="#fff4e6" stroke-width="1.25" opacity=".6"/></g><g transform="translate(248 66) rotate(8)" class="commensal"><rect x="-12" y="-4.8" width="24" height="9.6" rx="4.8"/><path d="M-6 -1H5" fill="none" stroke="#fff4e6" stroke-width="1.25" opacity=".6"/></g><g transform="translate(289 98) rotate(33)" class="commensal"><rect x="-12" y="-4.8" width="24" height="9.6" rx="4.8"/><path d="M-6 -1H5" fill="none" stroke="#fff4e6" stroke-width="1.25" opacity=".6"/></g><g transform="translate(352 74) rotate(-41)" class="commensal"><rect x="-12" y="-4.8" width="24" height="9.6" rx="4.8"/><path d="M-6 -1H5" fill="none" stroke="#fff4e6" stroke-width="1.25" opacity=".6"/></g><g transform="translate(379 105) rotate(24)" class="commensal"><rect x="-12" y="-4.8" width="24" height="9.6" rx="4.8"/><path d="M-6 -1H5" fill="none" stroke="#fff4e6" stroke-width="1.25" opacity=".6"/></g><g transform="translate(439 69) rotate(-12)" class="commensal"><rect x="-12" y="-4.8" width="24" height="9.6" rx="4.8"/><path d="M-6 -1H5" fill="none" stroke="#fff4e6" stroke-width="1.25" opacity=".6"/></g><g transform="translate(467 104) rotate(28)" class="commensal"><rect x="-12" y="-4.8" width="24" height="9.6" rx="4.8"/><path d="M-6 -1H5" fill="none" stroke="#fff4e6" stroke-width="1.25" opacity=".6"/></g><path d="M420 87L438 58H482" class="label-lines"/><text class="diagram-label" x="482" y="52" text-anchor="end">Микробиота</text></g>
+<g data-when="1"><g transform="translate(72 83) rotate(31)" class="commensal"><rect x="-12" y="-4.8" width="24" height="9.6" rx="4.8"/><path d="M-6 -1H5" fill="none" stroke="#fff4e6" stroke-width="1.25" opacity=".6"/></g><g transform="translate(439 69) rotate(-12)" class="commensal"><rect x="-12" y="-4.8" width="24" height="9.6" rx="4.8"/><path d="M-6 -1H5" fill="none" stroke="#fff4e6" stroke-width="1.25" opacity=".6"/></g><g transform="translate(182 78) rotate(26)" class="pathogen"><rect x="-12" y="-4.8" width="24" height="9.6" rx="4.8"/><path d="M-6 -1H5" fill="none" stroke="#fff4e6" stroke-width="1.25" opacity=".6"/></g><g transform="translate(237 92) rotate(-21)" class="pathogen"><rect x="-12" y="-4.8" width="24" height="9.6" rx="4.8"/><path d="M-6 -1H5" fill="none" stroke="#fff4e6" stroke-width="1.25" opacity=".6"/></g><g transform="translate(287 77) rotate(16)" class="pathogen"><rect x="-12" y="-4.8" width="24" height="9.6" rx="4.8"/><path d="M-6 -1H5" fill="none" stroke="#fff4e6" stroke-width="1.25" opacity=".6"/></g><text class="diagram-label" x="318" y="72">C. difficile</text><path d="M298 79L314 67" class="label-lines"/></g>
+<g data-when="2"><g transform="translate(182 78) rotate(26)" class="pathogen"><rect x="-12" y="-4.8" width="24" height="9.6" rx="4.8"/><path d="M-6 -1H5" fill="none" stroke="#fff4e6" stroke-width="1.25" opacity=".6"/></g><g transform="translate(237 92) rotate(-21)" class="pathogen"><rect x="-12" y="-4.8" width="24" height="9.6" rx="4.8"/><path d="M-6 -1H5" fill="none" stroke="#fff4e6" stroke-width="1.25" opacity=".6"/></g><g transform="translate(287 77) rotate(16)" class="pathogen"><rect x="-12" y="-4.8" width="24" height="9.6" rx="4.8"/><path d="M-6 -1H5" fill="none" stroke="#fff4e6" stroke-width="1.25" opacity=".6"/></g>
+ <g aria-hidden="true" fill="var(--uc)">
+ <path d="M185 102L203 149 M242 111L248 153 M291 101L300 149" class="label-lines dot-trail"/>
+ <circle data-anim="drop" cx="203" cy="149" r="5"/><circle data-anim="drop" cx="248" cy="153" r="5"/><circle data-anim="drop" cx="300" cy="149" r="5"/>
+ </g>
+ <path d="M312 115L327 105H402" class="label-lines"/><text class="diagram-label" x="409" y="110">Токсины</text>
+</g>
+<g data-when="3">
+ <path d="M166 151 Q168 131 188 130 Q194 118 214 121 Q223 107 240 113 Q253 106 272 115 Q282 108 296 116 Q325 110 337 126 Q355 124 371 141 L373 151 Q347 160 328 152 Q308 154 288 151 Q266 158 250 151 Q188 163 166 151Z" fill="url(#plaque-fill)" stroke="#96702e" stroke-width="2" data-anim="emerge"/>
+ <path d="M183 138Q227 115 251 127T286 127T344 137" fill="none" stroke="#b48b43" stroke-dasharray="3 5" stroke-width="2.1" opacity=".75"/>
+ <path d="M289 112L325 67H444" class="label-lines"/><text class="diagram-label" x="444" y="60" text-anchor="end">Псевдомембрана</text>
+</g>
+<path d="M57 183L53 257H113" class="label-lines"/><text class="diagram-label" x="121" y="262">Эпителий</text>
+</svg></div></div>
+<div class="tab-buttons phases" role="group" aria-label="Выбрать этап"><button type="button" class="control phase" data-step="0" aria-pressed="true"><span aria-hidden="true">1</span>Сохранный барьер</button><button type="button" class="control phase" data-step="1" aria-pressed="false"><span aria-hidden="true">2</span>После антибиотика</button><button type="button" class="control phase" data-step="2" aria-pressed="false"><span aria-hidden="true">3</span>Повреждение эпителия</button><button type="button" class="control phase" data-step="3" aria-pressed="false"><span aria-hidden="true">4</span>Псевдомембрана</button></div>
+<div class="status" aria-live="polite"><strong>Сохранный барьер</strong> Микробиота помогает сдерживать потенциальных возбудителей. Эпителий отделяет содержимое кишки от ткани.</div><template data-note="0"><strong>Сохранный барьер</strong> Микробиота помогает сдерживать потенциальных возбудителей. Эпителий отделяет содержимое кишки от ткани.</template><template data-note="1"><strong>После антибиотика</strong> У части пациентов снижение колонизационной устойчивости облегчает размножение токсигенного штамма.</template><template data-note="2"><strong>Повреждение эпителия</strong> Токсины нарушают эпителиальный барьер, вызывают воспаление и способствуют потере жидкости и электролитов.</template><template data-note="3"><strong>Псевдомембрана</strong> Скопление фибрина, слизи, нейтрофилов и клеточного детрита лежит поверх повреждённой слизистой. Такие наложения могут отсутствовать.</template>
+<div class="actions player" role="group" aria-label="Управление анимацией">
+<button type="button" class="control" data-back aria-label="Предыдущий этап">‹</button>
+<button type="button" class="control play" data-play aria-pressed="false">▶ Воспроизвести</button>
+<button type="button" class="control" data-next aria-label="Следующий этап">›</button>
+<label class="range"><span data-counter>1 из 4</span><input type="range" min="0" max="3" value="0" step="1" aria-label="Этап анимации"></label>
+</div><section class="figure-explanation" aria-labelledby="colitis-explanation"><h4 id="colitis-explanation">Как читать схему</h4><div class="explanation-grid"><p><strong>Читай от просвета к стенке</strong>Зелёные палочки обозначают представителей обычной микробиоты, фиолетовые — <i>C. difficile</i>. На третьем кадре движение точек показывает действие токсинов на эпителий. На четвёртом жёлтое наложение лежит на поверхности повреждённой слизистой.</p><p><strong>Почему возникает диарея</strong>После антибиотика микробиота может хуже сдерживать размножение возбудителя. Токсины нарушают связи между клетками и вызывают воспаление. Вода и электролиты теряются со стулом. При выраженном повреждении из фибрина, слизи, нейтрофилов и клеточного детрита могут образоваться псевдомембраны.</p><p><strong>Что подтверждает диагноз</strong>Псевдомембраны есть у части пациентов. В типичном случае исследуют неоформленный стул и сопоставляют результат с клиникой. Положительная полимеразная цепная реакция (ПЦР) на ген токсина сама по себе может отражать носительство.</p></div><p class="source"><a href="https://base.garant.ru/411204693/">Минздрав России, энтероколит, вызванный Clostridioides difficile, 2024</a> · <a href="https://www.cdc.gov/c-diff/hcp/diagnosis-testing/">Центры по контролю и профилактике заболеваний США, клиническая диагностика, 2024</a></p></section>
+<figcaption>Детали увеличены. Цвета и размеры условны.</figcaption></figure>
+<ol class="steps">
+<li><strong>Кого тестировать.</strong> Пациента с впервые возникшими необъяснимыми эпизодами неоформленного стула, обычно ≥3 за 24 часа. Перед тестом уточни слабительные, энтеральное питание, антибиотики и другие причины. При тяжёлом течении с кишечной непроходимостью или парезом диарея может отсутствовать.</li>
+<li><strong>Что значит результат.</strong> Многоэтапный алгоритм лаборатории может сочетать глутаматдегидрогеназу (маркер присутствия бактерии), свободные токсины А и B и тест амплификации нуклеиновых кислот, например полимеразную цепную реакцию (ПЦР). Положительная ПЦР выявляет ген токсина. При отрицательном анализе токсинов результат сопоставляют с симптомами, так как возможна колонизация. Оформленный стул и бессимптомных пациентов обычно не исследуют. Тест излеченности после исчезновения симптомов не проводят.</li>
+<li><strong>Что делать дальше.</strong> Восполнить потери жидкости и пересмотреть исходный антибиотик, если это клинически возможно. При подтверждённой инфекции выбор препарата зависит от тяжести и рецидивов. Российские рекомендации включают пероральный ванкомицин. Обновление американских обществ отдаёт предпочтение фидаксомицину для первого эпизода при доступности, а ванкомицин остаётся приемлемым вариантом. При шоке, парезе кишечника или мегаколоне нужна срочная стационарная оценка с привлечением хирурга. В медицинской организации важны контактные меры и уборка средством, действующим на споры.</li>
+</ol>
+<p class="source"><a href="https://base.garant.ru/411204693/">Энтероколит, вызванный Clostridioides difficile, Минздрав России, 2024, разделы 2–3 и 6</a> · <a href="https://doi.org/10.1093/cid/ciab549">Американские общества инфекционных болезней и эпидемиологии, 2021: фидаксомицин, условная рекомендация, умеренная достоверность</a></p>
+<h3 id="celiac">Целиакия у взрослого</h3>
+<p>Целиакия — иммуноопосредованная энтеропатия, которую запускает глютен у генетически предрасположенного человека. Повреждение ворсинок снижает площадь всасывания. Поэтому целиакия может проявляться диареей и похудением, а может впервые обнаружиться по стойкому дефициту железа, снижению минеральной плотности костей или герпетиформному дерматиту.</p>
+<figure class="figure atlas" id="villi" data-scenes data-state="0" aria-labelledby="villi-title">
+<div class="fig-head"><h3 id="villi-title">Почему нарушается всасывание</h3><p class="intro">Сравни высоту ворсинок и глубину крипт при переходе между этапами.</p></div>
+<div class="scene-image"><div class="art micro-art"><svg viewBox="0 0 520 265" role="img"><title>Слизистая двенадцатиперстной кишки. Ворсинки становятся ниже, крипты глубже, а на этапе восстановления архитектура улучшается.</title>
+<defs><linearGradient id="villus-fill" x2="0" y2="1"><stop stop-color="#f5baaa"/><stop offset=".62" stop-color="#edac94"/><stop offset="1" stop-color="#d58271"/></linearGradient></defs>
+<text class="diagram-label" x="31" y="32">Просвет двенадцатиперстной кишки</text>
+<path data-morph class="villi-shape" fill="url(#villus-fill)" stroke="#974f4c" stroke-width="2.4" stroke-linejoin="round" data-shape-0="M31 169H50 C55 169 55 81 73 81 C92 81 86 161 96 173 C104 184 98 196 108 196 C118 196 114 172 124 169 C129 169 129 70 147 70 C166 70 160 161 170 173 C178 184 172 192 182 192 C192 192 188 172 198 169 C203 169 203 77 221 77 C240 77 234 161 244 173 C252 184 246 200 256 200 C266 200 262 172 272 169 C277 169 277 72 295 72 C314 72 308 161 318 173 C326 184 320 193 330 193 C340 193 336 172 346 169 C351 169 351 83 369 83 C388 83 382 161 392 173 C400 184 394 196 404 196 C414 196 410 172 420 169 C425 169 425 86 443 86 C462 86 456 161 466 173 C474 184 468 191 478 191 C488 191 484 172 494 169H500V248H31Z" d="M31 169H50 C55 169 55 81 73 81 C92 81 86 161 96 173 C104 184 98 196 108 196 C118 196 114 172 124 169 C129 169 129 70 147 70 C166 70 160 161 170 173 C178 184 172 192 182 192 C192 192 188 172 198 169 C203 169 203 77 221 77 C240 77 234 161 244 173 C252 184 246 200 256 200 C266 200 262 172 272 169 C277 169 277 72 295 72 C314 72 308 161 318 173 C326 184 320 193 330 193 C340 193 336 172 346 169 C351 169 351 83 369 83 C388 83 382 161 392 173 C400 184 394 196 404 196 C414 196 410 172 420 169 C425 169 425 86 443 86 C462 86 456 161 466 173 C474 184 468 191 478 191 C488 191 484 172 494 169H500V248H31Z" data-shape-1="M31 169H50 C55 169 55 90 73 90 C92 90 86 161 96 173 C104 184 98 204 108 204 C118 204 114 172 124 169 C129 169 129 79 147 79 C166 79 160 161 170 173 C178 184 172 200 182 200 C192 200 188 172 198 169 C203 169 203 86 221 86 C240 86 234 161 244 173 C252 184 246 208 256 208 C266 208 262 172 272 169 C277 169 277 81 295 81 C314 81 308 161 318 173 C326 184 320 201 330 201 C340 201 336 172 346 169 C351 169 351 92 369 92 C388 92 382 161 392 173 C400 184 394 204 404 204 C414 204 410 172 420 169 C425 169 425 95 443 95 C462 95 456 161 466 173 C474 184 468 199 478 199 C488 199 484 172 494 169H500V248H31Z" data-shape-2="M31 169H50 C55 169 55 149 73 149 C92 149 86 161 96 173 C104 184 98 221 108 221 C118 221 114 172 124 169 C129 169 129 138 147 138 C166 138 160 161 170 173 C178 184 172 217 182 217 C192 217 188 172 198 169 C203 169 203 145 221 145 C240 145 234 161 244 173 C252 184 246 225 256 225 C266 225 262 172 272 169 C277 169 277 140 295 140 C314 140 308 161 318 173 C326 184 320 218 330 218 C340 218 336 172 346 169 C351 169 351 151 369 151 C388 151 382 161 392 173 C400 184 394 221 404 221 C414 221 410 172 420 169 C425 169 425 154 443 154 C462 154 456 161 466 173 C474 184 468 216 478 216 C488 216 484 172 494 169H500V248H31Z" data-shape-3="M31 169H50 C55 169 55 106 73 106 C92 106 86 161 96 173 C104 184 98 202 108 202 C118 202 114 172 124 169 C129 169 129 95 147 95 C166 95 160 161 170 173 C178 184 172 198 182 198 C192 198 188 172 198 169 C203 169 203 102 221 102 C240 102 234 161 244 173 C252 184 246 206 256 206 C266 206 262 172 272 169 C277 169 277 97 295 97 C314 97 308 161 318 173 C326 184 320 199 330 199 C340 199 336 172 346 169 C351 169 351 108 369 108 C388 108 382 161 392 173 C400 184 394 202 404 202 C414 202 410 172 420 169 C425 169 425 111 443 111 C462 111 456 161 466 173 C474 184 468 197 478 197 C488 197 484 172 494 169H500V248H31Z"/>
+<g data-when="0">
+ <path d="M75 84L103 62H166" class="label-lines"/><text class="diagram-label" x="173" y="67">Ворсинка</text>
+ <path d="M329 193L362 219H409" class="label-lines"/><text class="diagram-label tissue-ink" x="415" y="224">Крипта</text>
+</g>
+<g data-when="1">
+ <g fill="#703876"><circle cx="74" cy="94" r="4.6"/><circle cx="153" cy="87" r="4.7"/><circle cx="225" cy="97" r="4.7"/><circle cx="298" cy="91" r="4.7"/><circle cx="371" cy="101" r="4.7"/></g>
+ <path d="M298 92L328 64H413" class="label-lines"/><text class="diagram-label" x="488" y="61" text-anchor="end">Внутриэпителиальные</text><text class="diagram-label" x="488" y="78" text-anchor="end">лимфоциты</text>
+</g>
+<g data-when="2">
+ <path d="M293 139L322 104H408" class="label-lines"/><text class="diagram-label" x="491" y="97" text-anchor="end">Укороченные ворсинки</text>
+ <path d="M329 219L358 231H411" fill="none" stroke="#783a38" stroke-width="1.7"/><text class="diagram-label tissue-ink" x="419" y="227">Глубокая</text><text class="diagram-label tissue-ink" x="419" y="244">крипта</text>
+</g>
+<g data-when="3"><path d="M222 105L260 68H408" class="label-lines"/><text class="diagram-label" x="490" y="62" text-anchor="end">Ворсинки восстанавливаются</text></g></svg></div></div>
+<div class="tab-buttons phases" role="group" aria-label="Выбрать этап"><button type="button" class="control phase" data-step="0" aria-pressed="true"><span aria-hidden="true">1</span>Норма</button><button type="button" class="control phase" data-step="1" aria-pressed="false"><span aria-hidden="true">2</span>Иммунный ответ</button><button type="button" class="control phase" data-step="2" aria-pressed="false"><span aria-hidden="true">3</span>Атрофия ворсинок</button><button type="button" class="control phase" data-step="3" aria-pressed="false"><span aria-hidden="true">4</span>После лечения</button></div>
+<div class="status" aria-live="polite"><strong>Норма</strong> Ворсинки увеличивают площадь контакта с пищей. Крипты — углубления между ними, где обновляется эпителий.</div><template data-note="0"><strong>Норма</strong> Ворсинки увеличивают площадь контакта с пищей. Крипты — углубления между ними, где обновляется эпителий.</template><template data-note="1"><strong>Иммунный ответ</strong> У предрасположенного человека реакция на фрагменты глютена повреждает эпителий. Точками показаны внутриэпителиальные лимфоциты.</template><template data-note="2"><strong>Атрофия ворсинок</strong> Ворсинки укорачиваются, крипты могут удлиняться. Меньшая поверхность всасывания помогает объяснить диарею, потерю массы и дефициты.</template><template data-note="3"><strong>После лечения</strong> На безглютеновой диете архитектура слизистой может постепенно восстанавливаться. Скорость восстановления индивидуальна.</template>
+<div class="actions player" role="group" aria-label="Управление анимацией">
+<button type="button" class="control" data-back aria-label="Предыдущий этап">‹</button>
+<button type="button" class="control play" data-play aria-pressed="false">▶ Воспроизвести</button>
+<button type="button" class="control" data-next aria-label="Следующий этап">›</button>
+<label class="range"><span data-counter>1 из 4</span><input type="range" min="0" max="3" value="0" step="1" aria-label="Этап анимации"></label>
+</div><section class="figure-explanation" aria-labelledby="villi-explanation"><h4 id="villi-explanation">Как читать схему</h4><div class="explanation-grid"><p><strong>Различай ворсинку и крипту</strong>Ворсинка выступает в просвет и увеличивает площадь всасывания. Крипта уходит вглубь между ворсинками, в ней обновляется эпителий. Фиолетовые точки отмечают лимфоциты в эпителии.</p><p><strong>Почему появляются дефициты</strong>При целиакии реакция на глютен повреждает слизистую. На кадре атрофии ворсинки становятся ниже, а крипты глубже. Поверхность всасывания уменьшается, поэтому возможны диарея, похудение и дефицит железа. Иногда железодефицит выявляют раньше кишечных жалоб.</p><p><strong>Как использовать эту схему</strong>Пока пациент ест глютен, определяют антитела класса иммуноглобулина A к тканевой трансглутаминазе и общий иммуноглобулин A. У большинства взрослых диагноз подтверждают биопсиями двенадцатиперстной кишки. Последний кадр показывает возможное восстановление на диете. Скорость восстановления индивидуальна.</p></div><p class="source"><a href="https://doi.org/10.1002/ueg2.70119">Европейское общество по изучению целиакии, 2025</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36602836/">Американская коллегия гастроэнтерологов, 2023</a></p></section>
+<figcaption>Учебное сопоставление. Изображённые этапы не заменяют гистологическую классификацию.</figcaption></figure>
+<ol class="steps">
+<li><strong>Первый шаг на фоне употребления глютена.</strong> Антитела класса иммуноглобулина A (IgA) к тканевой трансглутаминазе 2-го типа и общий IgA. При дефиците IgA используют тесты класса иммуноглобулина G (IgG), например антитела к трансглутаминазе или деамидированным пептидам глиадина. При высокой клинической вероятности отрицательная серология требует дополнительной оценки.</li>
+<li><strong>Подтверждение.</strong> В типовом ответе для взрослого назови эзофагогастродуоденоскопию с несколькими биопсиями из луковицы и дистальных отделов двенадцатиперстной кишки. Ищут повышенное число внутриэпителиальных лимфоцитов, гиперплазию крипт и атрофию ворсинок. Изолированное увеличение лимфоцитов неспецифично. При уже начатой диете или противоречивых результатах уместна оценка вариантов комплекса антигенов лейкоцитов человека (HLA-DQ2/DQ8). Их отсутствие делает целиакию маловероятной, наличие само по себе диагноз не подтверждает.</li>
+<li><strong>Лечение после подтверждения.</strong> Пожизненная безглютеновая диета, контроль симптомов и нутритивных дефицитов, при необходимости консультация диетолога. Устранение симптомов после отмены глютена не равно подтверждению целиакии.</li>
+</ol>
+<div class="callout"><strong>Когда обсуждают диагноз без биопсии.</strong> Европейские рекомендации 2025 года условно допускают этот путь для отобранных взрослых младше 45 лет с исходным титром антител IgA к трансглутаминазе ≥10 верхних границ нормы и подтверждением на втором образце крови. Решение принимают в специализированном звене. Российская редакция Минздрава 2026 года, которую удалось подтвердить, относится к детям. Для взрослых в разборе использованы российские рекомендации профессионального общества и взрослые зарубежные руководства.</div>
+<p class="source"><a href="https://medj.rucml.ru/journal/4e432d4e4f47522d41525449434c452d323032352d302d342d302d35342d3830">Научное общество гастроэнтерологов России, практические рекомендации для взрослых, 2025</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36602836/">Американская коллегия гастроэнтерологов, 2023</a> · <a href="https://doi.org/10.1002/ueg2.70119">Европейское общество по изучению целиакии, 2025</a> · <a href="https://base.garant.ru/414460159/">Минздрав России, целиакия у детей, 2026</a></p>
+</section>
+<section id="practice"><p class="kicker">Самопроверка</p><h2>Клинические задачи</h2>
+<details><summary>1. Боль связана с дефекацией, стул то твёрдый, то жидкий. Крови, ночных симптомов и потери веса нет. Что уточнить?</summary><p>Длительность и частоту боли, изменения частоты и формы стула. Если выполнены Римские критерии IV и целевой поиск органических причин не дал оснований для другой гипотезы, вероятен СРК. Если появляется кровь или железодефицитная анемия, маршрут обследования меняется.</p></details>
+<details><summary>2. Кровь и тенезмы. У другого пациента — похудение, боль справа и перианальный свищ. Чем начинаются два маршрута?</summary><p>Первое сочетание типично для дистального ЯК, второе повышает вероятность БК. В обоих случаях оценивают инфекционные причины и проводят эндоскопию с сегментарными биопсиями по состоянию. Во втором случае добавляют визуализацию тонкой кишки и оценку тазовых свищей.</p></details>
+<details><summary>3. После антибиотика четыре эпизода жидкого стула за сутки. ПЦР на ген токсина положительная, токсины отрицательны. Как интерпретировать?</summary><p>ПЦР выявила потенциально токсигенный штамм. Уточни слабительные и другие причины диареи, признаки колита и тяжесть состояния. Возможны и инфекция, и колонизация. Трактовка зависит от клинической вероятности и алгоритма лаборатории.</p></details>
+<details><summary>4. У взрослого железодефицит и вздутие. Общий IgA снижен. Можно ли исключить целиакию по отрицательному тесту класса IgA?</summary><p>Нет. При выраженном дефиците IgA используй серологию класса IgG и решай вопрос о дуоденальных биопсиях, пока пациент продолжает употреблять глютен.</p></details>
+<details><summary>Короткий ответ к вопросу 5.7</summary><p>Сначала различаю функциональный, воспалительный и другие варианты кишечных симптомов. При СРК боль связана с дефекацией или изменением стула и соответствует временным критериям. При ЯК типично непрерывное воспаление толстой кишки от прямой с кровью и тенезмами. При БК характерны сегментарность, возможность трансмурального поражения и осложнения. При подозрении на ВЗК исключаю инфекцию, направляю на илеоколоноскопию с биопсиями, при подозрении на БК оцениваю тонкую кишку.</p></details>
+<details><summary>Короткий ответ к вопросу 5.8</summary><p>Диарея после антибиотика имеет несколько причин. При новой необъяснимой диарее ищу <i>C. difficile</i>, интерпретирую токсины и молекулярный тест вместе с симптомами. Шок, парез и мегаколон требуют срочной госпитализации. При диарее или дефиците железа с подозрением на целиакию исследую антитела к трансглутаминазе и общий IgA на фоне глютена. У большинства взрослых диагноз подтверждаю биопсиями двенадцатиперстной кишки.</p></details>
+</section>
+<section id="terms"><h2>Сокращения</h2><p>ААД — антибиотик-ассоциированная диарея. БК — болезнь Крона. ВЗК — воспалительные заболевания кишечника. ПЦР — полимеразная цепная реакция. СРК — синдром раздражённого кишечника. ЯК — язвенный колит. IgA и IgG — иммуноглобулины A и G. HLA — Human Leukocyte Antigen, антиген лейкоцитов человека.</p></section>
+</div>
+</main>
+<footer><div class="wrap">Госпитальная терапия · Гастроэнтерология · Вопросы 5.7 и 5.8</div></footer>
+<script>
+const theme = document.getElementById('theme');
+const themeRoot = document.documentElement;
+const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(choice) {
+  themeRoot.dataset.themeChoice = choice;
+  themeRoot.dataset.theme = choice === 'system' ? (systemTheme.matches ? 'dark' : 'light') : choice;
+}
+theme.value = themeRoot.dataset.themeChoice;
+theme.addEventListener('change', () => {
+  applyTheme(theme.value);
+  try { localStorage.setItem('hospital-gastro-preview-theme', theme.value); } catch {}
+});
+systemTheme.addEventListener('change', () => {
+  if (theme.value === 'system') applyTheme('system');
+});
+
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const motionFrames = {
+  trace: [{strokeDasharray: '1', strokeDashoffset: '1'}, {strokeDasharray: '1', strokeDashoffset: '0'}],
+  emerge: [{opacity: .04}, {opacity: 1}],
+  drop: [{translate: '0 -35px', opacity:.05}, {translate: '0 0', opacity:1}]
+};
+const stageTime = 3250;
+const players = [];
+
+for (const figure of document.querySelectorAll('[data-scenes]')) {
+  const range = figure.querySelector('input[type="range"]');
+  const status = figure.querySelector('.status');
+  const play = figure.querySelector('[data-play]');
+  const choices = [...figure.querySelectorAll('[data-step]')];
+  let step = 0;
+  let delay;
+  let started;
+  let remaining = stageTime;
+  let playing = false;
+  let effects = [];
+
+  function stopEffects() {
+    effects.forEach(effect => effect.cancel());
+    effects = [];
+  }
+
+  function show(next, animate = true) {
+    stopEffects();
+    step = next;
+    figure.dataset.state = String(next);
+    for (const [index, choice] of choices.entries()) {
+      choice.setAttribute('aria-pressed', String(index === step));
+    }
+    range.value = String(step);
+    range.setAttribute('aria-valuetext', choices[step].textContent.trim());
+    figure.querySelector('[data-counter]').textContent = (step + 1) + ' из ' + choices.length;
+    const detail = figure.querySelector('template[data-note="' + step + '"]');
+    status.replaceChildren(detail.content.cloneNode(true));
+
+    const morph = figure.querySelector('[data-morph]');
+    if (morph) {
+      const current = morph.getAttribute('d');
+      const target = morph.getAttribute('data-shape-' + step);
+      morph.setAttribute('d', target);
+      if (animate && !reducedMotion.matches && current !== target && CSS.supports('d', 'path("M0 0L1 1")')) {
+        effects.push(morph.animate([{d:'path("' + current + '")'}, {d:'path("' + target + '")'}],
+                                   {duration:1050,easing:'ease-in-out'}));
+      }
+    }
+    if (!animate || reducedMotion.matches) return;
+    const active = figure.querySelectorAll('[data-when~="' + step + '"] [data-anim], [data-when~="' + step + '"][data-anim]');
+    for (const [index, mark] of [...active].entries()) {
+      const duration = mark.dataset.anim === 'drop' ? 800 : 1100;
+      effects.push(mark.animate(motionFrames[mark.dataset.anim],
+        {duration,delay: Math.min(index * 125,375),easing:'ease-out',fill:'backwards'}));
+    }
+  }
+
+  function setPlaying(on) {
+    playing = on;
+    play.textContent = on ? 'Ⅱ Пауза' : '▶ Воспроизвести';
+    play.setAttribute('aria-pressed', String(on));
+    status.setAttribute('aria-live', on ? 'off' : 'polite');
+  }
+
+  function pause() {
+    if (!playing) return;
+    window.clearTimeout(delay);
+    remaining = Math.max(0, remaining - (performance.now() - started));
+    effects.forEach(effect => { if (effect.playState === 'running') effect.pause(); });
+    setPlaying(false);
+  }
+
+  function schedule() {
+    started = performance.now();
+    delay = window.setTimeout(() => {
+      if (step === choices.length - 1) {
+        remaining = stageTime;
+        setPlaying(false);
+        return;
+      }
+      show(step + 1);
+      remaining = stageTime;
+      schedule();
+    }, remaining);
+  }
+
+  function select(index) {
+    pause();
+    remaining = stageTime;
+    show(index);
+  }
+
+  players.push(pause);
+  play.addEventListener('click', () => {
+    if (playing) { pause(); return; }
+    players.forEach(pauseOther => { if (pauseOther !== pause) pauseOther(); });
+    if (step === choices.length - 1 && remaining === stageTime) show(0);
+    effects.forEach(effect => { if (effect.playState === 'paused') effect.play(); });
+    setPlaying(true);
+    schedule();
+  });
+  figure.querySelector('[data-next]').addEventListener('click', () => select((step + 1) % choices.length));
+  figure.querySelector('[data-back]').addEventListener('click', () => select((step + choices.length - 1) % choices.length));
+  choices.forEach((choice, index) => choice.addEventListener('click', () => select(index)));
+  range.addEventListener('input', () => select(Number(range.value)));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) stopEffects(); });
+  show(0, false);
+}
+
+</script>
+</body></html>
