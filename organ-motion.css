@@ -225,3 +225,18 @@
   25% { d:path("M78 108q-11 12-4 16 4 2 27 2 19-3 29 4 7 6-6 9-13 3-27 1-15-2-16 5-1 6 10 6 13-1 28-1 13 0 14-7") }
   60% { d:path("M78 108q-11 12-4 19 4 4 27-1 19-6 29 2 7 8-6 11-13 3-27 1-15-2-16 5-1 6 10 6 13-1 28-1 13 0 14-7") }
 }
+
+.organ-demo .organ-caption .renal-key { display:inline; color:inherit }
+.renal-key::before {
+  display:inline-block;
+  content:"";
+  width:.68em;
+  height:.68em;
+  margin-inline-end:.34em;
+  border:1px solid var(--ink-2);
+  border-radius:3px;
+  background:var(--renal-key-color);
+}
+.renal-cortex { --renal-key-color:#edafa6 }
+.renal-medulla { --renal-key-color:#a74d6c }
+.renal-collecting { --renal-key-color:#f8d69c }
