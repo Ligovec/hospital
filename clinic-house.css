@@ -1,0 +1,159 @@
+.scene .tree { pointer-events: none; }
+
+.clinic-enter, .sakura-enter {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.clinic-enter {
+  clip-path: polygon(0 44%, 50% 0, 100% 44%, 90% 44%, 90% 100%, 10% 100%, 10% 44%);
+}
+.clinic-enter:focus-visible { background: rgb(255 218 144 / 17%); }
+.sakura-enter { border-radius: 50%; pointer-events: auto; }
+.sakura-enter:focus-visible { outline: 2px solid #fff1c8; outline-offset: -5px; }
+.masthead.slim :is(.clinic-hit-area, .sakura-hit-area) { display: none; }
+.masthead:not(.slim) .sakura-interactive .crown :is(path, circle, ellipse) {
+  pointer-events: visiblePainted;
+  cursor: pointer;
+}
+.clinic-door-leaf {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transition: transform 230ms ease;
+}
+.clinic-doorway { fill: #ffe6aa; }
+.clinic-beam,
+.clinic-doorway {
+  opacity: 0;
+  transition: opacity 230ms ease;
+  pointer-events: none;
+}
+.clinic-doorway { filter: drop-shadow(0 0 5px #ffcf75); }
+.scene:is(.clinic-opening, :has(.clinic-enter:focus-visible)) .clinic-door-leaf { transform: scaleX(.46) skewY(-8deg); }
+.scene:is(.clinic-opening, :has(.clinic-enter:focus-visible)) :is(.clinic-beam, .clinic-doorway) { opacity: 1; }
+.scene:has(.clinic-enter:focus-visible) .house .roof { stroke: #ffe0a2; stroke-width: 2; }
+@media (hover: hover) {
+  .scene:has(.clinic-enter:hover) .clinic-door-leaf { transform: scaleX(.46) skewY(-8deg); }
+  .scene:has(.clinic-enter:hover) :is(.clinic-beam, .clinic-doorway) { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene :is(.clinic-door-leaf, .clinic-beam, .clinic-doorway) { transition: none; }
+}
+.masthead.paused .scene :is(.clinic-door-leaf, .clinic-beam, .clinic-doorway) { transition: none; }
+
+html:has(.clinic-dialog[open]) { overflow: hidden; }
+.clinic-dialog {
+  box-sizing: border-box;
+  width: min(420px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  margin: auto;
+  padding: clamp(20px, 5vw, 32px);
+  border: 1px solid #886d52;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at top, #513723, #2a1e19 72%);
+  color: #fff3e0;
+  text-align: center;
+  box-shadow: 0 20px 70px #100a07a6;
+}
+.clinic-dialog::backdrop { background: rgb(16 12 19 / 73%); }
+.clinic-animal { font-size: 58px; line-height: 1.15; }
+.clinic-dialog h2 { margin: 12px 0; color: inherit; line-height: 1.2; }
+.clinic-dialog p { margin: 12px 0; }
+.clinic-animal-note {
+  padding: 12px 14px;
+  border: 1px solid #947351;
+  border-radius: 10px;
+  background: #39291e;
+  color: #ffdfad;
+  font-size: .9em;
+}
+.clinic-dismiss {
+  margin-top: 6px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 9px;
+  background: #ffd48b;
+  color: #21160e;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.clinic-dismiss:focus-visible { outline: 2px solid #fff3e0; outline-offset: 3px; }
+
+.sakura-owl-dialog {
+  border-color: #9c7bab;
+  background: radial-gradient(ellipse at top, #4a3555, #262032 73%);
+  color: #fff3fa;
+}
+.sakura-owl-dialog .clinic-animal-note {
+  border-color: #9c7bab;
+  background: #362840;
+  color: #f9ddec;
+}
+.sakura-owl-dialog .clinic-dismiss {
+  background: #f0c3dd;
+  color: #2b1d30;
+}
+
+.scene .sakura-bark-detail {
+  fill: none;
+  stroke: #c39078;
+  stroke-opacity: .48;
+  stroke-width: 1.4px;
+  stroke-linecap: round;
+}
+.scene .sakura-shoots {
+  fill: none;
+  stroke: var(--bark);
+  stroke-width: 1.3px;
+  stroke-linecap: round;
+}
+.scene .sakura-shoots .sakura-bud {
+  fill: #df8ca8;
+  stroke: none;
+}
+.scene .tree .fw ellipse {
+  stroke: #f7d2e0;
+  stroke-opacity: .4;
+  stroke-width: .4px;
+}
+.sakura-stamens {
+  fill: none;
+  stroke: #ffda8b;
+  stroke-width: .64px;
+  stroke-linecap: round;
+  opacity: .8;
+  pointer-events: none;
+}
+.sakura-petal-shower {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.sakura-falling-petal,
+.sakura-falling-fruit {
+  position: absolute;
+  display: block;
+}
+.sakura-falling-petal {
+  width: 8px;
+  height: 12px;
+  background: var(--petal-hue);
+  clip-path: polygon(47% 12%, 68% 0, 100% 24%, 98% 56%, 76% 87%, 51% 100%, 22% 87%, 0 56%, 4% 24%, 25% 0);
+}
+.sakura-falling-fruit {
+  font-size: 24px;
+  line-height: 1;
+  filter: drop-shadow(0 2px 3px #241729aa);
+}
+.sakura-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
