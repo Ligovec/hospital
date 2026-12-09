@@ -59,6 +59,7 @@ figure { margin: 1.3rem 0; padding: clamp(.85rem, 2.2vw, 1.4rem); background: va
   border: 1px solid var(--line); border-radius: 13px }
 figure h3 { margin: .15rem 0 .65rem }
 figure svg { width: 100%; height: auto; display: block; margin: .75rem 0 .65rem; border-radius: 8px; background: var(--diagram) }
+#organ-stage-kidneys > .organ-svg { background: transparent }
 .controls { display: flex; flex-wrap: wrap; gap: .4rem }
 button { font: inherit; font-size: .9rem; line-height: 1.35; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 7px; padding: .5rem .65rem; min-height: 42px; cursor: pointer }
 button[aria-pressed=true] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 650 }
