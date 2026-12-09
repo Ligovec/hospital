@@ -157,3 +157,122 @@ html:has(.clinic-dialog[open]) { overflow: hidden; }
   overflow: hidden;
   clip-path: inset(50%);
 }
+
+.scene-egg-enter {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+}
+.scene-egg-enter:focus-visible {
+  outline: 2px solid #fff1c8;
+  outline-offset: -3px;
+  background: rgb(255 235 194 / 9%);
+}
+.masthead.slim .scene-egg-enter { display: none; }
+
+.winter-flight {
+  --flight-start: 685px;
+  --flight-end: 897px;
+  --flight-start-y: 150px;
+  --flight-end-y: 121px;
+  color: color-mix(in srgb, var(--sky1) 32%, #887a99);
+  animation: winter-flight 28s -9s linear infinite;
+}
+.winter-sleigh-art { fill: currentColor; }
+@media (min-width:761px) {
+  .masthead:has(.winter-flight) .scene-title { pointer-events: none; }
+}
+@keyframes winter-flight {
+  0% { transform: translate(var(--flight-start), var(--flight-start-y)); opacity: 0; }
+  8% { opacity: .9; }
+  55% { opacity: .95; }
+  86% { opacity: .85; }
+  95%,100% { transform: translate(var(--flight-end), var(--flight-end-y)); opacity: 0; }
+}
+.land :is(.winter-ambulance, .winter-walk, .winter-flight):has(.scene-egg-enter:focus-visible) {
+  opacity: 1 !important;
+}
+
+.land .car.winter-ambulance {
+  --car-start: 1215px;
+  --car-end: 470px;
+  animation: winter-ambulance 24s -7s linear infinite;
+}
+@keyframes winter-ambulance {
+  0% { transform: translateX(var(--car-start)); opacity: 0; }
+  6%, 94% { opacity: 1; }
+  100% { transform: translateX(var(--car-end)); opacity: 0; }
+}
+.land .walker.winter-walk {
+  --walker-start: 455px;
+  --walker-end: 1155px;
+  animation: winter-walk 38s -15s linear infinite;
+}
+@keyframes winter-walk {
+  0% { transform: translateX(var(--walker-start)); opacity: 0; }
+  5%, 95% { opacity: 1; }
+  100% { transform: translateX(var(--walker-end)); opacity: 0; }
+}
+.land :is(.winter-ambulance, .winter-walk, .winter-flight):has(.scene-egg-enter:focus-visible),
+html:has(.clinic-dialog[open]) .land :is(.winter-ambulance, .winter-walk, .winter-flight) {
+  animation-play-state: paused;
+}
+@media (hover: hover) {
+  .land :is(.winter-ambulance, .winter-walk, .winter-flight):has(.scene-egg-enter:hover) {
+    animation-play-state: paused;
+  }
+}
+.winter-marmot {
+  transform: translateY(47px);
+  transition: transform 280ms ease;
+}
+.winter-burrow:has(.scene-egg-enter:focus-visible) .winter-marmot { transform: translateY(30px); }
+@media (hover: hover) {
+  .winter-burrow:has(.scene-egg-enter:hover) .winter-marmot { transform: translateY(30px); }
+}
+.winter-burrow.winter-burrow-open .winter-marmot { transform: translateY(0); }
+.winter-burrow-open .winter-marmot-paw {
+  transform-box: fill-box;
+  transform-origin: 17% 83%;
+  animation: winter-marmot-wave 660ms 230ms ease-in-out;
+}
+@keyframes winter-marmot-wave {
+  0%,50%,100% { transform: rotate(0); }
+  25%,75% { transform: rotate(-35deg); }
+}
+@media (max-width:760px) {
+  .winter-flight {
+    --flight-start: 735px;
+    --flight-end: 902px;
+    --flight-start-y: 185px;
+    --flight-end-y: 162px;
+  }
+  .land .car.winter-ambulance { --car-start: 792px; --car-end: 620px; }
+  .land .walker.winter-walk { --walker-start: 565px; --walker-end: 950px; }
+}
+.masthead.paused .winter-marmot { transition: none; }
+.masthead.paused .winter-marmot-paw { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .land .winter-flight { animation: none; transform: translate(var(--flight-start), var(--flight-start-y)); opacity: .9; }
+  .land .car.winter-ambulance { animation: none; transform: translateX(740px); }
+  .land .walker.winter-walk { animation: none; transform: translateX(930px); }
+  .land .winter-marmot { transition: none; }
+  .land .winter-marmot-paw { animation: none; }
+}
+.sleigh-dialog {
+  border-color: #9daac8;
+  background: radial-gradient(ellipse at top, #344964, #202837 73%);
+}
+.ambulance-dialog {
+  border-color: #a87478;
+  background: radial-gradient(ellipse at top, #542f3a, #2c222b 73%);
+}
+.dog-walk-dialog {
+  border-color: #859981;
+  background: radial-gradient(ellipse at top, #364d42, #242f2d 73%);
+}
