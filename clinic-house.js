@@ -282,11 +282,13 @@
       <path d="M-19-24c-1-11 8-17 19-17s20 6 19 17c0 10-9 15-19 15s-19-5-19-15Z"
         fill="#b48761" stroke="#483329" stroke-width="1.8"/>
       <path d="M-12-21q3-7 12-4 9-3 12 4 3 8-12 9-15-1-12-9Z" fill="#e1b990"/>
-      <ellipse cx="-8" cy="-27" rx="1.6" ry="2.1" fill="#282026"/>
-      <ellipse cx="8" cy="-27" rx="1.6" ry="2.1" fill="#282026"/>
-      <path d="M-3-22q3-2 6 0 0 2-3 3-3-1-3-3Zm3 3v3m-4-1q4 4 8 0"
-        fill="none" stroke="#392832" stroke-width="1.5" stroke-linecap="round"/>
-      <path d="M-2-15h4v3h-4Z" fill="#fff2df" stroke="#6b4d43" stroke-width=".65"/>
+      <g class="winter-marmot-expression">
+        <ellipse cx="-8" cy="-27" rx="1.6" ry="2.1" fill="#282026"/>
+        <ellipse cx="8" cy="-27" rx="1.6" ry="2.1" fill="#282026"/>
+        <path d="M-3-22q3-2 6 0 0 2-3 3-3-1-3-3Zm3 3v3m-4-1q4 4 8 0"
+          fill="none" stroke="#392832" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M-2-15h4v3h-4Z" fill="#fff2df" stroke="#6b4d43" stroke-width=".65"/>
+      </g>
     </g>
   `, {'clip-path': 'url(#winter-burrow-clip)'}));
   burrow.append(drawingGroup('winter-burrow-lip', `
@@ -295,7 +297,7 @@
   `));
   landscape.insertBefore(burrow, walker);
   const marmot = sceneEgg(burrow, {x: '-33', y: '-51', width: '66', height: '60'}, 'marmot',
-    'Заглянуть в траву', ['🌿', 'Байбак проснулся',
+    'Заглянуть в траву', ['', 'Байбак проснулся',
       'Байбак вылез, помахал лапой и отправился досыпать до весны.',
       'Его пожелание на Новый год — иногда разрешать себе поспать подольше.'], popup => {
       if (burrow.classList.contains('winter-burrow-open')) return;
@@ -307,6 +309,31 @@
         else burrow.classList.remove('winter-burrow-open');
       }, still ? 320 : 1150);
     });
+  const portrait = shape('svg', {class: 'marmot-portrait', viewBox: '-40 -57 80 74'});
+  portrait.append(drawingGroup('marmot-portrait-backdrop', `
+    <circle cy="-20" r="32" fill="#f3c78d" fill-opacity=".12"/>
+    <path d="M-27-31v-8m-4 4h8m46 4v-10m-5 5h10M-22-9v-5m-2.5 2.5h5"
+      fill="none" stroke="#f8d59c" stroke-opacity=".82" stroke-width="1.3" stroke-linecap="round"/>
+    <ellipse cy="5" rx="24" ry="4" fill="#171016" opacity=".3"/>
+    <path d="M12 1q17 4 18-8 1-3-3-2-5 4-15 4Z" fill="#7f5039" stroke="#4b322a" stroke-width="1.7"/>
+  `));
+
+  const smilingMarmot = burrow.querySelector('.winter-marmot').cloneNode(true);
+  smilingMarmot.removeAttribute('class');
+  smilingMarmot.querySelector('.winter-marmot-expression').replaceWith(drawingGroup('marmot-smile', `
+    <path d="M-11-26q3-4 6 0m10 0q3-4 6 0" fill="none" stroke="#392832" stroke-width="1.6" stroke-linecap="round"/>
+    <ellipse cx="-12" cy="-22" rx="2.3" ry="1.35" fill="#d97871" opacity=".65"/>
+    <ellipse cx="12" cy="-22" rx="2.3" ry="1.35" fill="#d97871" opacity=".65"/>
+    <path d="M-3-22q3-2 6 0-1 2-3 2t-3-2Z" fill="#49313a"/>
+    <path d="M-7-19Q0-15 7-19 6-12 0-12t-7-7Z" fill="#59333b" stroke="#49313a" stroke-width=".85"/>
+    <path d="M-2.4-17.5h4.8v2.4h-4.8Z" fill="#fff2df"/>
+    <path d="M0-17.5v2.4" stroke="#a57e6b" stroke-width=".65"/>
+  `));
+  portrait.append(smilingMarmot, drawingGroup('marmot-portrait-feet', `
+    <ellipse cx="-11" cy="1" rx="7" ry="4" fill="#b48761" stroke="#483329" stroke-width="1.5"/>
+    <ellipse cx="11" cy="1" rx="7" ry="4" fill="#b48761" stroke="#483329" stroke-width="1.5"/>
+  `));
+  marmot.querySelector('.clinic-animal').replaceChildren(portrait);
   marmot.addEventListener('close', () => burrow.classList.remove('winter-burrow-open'));
 
   let opening = false;

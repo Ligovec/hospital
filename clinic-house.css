@@ -276,3 +276,5 @@ html:has(.clinic-dialog[open]) .land :is(.winter-ambulance, .winter-walk, .winte
   border-color: #859981;
   background: radial-gradient(ellipse at top, #364d42, #242f2d 73%);
 }
+
+.marmot-portrait { display: block; width: min(8.5rem, 55%); height: auto; margin: 0 auto; }
