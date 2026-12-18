@@ -115,3 +115,31 @@ details p { margin-bottom: .2rem }
 .catalog p:last-child { margin-bottom: 0 }
 .catalog-status { font-size: .84rem; color: var(--accent); font-weight: 680 }
 .catalog-status.pending { color: var(--muted) }
+
+/* Concise treatment cards, shared across nephrology lessons. */
+.lesson-body ul.rx-list { display: grid; gap: .55rem; padding: 0; list-style: none; margin: .65rem 0 1rem; }
+.lesson-body .rx-list > li { margin: 0; min-width: 0; padding: .8rem 1rem; border: 1px solid var(--line); border-inline-start: 3px solid var(--accent); border-radius: 9px; background: var(--soft); overflow-wrap: anywhere; }
+.rx-indication, .rx-dose, .rx-effect, .rx-caution { display: block; }
+.rx-indication { color: var(--accent); font-weight: 700; }
+.rx-dose { margin-top: .2rem; }
+.rx-effect { margin-top: .18rem; }
+.rx-caution { margin-top: .35rem; font-size: .88em; color: var(--muted); }
+.rx-source { line-height: 1.45; color: var(--muted); }
+.rx-source small { font-size: .78em; }
+.rx-provenance { margin-top: 1rem; }
+/* Quick exam revision: actual investigations and dosing by indication. */
+.quick-review-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr); gap: .75rem; align-items: start; margin: .8rem 0 1.2rem; }
+.quick-card { min-width: 0; border: 1px solid var(--line); background: var(--soft); border-radius: 12px; padding: clamp(.8rem, 2vw, 1.1rem); overflow-wrap: anywhere; }
+.lesson-body .quick-card > h3 { margin: 0 0 .75rem; color: var(--accent); font-size: 1.15rem; }
+.quick-card ul { margin: 0; padding-inline-start: 1.15rem; }
+.quick-card .quick-treatment-list { padding: 0; list-style: none; }
+.quick-treatment-group + .quick-treatment-group { padding-top: .8rem; margin-top: .8rem; border-top: 1px solid var(--line); }
+.quick-card .quick-treatment-group h4 { font-size: .98rem; margin: 0 0 .45rem; color: var(--accent); }
+.quick-treatment-list > li { padding: .36rem 0; margin: 0; font-size: .92rem; line-height: 1.5; }
+.quick-treatment-list > li + li { border-top: 1px solid var(--line); margin-top: .2rem; }
+.quick-treatment-list > li > strong, .quick-treatment-list > li > span { display: block; }
+.quick-treatment-list > li > strong { font-size: .91rem; margin-bottom: .15rem; }
+.quick-diagnosis li { font-size: .92rem; line-height: 1.5; }
+.quick-card .quick-note { font-size: .8rem; color: var(--muted); line-height: 1.45; margin: .85rem 0 .45rem; }
+.quick-card .quick-source { font-size: .8rem; margin: .7rem 0 0; }
+@media (max-width: 760px) { .quick-review-grid { grid-template-columns: minmax(0, 1fr); } }

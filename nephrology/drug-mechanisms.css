@@ -1,0 +1,54 @@
+/* Interactive pharmacology diagrams, adapted to the nephrology lesson theme. */
+.rx-mechanism {
+  width: 100%; max-width: 39rem; margin: .8rem 0 .1rem;
+  padding: clamp(.55rem, 2vw, .85rem); background: var(--paper);
+  color: var(--ink); border: 1px solid var(--line); border-radius: 12px;
+  min-width: 0; overflow-wrap: anywhere;
+}
+.rx-mechanism-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .45rem .7rem; }
+.rx-mechanism-head h5 { flex: 1 1 12rem; margin: .12rem 0 .35rem; font-size: .99rem; color: var(--accent); line-height: 1.4; font-weight: 700; }
+.rx-mechanism button { min-height: 40px; font-size: .78rem; padding: .38rem .55rem; white-space: normal; }
+.rx-play { margin-inline-start: auto; }
+.rx-scenes, .rx-stage-buttons { display: flex; flex-wrap: wrap; gap: .36rem; margin: .35rem 0 .5rem; }
+.rx-scenes[hidden] { display: none; }
+.rx-scenes button[aria-pressed=true], .rx-stage-buttons button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.rx-stage-buttons button { flex: 1 1 7rem; }
+.rx-diagram { position: relative; border-radius: 9px; background: #192333; border: 1px solid #405069; overflow: hidden; }
+.rx-diagram svg { width: 100%; height: auto; display: block; font-family: "Golos Text",system-ui,sans-serif; }
+.rx-mechanism .rx-before, .rx-mechanism .rx-after { display: none; }
+.rx-mechanism[data-phase="0"] .rx-before, .rx-mechanism[data-phase="1"] .rx-after { display: inline; }
+.rx-flow { animation: rx-transport var(--speed,2.4s) linear infinite; animation-delay: var(--delay,0s); }
+.rx-pulse { animation: rx-emphasis 1.9s ease-in-out infinite; }
+.rx-mechanism[data-playing="false"] .rx-flow, .rx-mechanism[data-playing="false"] .rx-pulse { animation-play-state: paused; }
+@keyframes rx-transport { 0% { opacity: 0; transform: translate(0,0) } 15% { opacity: 1 } 80% { opacity: 1 } 100% { opacity: 0; transform: translate(var(--dx),var(--dy)) } }
+@keyframes rx-emphasis { 0%,100% { opacity: .76 } 50% { opacity: 1 } }
+.rx-legend { display: flex; flex-wrap: wrap; gap: .24rem .7rem; color: var(--muted); font-size: .78rem; margin: .5rem 0 .25rem; line-height: 1.45; }
+.rx-legend span { display: inline-flex; gap: .3rem; align-items: center; }
+.rx-legend i { width: .66rem; height: .66rem; flex: none; border-radius: 50%; background: var(--rx-color); outline: 1px solid var(--line); }
+.rx-mechanism .rx-caption { color: var(--ink); font-size: .86rem; line-height: 1.5; margin: .35rem 0 .5rem; min-height: 4.65em; }
+.rx-mechanism .rx-mechanism-source { font-size: .73rem; margin: .2rem 0 0; line-height: 1.35; color: var(--muted); }
+.rx-repeat { margin-top: .55rem; border-color: var(--line); background: var(--paper); }
+.rx-repeat summary { color: var(--accent); font-size: .87rem; }
+.rx-repeat .rx-mechanism { max-width: none; border: 0; padding: .35rem 0 0; }
+@media (max-width: 480px) {
+  .lesson-body .rx-list > li:has([data-rx-mech]) { padding-inline: .55rem; }
+  .rx-mechanism { padding: .46rem; }
+  .rx-mechanism .rx-caption { min-height: 6.5em; }
+}
+@media print {
+  .rx-mechanism button { display: none; }
+  .rx-flow,.rx-pulse { animation: none !important; }
+}
+.rx-mechanism-actions { display: flex; flex-wrap: wrap; gap: .35rem; margin-inline-start: auto; }
+.rx-enlarged { width: min(94vw, 58rem); max-width: 100%; max-height: 94dvh; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: .8rem; overflow: auto; }
+.rx-enlarged::backdrop { background: #070d18bc; }
+.rx-enlarged-controls { display: flex; justify-content: flex-end; margin-bottom: .35rem; }
+.rx-enlarged .rx-mechanism { max-width: none; margin: 0; border: 0; padding: 0; }
+.rx-enlarged .rx-enlarge { display: none; }
+.rx-enlarged-hint { display: none; color: var(--muted); font-size: .79rem; }
+@media (max-width: 600px) {
+  .rx-enlarged { width: min(98vw, 50rem); padding: .55rem; }
+  .rx-enlarged .rx-diagram { overflow-x: auto; }
+  .rx-enlarged .rx-diagram svg { width: 540px; max-width: none; }
+  .rx-enlarged-hint { display: block; margin: .2rem 0 .45rem; }
+}
