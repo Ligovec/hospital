@@ -52,3 +52,8 @@
   .rx-enlarged .rx-diagram svg { width: 540px; max-width: none; }
   .rx-enlarged-hint { display: block; margin: .2rem 0 .45rem; }
 }
+
+.rx-urine-path { stroke-dasharray: 14 86; animation: rx-urine-stream 2.8s linear infinite; }
+@keyframes rx-urine-stream { from { stroke-dashoffset: 14; } to { stroke-dashoffset: -86; } }
+.rx-mechanism[data-playing="false"] .rx-urine-path { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .rx-urine-path { animation:none;stroke-dasharray:none; } }

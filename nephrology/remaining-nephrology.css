@@ -1,0 +1,10 @@
+.draft-lesson .rx-mechanism { max-width: 46rem; margin: 1.15rem auto; }
+.risk-scroll { max-width: 100%; overflow-x: auto; margin: 1rem 0; border-radius: 12px; }
+.risk-table { width: 100%; border-collapse: separate; border-spacing: 3px; min-width: 560px; font-size: .88rem; }
+.risk-table th, .risk-table td { padding: .65rem .5rem; border-radius: 5px; text-align: center; }
+.risk-table th { background:var(--soft); color:var(--ink); }
+.risk-low { background:#275742; color:#e7fff0; }
+.risk-mid { background:#766022; color:#fff9de; }
+.risk-high { background:#87532c; color:#fff3e6; }
+.risk-max { background:#843f50; color:#fff0f2; }
+.draft-lesson .quick-card { margin-bottom: 1rem; }
