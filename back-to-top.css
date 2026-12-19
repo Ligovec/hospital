@@ -1,0 +1,53 @@
+.totop {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--line-2, var(--line));
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgb(0 0 0 / 18%);
+}
+
+.totop[hidden] { display: none; }
+.totop svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (hover: hover) {
+  .totop:hover {
+    color: var(--accent, var(--leaf));
+    border-color: var(--accent, var(--leaf));
+  }
+}
+
+.totop:focus-visible {
+  outline: 2px solid var(--accent, var(--leaf));
+  outline-offset: 3px;
+}
+
+/* Leave the bottom-right corner available for the arrow on the main page. */
+html.has-visible-totop :is(.sup, .ask-open) {
+  bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+}
+html.has-visible-totop .sup.up {
+  bottom: calc(124px + env(safe-area-inset-bottom, 0px));
+}
+
+@media print {
+  .totop { display: none !important; }
+}

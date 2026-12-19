@@ -15,6 +15,8 @@
 <link rel="stylesheet" href="organ-motion.css">
 <script src="organ-motion.js" defer></script><link rel="stylesheet" href="clinic-house.css?v=543434a23f">
 <script src="clinic-house.js?v=092cddf32c" defer></script>
+<link rel="stylesheet" href="back-to-top.css">
+<script src="back-to-top.js" defer></script>
 </head>
 <body>
 <meta charset="utf-8">
@@ -452,13 +454,6 @@ dl.abbr dt,dl.abbr dd{min-width:0;overflow-wrap:anywhere}
 .tbl.thfloat th{border-bottom:1px solid var(--line-2)}
 @media print{.tbl.thfloat{display:none!important}}
 
-/* Кнопка «Наверх»: круглая, справа внизу; место по высоте выставляет site.js */
-.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:16px;z-index:6;display:grid;place-items:center;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid var(--line-2);background:var(--paper);color:var(--ink);cursor:pointer;box-shadow:0 3px 12px rgba(10,12,20,.16)}
-.totop[hidden]{display:none}
-.totop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.totop:hover{border-color:var(--accent);color:var(--accent)}
-.totop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media print{.totop{display:none!important}}
 
 /* Скачать конспект темы в Word (12.11.2026): ссылка на github/files/<slug>.docx, в Claude — через downloads, см. site.js */
 .dlrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:4px 0 16px}
@@ -667,7 +662,7 @@ figure{border-radius:16px}
 .blknext,.dl,.cb button,#ask-send,.filters button{border-radius:999px}
 .blknext{border-radius:14px}
 details.about{border-radius:14px}
-.totop{box-shadow:var(--shadow)}
+
 @media (min-width:1080px){nav.toc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 12px;box-shadow:var(--shadow)}}
 
 /* Строка связи внизу каждой страницы (19.11.2026) */
@@ -10703,46 +10698,6 @@ er.querySelectorAll('[data-mode]').forEach(btn=>btn.addEventListener('click',()=
   window.addEventListener("resize", function () { active = null; req(); });
   window.addEventListener("hashchange", function () { active = null; req(); });
   document.addEventListener("click", function () { setTimeout(function () { active = null; req(); }, 0); });
-  req();
-})();
-
-/* ---------- Кнопка «Наверх» (11.11.2026) ----------
-   Появляется, когда страницу пролистали больше чем на полтора экрана. Стоит справа внизу,
-   над кнопками «Поддержать автора» и «Спросить Claude», если они видны. */
-(function () {
-  "use strict";
-  var b = document.createElement("button");
-  b.type = "button";
-  b.className = "totop";
-  b.setAttribute("aria-label", "Наверх");
-  b.title = "Наверх";
-  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
-  b.hidden = true;
-  document.body.appendChild(b);
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  b.addEventListener("click", function () {
-    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-  });
-  var raf = 0;
-  function place() {
-    raf = 0;
-    var show = window.scrollY > window.innerHeight * 1.5;
-    if (b.hidden === show) b.hidden = !show;
-    if (!show) return;
-    var top = window.innerHeight;
-    ["sup", "ask-open"].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el && !el.hidden && el.getClientRects().length) top = Math.min(top, el.getBoundingClientRect().top);
-    });
-    var askBox = document.getElementById("ask");
-    if (askBox && !askBox.hidden) { b.hidden = true; return; } // открыт чат с Claude — кнопка не нужна
-    b.style.bottom = (top < window.innerHeight ? window.innerHeight - top + 10 : 16) + "px";
-  }
-  function req() { if (!raf) raf = requestAnimationFrame(place); }
-  window.addEventListener("scroll", req, { passive: true });
-  window.addEventListener("resize", req);
-  window.addEventListener("hashchange", req);
-  document.addEventListener("click", function () { setTimeout(req, 0); });
   req();
 })();
 
