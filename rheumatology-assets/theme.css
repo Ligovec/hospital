@@ -1,0 +1,20 @@
+/* Общая палитра и типографика госпитальной терапии, акцент ревматологии. */
+:root { --accent:#6343a4; --accent-soft:#eee8fa; --diagram:#182333 }
+@media (prefers-color-scheme:dark) { :root:not([data-theme=light]) { --accent:#cdb8ff; --accent-soft:#32264a } }
+:root[data-theme=dark] { color-scheme:dark; --bg:#121721;--paper:#1a2230;--soft:#222e41;--ink:#ebf1fa;--muted:#bac8d9;--line:#34445a;--accent:#cdb8ff;--accent-soft:#32264a;--warm:#ffc19c;--warm-soft:#412e30;--shadow:0 16px 48px #00000025 }
+:root[data-theme=light] {color-scheme:light;--bg:#f5f7fb;--paper:#fff;--soft:#edf3fa;--ink:#162336;--muted:#46596f;--line:#d7e1ec;--accent:#6343a4;--accent-soft:#eee8fa;--warm:#914521;--warm-soft:#fff0e7;--shadow:0 16px 48px #243d5810 }
+body { background:linear-gradient(180deg,var(--accent-soft),var(--bg) 26rem); }
+.rheuma-top {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:1rem}
+.rheuma-top .section-back{margin:0}.theme-toggle{white-space:nowrap;min-width:42px}
+.lesson-hero {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:center;gap:1.75rem; background:linear-gradient(125deg,var(--accent-soft),var(--paper) 82%)}
+.lesson-hero h1{max-width:none}.hero-image{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 12px 25px #0f172a30}
+.hero-menu{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.1rem}.hero-menu a{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.45rem .7rem;text-decoration:none;font-size:.88rem;font-weight:650}
+.lesson-toc a.sub{display:block}.lesson-body{gap:1.3rem}.lesson-body>section{padding:clamp(1rem,3vw,2rem)}
+.lesson-body h2{color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:.8rem;margin-bottom:1.1rem}.lesson-body h3{margin-top:2rem;color:var(--ink)}
+.lesson-body p{overflow-wrap:anywhere}.lesson-body p>strong{color:var(--ink)}.lesson-body p.rx-card{padding:1rem;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--soft);border-radius:10px;margin-bottom:.6rem}
+.lesson-body .rx-mechanism{max-width:none;margin:1rem 0 1.45rem;padding:clamp(.65rem,2vw,1.15rem)}.rx-mechanism h5{font-size:1.05rem!important}.rx-mechanism .rx-caption{min-height:5.7em;font-size:.92rem!important}.rx-diagram svg{background:none;margin:0;border-radius:0}.rx-mechanism-source{overflow-wrap:anywhere}
+.rheuma-figure{background:var(--paper);padding:.65rem;overflow:hidden}.rheuma-figure img{display:block;max-width:100%;width:100%;border-radius:9px}.rheuma-figure figcaption{padding:.35rem .25rem;margin:.5rem 0 0}.figure-labels{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;font-size:.86rem;color:var(--muted);text-align:center}.figure-labels b{color:var(--accent)}
+.source-note{font-size:.87rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.75rem;margin-top:1.1rem}.lesson-toc .active-link{background:var(--accent-soft);color:var(--accent)}.rx-mechanism .rx-legend{font-size:.85rem}
+@media(max-width:48rem){.lesson-hero{grid-template-columns:1fr;gap:.8rem}.hero-image{max-height:225px;object-fit:contain;background:#121b2c}.rx-mechanism .rx-caption{min-height:8.5em}.lesson-toc a.sub{display:block;font-size:.78rem;padding:.4rem}.lesson-toc{gap:.15rem}.lesson-toc p{display:none}.lesson-toc a{padding:.4rem}.lesson-body>section{padding:clamp(.85rem,3vw,1.3rem)}}
+@media(max-width:380px){.rheuma-top{align-items:flex-start}.rx-mechanism button{font-size:.77rem}.rx-stage-buttons button{flex:1 1 5rem}}
+@media print{.rheuma-top,.hero-menu,.theme-toggle{display:none}.lesson-hero{display:block}.hero-image{max-width:50%}.rx-mechanism{break-inside:avoid}.rx-mechanism .rx-caption{min-height:0}}
