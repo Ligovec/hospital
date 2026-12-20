@@ -1,0 +1,19 @@
+.clinical-grid {
+  display: grid;
+  gap: .85rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  margin: 1rem 0;
+}
+.clinical-card {
+  min-width: 0;
+  background: var(--soft, var(--paper));
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: clamp(.85rem, 3vw, 1.15rem);
+  overflow-wrap: anywhere;
+}
+.clinical-card h4 { margin: 0 0 .65rem; color: var(--accent); }
+.clinical-card p:last-child, .clinical-card ul:last-child { margin-bottom: 0; }
+.clinical-source { font-size: .86rem; color: var(--muted, var(--ink-2)); }
+
+.clinical-grid.clinical-types { grid-template-columns: minmax(0, 1fr); }
