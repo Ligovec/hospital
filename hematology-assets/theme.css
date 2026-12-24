@@ -1,0 +1,99 @@
+/* Shared lesson layout, with the hematology accent from the section cards. */
+:root { --accent: #78244e; --accent-soft: #f6e8f0 }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) { --accent: #edaccf; --accent-soft: #3d2033 }
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #121721; --paper: #1a2230; --soft: #222e41; --ink: #ebf1fa;
+  --muted: #bac8d9; --line: #34445a; --accent: #edaccf; --accent-soft: #3d2033;
+  --warm: #ffc19c; --warm-soft: #412e30; --shadow: 0 16px 48px #00000025;
+}
+:root[data-theme=light] {
+  color-scheme: light;
+  --bg: #f5f7fb; --paper: #fff; --soft: #edf3fa; --ink: #162336;
+  --muted: #46596f; --line: #d7e1ec; --accent: #78244e; --accent-soft: #f6e8f0;
+  --warm: #914521; --warm-soft: #fff0e7; --shadow: 0 16px 48px #243d5810;
+}
+[hidden] { display: none !important }
+body { background: linear-gradient(180deg,var(--accent-soft),var(--bg) 26rem) }
+.hematology-top, .hematology-top nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem }
+.hematology-top { justify-content: space-between; margin-bottom: 1rem }
+.hematology-top .section-back { margin: 0 }
+.hematology-hero {
+  display: grid;
+  grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  background: linear-gradient(125deg,var(--accent-soft),var(--paper) 82%);
+}
+.hematology-hero h1 { max-width: none }
+.hematology-hero > div > p:last-of-type { color: var(--muted) }
+.hematology-hero .hematology-deck { margin: 0 }
+.hero-menu { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.15rem }
+.hero-menu a {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 8px;
+  padding: .38rem .63rem; text-decoration: none; font-size: .88rem; font-weight: 650;
+}
+.hero-menu a:hover { border-color: var(--accent) }
+.lesson-toc { max-height: calc(100dvh - 2.4rem); overflow-y: auto }
+.lesson-toc ul { margin: 0; padding: 0; list-style: none }
+.lesson-toc b { color: var(--accent); margin-inline-end: .12em }
+.lesson-toc a[aria-current=location] { color: var(--accent); background: var(--accent-soft) }
+.lesson-body h2 { color: var(--accent); border-bottom: 1px solid var(--line); padding-bottom: .8rem; margin-bottom: 1rem }
+.lesson-body p { overflow-wrap: anywhere }
+.lesson-body > section:target { border-color: var(--accent) }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 9px; margin: .85rem 0 }
+.table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+.table-wrap table { width: 100%; min-width: 35rem; border-collapse: collapse; font-size: .91rem }
+.table-wrap :is(td,th) { text-align: left; vertical-align: top; padding: .58rem .69rem; border-block-end: 1px solid var(--line) }
+.table-wrap thead th { background: var(--accent-soft); color: var(--accent) }
+.table-wrap tbody th { min-width: 9rem }
+.table-wrap tbody tr:last-child > * { border-block-end: 0 }
+.refs { color: var(--muted); border-top: 1px solid var(--line); padding-top: .65rem; margin-top: 1rem; font-size: .84rem }
+.source { font-size: .85rem }
+.steps span { display: block }
+.hematology-deck.rx-mechanism {
+  max-width: none; margin: 1.05rem 0 1.4rem; padding: clamp(.55rem,2vw,1.05rem);
+  box-shadow: none; border: 1px solid var(--line); background: var(--soft);
+}
+.hematology-deck .rx-mechanism-head { align-items: center }
+.hematology-deck .rx-mechanism-head h4 { flex: 1 1 10rem; margin: .15rem 0; color: var(--accent); font-size: 1rem }
+.hematology-deck .rx-mechanism-actions { gap: .42rem }
+.hematology-deck .hm-control { display: none }
+.hematology-deck[data-enhanced] .hm-control { display: flex }
+.hematology-deck[data-enhanced] .hm-control[hidden] { display: none }
+.hematology-deck .rx-scenes > button { flex: 0 1 auto }
+.hematology-deck .rx-stage-buttons { margin-top: .5rem }
+.hm-scene { margin: .55rem 0 0; padding: 0; border: 0; background: transparent }
+.hm-scene + .hm-scene { margin-block-start: 1.2rem }
+.hm-scene .hm-caption { min-height: 0; margin: .6rem 0 .45rem; font-size: .91rem }
+.hematology-deck .rx-diagram svg { background: none; border: 0; border-radius: 0; margin: 0 }
+.hematology-deck:not([data-playing=true]) :is(.rx-flow,.rx-pulse) { animation-play-state: paused }
+.hematology-hero .hm-caption { font-size: .83rem }
+.hematology-hero .hm-scene .rx-mechanism-source { font-size: .73rem }
+.hm-dialog { width: min(94vw, 66rem); padding: clamp(.65rem,2vw,1.2rem); }
+.hm-dialog .hematology-deck { background: var(--paper); border: 0; margin: 0 }
+.hm-dialog .rx-enlarge { display: none }
+.hm-dialog .rx-diagram { overflow-x: auto }
+.hm-dialog .rx-diagram svg { width: max(100%, 37.5rem); max-width: none }
+@media (max-width: 48rem) {
+  .hematology-hero { grid-template-columns: minmax(0,1fr) }
+  .lesson-toc { max-height: none; display: block }
+  .lesson-toc ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .12rem .45rem }
+  .lesson-toc a { display: block !important; padding: .33rem .42rem; font-size: .85rem }
+  .lesson-toc a.sub { padding-left: .42rem }
+}
+@media (max-width: 30rem) {
+  .hematology-hero { padding: .9rem }
+  .hm-dialog .rx-diagram svg { min-width: 37.5rem }
+  .hematology-deck .rx-mechanism-actions { margin-inline-start: 0 }
+  .hematology-deck .rx-scenes > button { flex: 1 1 5rem }
+}
+@media print {
+  .hematology-top,.hero-menu,.hm-control { display: none !important }
+  .hematology-hero { display: block }
+  .table-wrap { overflow: visible }
+  .table-wrap table, .hematology-deck .rx-diagram svg { min-width: 0 }
+  .table-wrap tr,.hm-scene { break-inside: avoid }
+}
