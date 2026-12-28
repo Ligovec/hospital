@@ -1,0 +1,9 @@
+.atlas-ready > svg { display: none }
+.atlas-canvas { display: block; width: 100%; aspect-ratio: 800/440; height: auto }
+.hm-dialog .atlas-canvas { min-width: 37.5rem }
+.atlas-controls { display: flex; align-items: center; gap: .75rem; margin-top: .48rem }
+.atlas-controls input { height: 32px; flex: 1 1 0; min-width: 2rem; width: 0; accent-color: var(--accent); cursor: pointer; margin: 0 }
+.atlas-controls button { background: transparent; padding: 4px 8px; min-height: 36px; border: 1px solid var(--line); color: var(--accent); font-variant-numeric: tabular-nums }
+.atlas-controls .atlas-speed { min-width: 3.8rem }
+.atlas-controls button:hover { border-color: var(--accent) }
+@media print { .atlas-controls { display: none } }

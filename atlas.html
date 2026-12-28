@@ -1,0 +1,1373 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Гематология · Анимации</title>
+<style>:root {
+  color-scheme: light dark;
+  --bg: #f5f7fb; --paper: #fff; --soft: #edf3fa; --ink: #162336;
+  --muted: #46596f; --line: #d7e1ec; --accent: #145769; --accent-soft: #dceff1;
+  --warm: #914521; --warm-soft: #fff0e7; --bar: #247786; --bar-other: #657f9c;
+  --diagram: #1a1e2a; --diagram-ink: #e8effa;
+  --shadow: 0 16px 48px #243d5810;
+  font: 17px/1.65 "Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121721; --paper: #1a2230; --soft: #222e41; --ink: #ebf1fa;
+    --muted: #bac8d9; --line: #34445a; --accent: #8edbe0; --accent-soft: #1d383e;
+    --warm: #ffc19c; --warm-soft: #412e30; --bar: #6bc6d0; --bar-other: #91aac9;
+    --shadow: 0 16px 48px #00000025;
+  }
+}
+*,*::before,*::after { box-sizing: border-box }
+body { margin: 0; color: var(--ink); background: var(--bg) }
+main { width: min(100% - 2rem, 75rem); margin: 0 auto; padding: 2rem 0 4rem }
+h1,h2,h3,h4 { line-height: 1.22; text-wrap: balance }
+h1 { margin: .45rem 0 .885rem; font-size: clamp(2.1rem, 5.5vw, 4.25rem); letter-spacing: -.05em; max-width: 20ch }
+h2 { font-size: clamp(1.48rem, 3.2vw, 2.15rem); letter-spacing: -.025em; margin: .28rem 0 1.25rem }
+h3 { font-size: clamp(1.15rem, 2.3vw, 1.42rem); letter-spacing: -.015em; margin: 2rem 0 .65rem }
+h4 { font-size: 1rem; margin: 0 0 .45rem }
+p { margin: .65rem 0 1rem }
+a { color: var(--accent); text-underline-offset: .17em; overflow-wrap: anywhere }
+:where(a,button,summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+:where(section,h3,figure)[id] { scroll-margin-top: 1.5rem }
+.kicker,.small,figcaption { font-size: .88rem; color: var(--muted) }
+.kicker { margin: 0; font-weight: 680; color: var(--accent) }
+.lesson-hero { position: relative; padding: clamp(1.25rem, 4.7vw, 3.6rem); margin-bottom: 1.5rem;
+  background: linear-gradient(138deg,var(--accent-soft),var(--paper) 70%); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow) }
+.lesson-hero p:last-child { max-width: 56ch; color: var(--muted); font-size: clamp(1.03rem, 2vw, 1.2rem); margin: 0 }
+.lesson-layout { display: grid; grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr); align-items: start; gap: clamp(1rem, 3vw, 2rem) }
+.lesson-toc { position: sticky; top: 1.2rem; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: .8rem }
+.lesson-toc p { margin: .25rem .4rem .55rem; font-size: .82rem; font-weight: 700; color: var(--muted) }
+.lesson-toc a { display: block; padding: .5rem .55rem; border-radius: 7px; color: var(--ink); text-decoration: none; line-height: 1.35; font-weight: 600 }
+.lesson-toc a:hover { background: var(--soft); color: var(--accent) }
+.lesson-toc a.sub { padding-left: 1.45rem; color: var(--muted); font-weight: 450; font-size: .87rem }
+.lesson-body { min-width: 0; display: grid; gap: 1.25rem }
+.lesson-body>section { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
+  padding: clamp(1rem, 3vw, 2.1rem); box-shadow: var(--shadow) }
+.lesson-body>section>p:last-child { margin-bottom: 0 }
+.lesson-body li+li { margin-top: .55rem }
+.lesson-body ul { padding-inline-start: 1.35em }
+.lead-note { background: var(--accent-soft); padding: 1rem 1.15rem; border-radius: 10px; border-inline-start: 3px solid var(--accent) }
+.attention { background: var(--warm-soft); padding: .85rem 1rem; border-radius: 10px; border-inline-start: 3px solid var(--warm) }
+.lesson-body ol.steps { display: grid; gap: .75rem; list-style: none; counter-reset: step; padding: 0 }
+.steps>li { position: relative; counter-increment: step; background: var(--soft); margin: 0 !important; border-radius: 10px; padding: .8rem .85rem .8rem 3.25rem }
+.steps>li::before { content: counter(step); position: absolute; top: .8rem; left: .85rem; width: 1.75rem; height: 1.75rem; display: grid;
+  place-items: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700 }
+.compare,.care-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap: .75rem }
+.compare article,.care-grid>li { border: 1px solid var(--line); border-radius: 10px; padding: .85rem; background: var(--soft) }
+ul.care-grid { padding: 0; list-style: none }
+.care-grid>li { margin: 0 !important }
+.care-grid>li>strong { display: block; margin-bottom: .35rem; color: var(--accent) }
+figure { margin: 1.3rem 0; padding: clamp(.85rem, 2.2vw, 1.4rem); background: var(--soft);
+  border: 1px solid var(--line); border-radius: 13px }
+figure h3 { margin: .15rem 0 .65rem }
+figure svg { width: 100%; height: auto; display: block; margin: .75rem 0 .65rem; border-radius: 8px; background: var(--diagram) }
+#organ-stage-kidneys > .organ-svg { background: transparent }
+.controls { display: flex; flex-wrap: wrap; gap: .4rem }
+button { font: inherit; font-size: .9rem; line-height: 1.35; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 7px; padding: .5rem .65rem; min-height: 42px; cursor: pointer }
+button[aria-pressed=true] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 650 }
+[data-play] { margin-inline-start: auto; border-color: var(--accent); color: var(--accent); font-weight: 650 }
+.figure-legend { display: flex; flex-wrap: wrap; column-gap: 1rem; row-gap: .35rem; color: var(--muted); font-size: .83rem }
+.figure-legend span { display: inline-flex; gap: .35rem; align-items: baseline }
+.figure-legend i { width: .68rem; height: .68rem; border-radius: 50%; background: var(--mark); flex: none }
+[data-status] { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: .65rem .75rem; margin: .6rem 0 }
+figcaption { margin-top: .65rem; line-height: 1.5 }
+.bars { display: grid; gap: .7rem; margin: 1rem 0 .25rem }
+.bars strong { display: block; font-size: .91rem; margin-bottom: .25rem }
+.bar { height: 1rem; background: var(--line); overflow: hidden; border-radius: 4px }
+.bar i { display: block; background: var(--bar); height: 100% }
+.bars>div:nth-child(2) i { background: var(--bar-other) }
+.scale { display: flex; justify-content: space-between; font-size: .83rem; color: var(--muted) }
+details { background: var(--soft); border: 1px solid var(--line); border-radius: 9px; margin: .55rem 0; padding: .75rem .85rem }
+summary { cursor: pointer; font-weight: 640 }
+details[open] summary { color: var(--accent) }
+details p { margin-bottom: .2rem }
+[data-demo] [data-stage] { opacity: 0 }
+[data-demo][data-step="1"] [data-stage="1"], [data-demo][data-step="2"] [data-stage] { opacity: 1 }
+[data-demo][data-step="2"] .leukocyte { transform: translateY(-29px) }
+[data-demo][data-step="2"] :is(.water,.volume-upper) { opacity: .08 }
+[data-demo] [data-stage],.leukocyte,.water { transition: opacity .4s ease,transform .6s ease }
+[data-demo][data-paused="true"] :is([data-stage],.leukocyte,.water) { transition: none }
+@media(prefers-reduced-motion:reduce) { [data-demo] [data-stage],.leukocyte,.water { transition: none } }
+@media(max-width: 48rem) {
+  main { padding-top: 1rem }
+  .lesson-layout { grid-template-columns: minmax(0,1fr) }
+  .lesson-toc { position: static; display: flex; flex-wrap: wrap; gap: .25rem .5rem }
+  .lesson-toc p { flex: 0 0 100% }
+  .lesson-toc a.sub { display: none }
+}
+@media(max-width: 28rem) {
+  main { width: min(100% - 1rem,75rem) }
+  .lesson-body>section { padding: .85rem }
+  [data-play] { margin-inline-start: 0 }
+}
+@media print {
+  main { width: 100%; padding: 0 }
+  .lesson-layout { display: block }
+  .lesson-toc,.controls { display: none }
+  .lesson-hero,.lesson-body>section { box-shadow: none }
+  .lesson-body>section { border: 0; padding: 0 }
+  figure,.compare article,details { break-inside: avoid }
+}
+
+.section-back { display: inline-flex; margin-bottom: .75rem; font-size: .9rem; font-weight: 650; text-decoration: none }
+.catalog { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,21rem),1fr)); gap: 1rem }
+.catalog article { padding: clamp(1rem,3vw,1.45rem); background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow) }
+.catalog h3 { margin: .45rem 0 .55rem }
+.catalog a { font-weight: 650 }
+.catalog p:last-child { margin-bottom: 0 }
+.catalog-status { font-size: .84rem; color: var(--accent); font-weight: 680 }
+.catalog-status.pending { color: var(--muted) }
+
+/* Concise treatment cards, shared across nephrology lessons. */
+.lesson-body ul.rx-list { display: grid; gap: .55rem; padding: 0; list-style: none; margin: .65rem 0 1rem; }
+.lesson-body .rx-list > li { margin: 0; min-width: 0; padding: .8rem 1rem; border: 1px solid var(--line); border-inline-start: 3px solid var(--accent); border-radius: 9px; background: var(--soft); overflow-wrap: anywhere; }
+.rx-indication, .rx-dose, .rx-effect, .rx-caution { display: block; }
+.rx-indication { color: var(--accent); font-weight: 700; }
+.rx-dose { margin-top: .2rem; }
+.rx-effect { margin-top: .18rem; }
+.rx-caution { margin-top: .35rem; font-size: .88em; color: var(--muted); }
+.rx-source { line-height: 1.45; color: var(--muted); }
+.rx-source small { font-size: .78em; }
+.rx-provenance { margin-top: 1rem; }
+/* Quick exam revision: actual investigations and dosing by indication. */
+.quick-review-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr); gap: .75rem; align-items: start; margin: .8rem 0 1.2rem; }
+.quick-card { min-width: 0; border: 1px solid var(--line); background: var(--soft); border-radius: 12px; padding: clamp(.8rem, 2vw, 1.1rem); overflow-wrap: anywhere; }
+.lesson-body .quick-card > h3 { margin: 0 0 .75rem; color: var(--accent); font-size: 1.15rem; }
+.quick-card ul { margin: 0; padding-inline-start: 1.15rem; }
+.quick-card .quick-treatment-list { padding: 0; list-style: none; }
+.quick-treatment-group + .quick-treatment-group { padding-top: .8rem; margin-top: .8rem; border-top: 1px solid var(--line); }
+.quick-card .quick-treatment-group h4 { font-size: .98rem; margin: 0 0 .45rem; color: var(--accent); }
+.quick-treatment-list > li { padding: .36rem 0; margin: 0; font-size: .92rem; line-height: 1.5; }
+.quick-treatment-list > li + li { border-top: 1px solid var(--line); margin-top: .2rem; }
+.quick-treatment-list > li > strong, .quick-treatment-list > li > span { display: block; }
+.quick-treatment-list > li > strong { font-size: .91rem; margin-bottom: .15rem; }
+.quick-diagnosis li { font-size: .92rem; line-height: 1.5; }
+.quick-card .quick-note { font-size: .8rem; color: var(--muted); line-height: 1.45; margin: .85rem 0 .45rem; }
+.quick-card .quick-source { font-size: .8rem; margin: .7rem 0 0; }
+@media (max-width: 760px) { .quick-review-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Interactive pharmacology diagrams, adapted to the nephrology lesson theme. */
+.rx-mechanism {
+  width: 100%; max-width: 39rem; margin: .8rem 0 .1rem;
+  padding: clamp(.55rem, 2vw, .85rem); background: var(--paper);
+  color: var(--ink); border: 1px solid var(--line); border-radius: 12px;
+  min-width: 0; overflow-wrap: anywhere;
+}
+.rx-mechanism-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .45rem .7rem; }
+.rx-mechanism-head h5 { flex: 1 1 12rem; margin: .12rem 0 .35rem; font-size: .99rem; color: var(--accent); line-height: 1.4; font-weight: 700; }
+.rx-mechanism button { min-height: 40px; font-size: .78rem; padding: .38rem .55rem; white-space: normal; }
+.rx-play { margin-inline-start: auto; }
+.rx-scenes, .rx-stage-buttons { display: flex; flex-wrap: wrap; gap: .36rem; margin: .35rem 0 .5rem; }
+.rx-scenes[hidden] { display: none; }
+.rx-scenes button[aria-pressed=true], .rx-stage-buttons button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.rx-stage-buttons button { flex: 1 1 7rem; }
+.rx-diagram { position: relative; border-radius: 9px; background: #192333; border: 1px solid #405069; overflow: hidden; }
+.rx-diagram svg { width: 100%; height: auto; display: block; font-family: "Golos Text",system-ui,sans-serif; }
+.rx-mechanism .rx-before, .rx-mechanism .rx-after { display: none; }
+.rx-mechanism[data-phase="0"] .rx-before, .rx-mechanism[data-phase="1"] .rx-after { display: inline; }
+.rx-flow { animation: rx-transport var(--speed,2.4s) linear infinite; animation-delay: var(--delay,0s); }
+.rx-pulse { animation: rx-emphasis 1.9s ease-in-out infinite; }
+.rx-mechanism[data-playing="false"] .rx-flow, .rx-mechanism[data-playing="false"] .rx-pulse { animation-play-state: paused; }
+@keyframes rx-transport { 0% { opacity: 0; transform: translate(0,0) } 15% { opacity: 1 } 80% { opacity: 1 } 100% { opacity: 0; transform: translate(var(--dx),var(--dy)) } }
+@keyframes rx-emphasis { 0%,100% { opacity: .76 } 50% { opacity: 1 } }
+.rx-legend { display: flex; flex-wrap: wrap; gap: .24rem .7rem; color: var(--muted); font-size: .78rem; margin: .5rem 0 .25rem; line-height: 1.45; }
+.rx-legend span { display: inline-flex; gap: .3rem; align-items: center; }
+.rx-legend i { width: .66rem; height: .66rem; flex: none; border-radius: 50%; background: var(--rx-color); outline: 1px solid var(--line); }
+.rx-mechanism .rx-caption { color: var(--ink); font-size: .86rem; line-height: 1.5; margin: .35rem 0 .5rem; min-height: 4.65em; }
+.rx-mechanism .rx-mechanism-source { font-size: .73rem; margin: .2rem 0 0; line-height: 1.35; color: var(--muted); }
+.rx-repeat { margin-top: .55rem; border-color: var(--line); background: var(--paper); }
+.rx-repeat summary { color: var(--accent); font-size: .87rem; }
+.rx-repeat .rx-mechanism { max-width: none; border: 0; padding: .35rem 0 0; }
+@media (max-width: 480px) {
+  .lesson-body .rx-list > li:has([data-rx-mech]) { padding-inline: .55rem; }
+  .rx-mechanism { padding: .46rem; }
+  .rx-mechanism .rx-caption { min-height: 6.5em; }
+}
+@media print {
+  .rx-mechanism button { display: none; }
+  .rx-flow,.rx-pulse { animation: none !important; }
+}
+.rx-mechanism-actions { display: flex; flex-wrap: wrap; gap: .35rem; margin-inline-start: auto; }
+.rx-enlarged { width: min(94vw, 58rem); max-width: 100%; max-height: 94dvh; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: .8rem; overflow: auto; }
+.rx-enlarged::backdrop { background: #070d18bc; }
+.rx-enlarged-controls { display: flex; justify-content: flex-end; margin-bottom: .35rem; }
+.rx-enlarged .rx-mechanism { max-width: none; margin: 0; border: 0; padding: 0; }
+.rx-enlarged .rx-enlarge { display: none; }
+.rx-enlarged-hint { display: none; color: var(--muted); font-size: .79rem; }
+@media (max-width: 600px) {
+  .rx-enlarged { width: min(98vw, 50rem); padding: .55rem; }
+  .rx-enlarged .rx-diagram { overflow-x: auto; }
+  .rx-enlarged .rx-diagram svg { width: 540px; max-width: none; }
+  .rx-enlarged-hint { display: block; margin: .2rem 0 .45rem; }
+}
+
+.rx-urine-path { stroke-dasharray: 14 86; animation: rx-urine-stream 2.8s linear infinite; }
+@keyframes rx-urine-stream { from { stroke-dashoffset: 14; } to { stroke-dashoffset: -86; } }
+.rx-mechanism[data-playing="false"] .rx-urine-path { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .rx-urine-path { animation:none;stroke-dasharray:none; } }
+
+/* Shared lesson layout, with the hematology accent from the section cards. */
+:root { --accent: #78244e; --accent-soft: #f6e8f0 }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) { --accent: #edaccf; --accent-soft: #3d2033 }
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #121721; --paper: #1a2230; --soft: #222e41; --ink: #ebf1fa;
+  --muted: #bac8d9; --line: #34445a; --accent: #edaccf; --accent-soft: #3d2033;
+  --warm: #ffc19c; --warm-soft: #412e30; --shadow: 0 16px 48px #00000025;
+}
+:root[data-theme=light] {
+  color-scheme: light;
+  --bg: #f5f7fb; --paper: #fff; --soft: #edf3fa; --ink: #162336;
+  --muted: #46596f; --line: #d7e1ec; --accent: #78244e; --accent-soft: #f6e8f0;
+  --warm: #914521; --warm-soft: #fff0e7; --shadow: 0 16px 48px #243d5810;
+}
+[hidden] { display: none !important }
+body { background: linear-gradient(180deg,var(--accent-soft),var(--bg) 26rem) }
+.hematology-top, .hematology-top nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem }
+.hematology-top { justify-content: space-between; margin-bottom: 1rem }
+.hematology-top .section-back { margin: 0 }
+.hematology-hero {
+  display: grid;
+  grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  background: linear-gradient(125deg,var(--accent-soft),var(--paper) 82%);
+}
+.hematology-hero h1 { max-width: none }
+.hematology-hero > div > p:last-of-type { color: var(--muted) }
+.hematology-hero .hematology-deck { margin: 0 }
+.hero-menu { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.15rem }
+.hero-menu a {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 8px;
+  padding: .38rem .63rem; text-decoration: none; font-size: .88rem; font-weight: 650;
+}
+.hero-menu a:hover { border-color: var(--accent) }
+.lesson-toc { max-height: calc(100dvh - 2.4rem); overflow-y: auto }
+.lesson-toc ul { margin: 0; padding: 0; list-style: none }
+.lesson-toc b { color: var(--accent); margin-inline-end: .12em }
+.lesson-toc a[aria-current=location] { color: var(--accent); background: var(--accent-soft) }
+.lesson-body h2 { color: var(--accent); border-bottom: 1px solid var(--line); padding-bottom: .8rem; margin-bottom: 1rem }
+.lesson-body p { overflow-wrap: anywhere }
+.lesson-body > section:target { border-color: var(--accent) }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 9px; margin: .85rem 0 }
+.table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+.table-wrap table { width: 100%; min-width: 35rem; border-collapse: collapse; font-size: .91rem }
+.table-wrap :is(td,th) { text-align: left; vertical-align: top; padding: .58rem .69rem; border-block-end: 1px solid var(--line) }
+.table-wrap thead th { background: var(--accent-soft); color: var(--accent) }
+.table-wrap tbody th { min-width: 9rem }
+.table-wrap tbody tr:last-child > * { border-block-end: 0 }
+.refs { color: var(--muted); border-top: 1px solid var(--line); padding-top: .65rem; margin-top: 1rem; font-size: .84rem }
+.source { font-size: .85rem }
+.steps span { display: block }
+.hematology-deck.rx-mechanism {
+  max-width: none; margin: 1.05rem 0 1.4rem; padding: clamp(.55rem,2vw,1.05rem);
+  box-shadow: none; border: 1px solid var(--line); background: var(--soft);
+}
+.hematology-deck .rx-mechanism-head { align-items: center }
+.hematology-deck .rx-mechanism-head h4 { flex: 1 1 10rem; margin: .15rem 0; color: var(--accent); font-size: 1rem }
+.hematology-deck .rx-mechanism-actions { gap: .42rem }
+.hematology-deck .hm-control { display: none }
+.hematology-deck[data-enhanced] .hm-control { display: flex }
+.hematology-deck[data-enhanced] .hm-control[hidden] { display: none }
+.hematology-deck .rx-scenes > button { flex: 0 1 auto }
+.hematology-deck .rx-stage-buttons { margin-top: .5rem }
+.hm-scene { margin: .55rem 0 0; padding: 0; border: 0; background: transparent }
+.hm-scene + .hm-scene { margin-block-start: 1.2rem }
+.hm-scene .hm-caption { min-height: 0; margin: .6rem 0 .45rem; font-size: .91rem }
+.hematology-deck .rx-diagram svg { background: none; border: 0; border-radius: 0; margin: 0 }
+.hematology-deck:not([data-playing=true]) :is(.rx-flow,.rx-pulse) { animation-play-state: paused }
+.hematology-hero .hm-caption { font-size: .83rem }
+.hematology-hero .hm-scene .rx-mechanism-source { font-size: .73rem }
+.hm-dialog { width: min(94vw, 66rem); padding: clamp(.65rem,2vw,1.2rem); }
+.hm-dialog .hematology-deck { background: var(--paper); border: 0; margin: 0 }
+.hm-dialog .rx-enlarge { display: none }
+.hm-dialog .rx-diagram { overflow-x: auto }
+.hm-dialog .rx-diagram svg { width: max(100%, 37.5rem); max-width: none }
+@media (max-width: 48rem) {
+  .hematology-hero { grid-template-columns: minmax(0,1fr) }
+  .lesson-toc { max-height: none; display: block }
+  .lesson-toc ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .12rem .45rem }
+  .lesson-toc a { display: block !important; padding: .33rem .42rem; font-size: .85rem }
+  .lesson-toc a.sub { padding-left: .42rem }
+}
+@media (max-width: 30rem) {
+  .hematology-hero { padding: .9rem }
+  .hm-dialog .rx-diagram svg { min-width: 37.5rem }
+  .hematology-deck .rx-mechanism-actions { margin-inline-start: 0 }
+  .hematology-deck .rx-scenes > button { flex: 1 1 5rem }
+}
+@media print {
+  .hematology-top,.hero-menu,.hm-control { display: none !important }
+  .hematology-hero { display: block }
+  .table-wrap { overflow: visible }
+  .table-wrap table, .hematology-deck .rx-diagram svg { min-width: 0 }
+  .table-wrap tr,.hm-scene { break-inside: avoid }
+}
+
+/* Splenic transit stays within the selected phase. Positions are SVG user units. */
+#hm-spherocyte .hm-filter-cell { transform-origin: 0 0; animation-duration: 5.2s; animation-iteration-count: infinite; animation-timing-function: linear }
+#hm-spherocyte .hm-filter-pass { animation-name: hm-filter-pass }
+#hm-spherocyte .hm-filter-stop { animation-name: hm-filter-stop }
+#hm-spherocyte .hm-filter-mac { animation-name: hm-filter-mac }
+#hm-spherocyte:not([data-playing="true"]) .hm-filter-cell { animation-play-state: paused }
+@keyframes hm-filter-pass {
+  0%, 9% { transform: translateX(0) scale(1); opacity: 1 }
+  37% { transform: translateX(118px) scale(1.13,.46); opacity: 1 }
+  53% { transform: translateX(180px) scale(1.13,.46); opacity: 1 }
+  69% { transform: translateX(239px) scale(1); opacity: 1 }
+  88% { transform: translateX(322px) scale(1); opacity: 1 }
+  100% { transform: translateX(342px) scale(1); opacity: 0 }
+}
+@keyframes hm-filter-stop {
+  0%, 8% { transform: translateX(0) scale(1); opacity: 1 }
+  39%, 53% { transform: translateX(123px) scale(1.01,.92); opacity: 1 }
+  66% { transform: translateX(112px) scale(.8); opacity: 1 }
+  80%, 100% { transform: translateX(100px) scale(.2); opacity: 0 }
+}
+@keyframes hm-filter-mac {
+  0%, 35% { transform: scale(.82); opacity: .48 }
+  56%, 81% { transform: scale(1.12); opacity: 1 }
+  100% { transform: scale(.82); opacity: .48 }
+}
+@media print {
+  #hm-spherocyte .hm-filter-cell { animation: none }
+}
+
+.atlas-ready > svg { display: none }
+.atlas-canvas { display: block; width: 100%; aspect-ratio: 800/440; height: auto }
+.hm-dialog .atlas-canvas { min-width: 37.5rem }
+.atlas-controls { display: flex; align-items: center; gap: .75rem; margin-top: .48rem }
+.atlas-controls input { height: 32px; flex: 1 1 0; min-width: 2rem; width: 0; accent-color: var(--accent); cursor: pointer; margin: 0 }
+.atlas-controls button { background: transparent; padding: 4px 8px; min-height: 36px; border: 1px solid var(--line); color: var(--accent); font-variant-numeric: tabular-nums }
+.atlas-controls .atlas-speed { min-width: 3.8rem }
+.atlas-controls button:hover { border-color: var(--accent) }
+@media print { .atlas-controls { display: none } }
+
+
+body { margin: 0 }
+main#content { width: min(940px, 100%); margin: 0 auto; padding: clamp(12px, 3vw, 32px); }
+h1 { font-size: clamp(1.65rem, 3.6vw, 2.45rem); margin: .25em 0; letter-spacing: -.035em }
+.hematology-top {margin-bottom:.4rem}
+.hero-menu { margin:.25rem 0 1.35rem }
+.hero-menu a { font-size:.86rem }
+.lesson { display:inline-block; font-size:.82rem; margin-top:.4rem }
+.hematology-deck { scroll-margin-top:12px }
+.hematology-deck.rx-mechanism {background:var(--paper)}
+.hm-caption { line-height:1.55 }
+.hematology-deck .compare[aria-pressed=true] { color:var(--accent); background:var(--accent-soft); border-color:var(--accent) }
+.hematology-deck.original .atlas-ready > svg { display:block }
+.hematology-deck.original :is(.atlas-canvas,.atlas-controls) { display:none }
+.hematology-deck.original .rx-diagram { aspect-ratio:800/440; display:grid; align-items:center }
+@media(max-width:520px) {
+  main#content {padding:10px}
+  .hero-menu {display:grid; grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .hero-menu a {font-size:.77rem; text-align:center; padding:6px 1px}
+  h1 {font-size:1.19rem}
+  .hematology-top {gap:4px}
+  .hematology-top button {font-size:.75rem;padding:5px}
+}
+</style>
+</head><body>
+<main id="content">
+<header class="hematology-top"><h1>Гематология в движении</h1><button id="hematology-theme" type="button">Тема</button></header>
+<nav class="hero-menu" aria-label="Перейти к схеме"><a href="#hm-spherocyte">Селезёночный фильтр</a><a href="#hm-platelet-plug">Гемостаз</a><a href="#hm-white-cells">Лейкоциты</a><a href="#hm-myeloma-cast">Миелома</a><a href="#hm-dic-stages">Стадии ДВС</a><a href="#hm-cell-shape">Эритроциты</a></nav>
+<div class="hematology-deck rx-mechanism" id="hm-spherocyte" aria-labelledby="hm-spherocyte-heading">
+<div class="rx-mechanism-head"><h4 id="hm-spherocyte-heading">Наследственный сфероцитоз: мембрана и селезёночный фильтр</h4><div class="rx-mechanism-actions hm-control"><button type="button" class="compare" aria-pressed="false">Сравнить</button><button type="button" class="rx-enlarge">Увеличить</button><button type="button" class="rx-play">Пауза</button></div></div>
+<figure class="hm-scene" id="hm-scene-spherocyte"><div class="rx-stage-buttons hm-control" role="group" aria-label="Фазы схемы"><button type="button" class="hm-stage" aria-controls="hm-plot-spherocyte">Деформируемая клетка</button><button type="button" class="hm-stage" aria-controls="hm-plot-spherocyte">Сфероцит</button></div><div class="rx-diagram" id="hm-plot-spherocyte" role="img" aria-label="Наследственный сфероцитоз: мембрана и селезёночный фильтр"><svg viewBox="0 0 600 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g class="hm-frame"><text x="300" fill="#bac8db" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="24">Межэндотелиальная щель селезёнки</tspan></text><rect x="16" y="38" width="274" height="150" rx="12" fill="#392b45" stroke="#7f547e"/><rect x="308" y="38" width="275" height="150" rx="12" fill="#582c43" stroke="#8e4866"/><path d="M299 42V96M299 121V183" fill="none" stroke="#f3a5bf" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><text x="131" fill="#f3a5bf" font-size="16" text-anchor="middle" font-weight="630"><tspan x="131" y="171">Селезёночный тяж</tspan></text><text x="452" fill="#ff879d" font-size="16" text-anchor="middle" font-weight="630"><tspan x="452" y="171">Венозный синус</tspan></text><path d="M182 136L422 136 M413.936 132.004L422 136L413.936 139.996" fill="none" stroke="#89e4ba" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(142 108) rotate(0) scale(1)"><g class="hm-filter-cell hm-filter-pass"><ellipse cx="0" cy="0" rx="30" ry="18" fill="#ab4461" stroke="#ff879d" stroke-width="3"/><ellipse cx="0" cy="-1" rx="14.399999999999999" ry="8.280000000000001" fill="#782f49" stroke="none" stroke-width="1.5"/><path d="M-22 -3Q0 -20 22 -3" fill="none" stroke="#e38a9c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></g><text x="300" fill="#89e4ba" font-size="17" text-anchor="middle" font-weight="630"><tspan x="300" y="209">Эритроцит деформируется и проходит в синус</tspan></text></g><g class="hm-frame" style="display:none"><text x="300" fill="#bac8db" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="24">Межэндотелиальная щель селезёнки</tspan></text><rect x="16" y="38" width="274" height="150" rx="12" fill="#392b45" stroke="#7f547e"/><rect x="308" y="38" width="275" height="150" rx="12" fill="#582c43" stroke="#8e4866"/><path d="M299 42V96M299 121V183" fill="none" stroke="#f3a5bf" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><text x="131" fill="#f3a5bf" font-size="16" text-anchor="middle" font-weight="630"><tspan x="131" y="171">Селезёночный тяж</tspan></text><text x="452" fill="#ff879d" font-size="16" text-anchor="middle" font-weight="630"><tspan x="452" y="171">Венозный синус</tspan></text><path d="M182 136L264 136 M255.936 132.004L264 136L255.936 139.996" fill="none" stroke="#ffd487" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(242 108) rotate(0) scale(1)"><g class="hm-filter-cell hm-filter-mac"><path d="M-31 -5Q-42 -24 -20 -19Q-20 -36 -2 -32Q7 -42 18 -25Q33 -32 36 -11Q52 -10 39 5Q42 22 23 25Q13 42 -3 29Q-23 40 -25 20Q-44 20 -31 -5Z" fill="#423c65" stroke="#c9aff9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-17 2Q-22 -15 -10 -17Q4 -21 10 -12Q-4 -1 11 8Q0 24 -14 14Z" fill="#6d588d" stroke="#c9aff9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="-7" r="7" fill="#253950" stroke="#c9aff9" stroke-width="1.5"/><circle cx="16" cy="16" r="5" fill="#253950" stroke="#c9aff9" stroke-width="1.5"/></g></g><g transform="translate(142 108) rotate(0) scale(1)"><g class="hm-filter-cell hm-filter-stop"><circle cx="0" cy="0" r="24" fill="#bf4d69" stroke="#ff879d" stroke-width="3"/><ellipse cx="-7" cy="-10" rx="9" ry="5" fill="#d76b81" stroke="none" stroke-width="1.5"/></g></g><text x="213" fill="#c9aff9" font-size="15" text-anchor="middle" font-weight="630"><tspan x="213" y="67">Задержка и захват</tspan></text><text x="300" fill="#ffd487" font-size="17" text-anchor="middle" font-weight="630"><tspan x="300" y="209">Сфероцит остаётся в тяже и удаляется макрофагом</tspan></text></g></svg></div><figcaption><p class="rx-caption hm-caption">У двояковогнутого эритроцита есть запас площади мембраны. Он вытягивается, проходит через межэндотелиальную щель и восстанавливает форму в венозном синусе.</p><p class="rx-caption hm-caption" hidden>При дефектах спектрина, анкирина, белка полосы 3 или белка 4.2 эритроцит теряет часть мембраны. Сфероцит хуже деформируется, задерживается перед щелью и удаляется макрофагом селезёнки.</p><p class="rx-mechanism-source"><a href="hematology.html#hs">Российские рекомендации 954_1</a> · <a href="hematology.html#manual">Сараева, 2015</a></p><a class="lesson" href="hematology.html#hm-spherocyte">В учебную тему ↗</a></figcaption></figure>
+</div><div class="hematology-deck rx-mechanism" id="hm-platelet-plug" aria-labelledby="hm-platelet-plug-title">
+<div class="rx-mechanism-head"><h4 id="hm-platelet-plug-title">Как формируется и укрепляется тромбоцитарная пробка</h4>
+<div class="rx-mechanism-actions hm-control">
+<button type="button" class="compare" aria-pressed="false">Сравнить</button><button type="button" class="rx-enlarge">Увеличить</button>
+<button type="button" class="rx-play">Пауза</button>
+</div></div>
+<figure class="hm-scene" id="hm-scene-platelet-plug">
+<div class="rx-stage-buttons hm-control" role="group" aria-label="Фазы схемы"><button type="button" class="hm-stage" aria-controls="hm-plot-platelet-plug">Повреждение</button><button type="button" class="hm-stage" aria-controls="hm-plot-platelet-plug">Адгезия</button><button type="button" class="hm-stage" aria-controls="hm-plot-platelet-plug">Активация и агрегация</button><button type="button" class="hm-stage" aria-controls="hm-plot-platelet-plug">Фибриновый каркас</button></div>
+<div class="rx-diagram" id="hm-plot-platelet-plug" role="img" aria-label="Как формируется и укрепляется тромбоцитарная пробка">
+<svg viewBox="0 0 600 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g class="hm-frame"><text x="300" fill="#bac8db" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="25">Повреждённая сосудистая стенка</tspan></text><rect x="17" y="39" width="566" height="135" rx="19" fill="#582c43" stroke="#8e4866"/><path d="M39 61H558" fill="none" stroke="#f3a5bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 151H224L241 165M359 165L376 151H558" fill="none" stroke="#f3a5bf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M237 166l20-13l18 11l29-15l29 16l23-12" fill="none" stroke="#ffd487" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(92 99) rotate(0) scale(0.57)"><ellipse cx="0" cy="0" rx="30" ry="18" fill="#ab4461" stroke="#ff879d" stroke-width="3"/><ellipse cx="0" cy="-1" rx="14.399999999999999" ry="8.280000000000001" fill="#782f49" stroke="none" stroke-width="1.5"/><path d="M-22 -3Q0 -20 22 -3" fill="none" stroke="#e38a9c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(485 96) rotate(0) scale(0.62)"><ellipse cx="0" cy="0" rx="30" ry="18" fill="#ab4461" stroke="#ff879d" stroke-width="3"/><ellipse cx="0" cy="-1" rx="14.399999999999999" ry="8.280000000000001" fill="#782f49" stroke="none" stroke-width="1.5"/><path d="M-22 -3Q0 -20 22 -3" fill="none" stroke="#e38a9c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(171 94) rotate(-13) scale(0.34)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(391 97) rotate(9) scale(0.34)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(130 125) rotate(-20) scale(0.34)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g class="rx-pulse"><path d="M237 166l20-13l18 11l29-15l29 16l23-12" fill="none" stroke="#ffd487" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g><g class="rx-flow" style="--dx:103px;--dy:0px;--delay:-0.8s;--speed:3s"><g transform="translate(231 117) rotate(0) scale(0.38)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g><text x="300" fill="#ffd487" font-size="15" text-anchor="middle" font-weight="630"><tspan x="300" y="195">Обнажённый коллаген остаётся в стенке сосуда</tspan></text></g><g class="hm-frame" style="display:none"><text x="300" fill="#bac8db" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="25">Повреждённая сосудистая стенка</tspan></text><rect x="17" y="39" width="566" height="135" rx="19" fill="#582c43" stroke="#8e4866"/><path d="M39 61H558" fill="none" stroke="#f3a5bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 151H224L241 165M359 165L376 151H558" fill="none" stroke="#f3a5bf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M237 166l20-13l18 11l29-15l29 16l23-12" fill="none" stroke="#ffd487" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(92 99) rotate(0) scale(0.57)"><ellipse cx="0" cy="0" rx="30" ry="18" fill="#ab4461" stroke="#ff879d" stroke-width="3"/><ellipse cx="0" cy="-1" rx="14.399999999999999" ry="8.280000000000001" fill="#782f49" stroke="none" stroke-width="1.5"/><path d="M-22 -3Q0 -20 22 -3" fill="none" stroke="#e38a9c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(485 96) rotate(0) scale(0.62)"><ellipse cx="0" cy="0" rx="30" ry="18" fill="#ab4461" stroke="#ff879d" stroke-width="3"/><ellipse cx="0" cy="-1" rx="14.399999999999999" ry="8.280000000000001" fill="#782f49" stroke="none" stroke-width="1.5"/><path d="M-22 -3Q0 -20 22 -3" fill="none" stroke="#e38a9c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(171 94) rotate(-13) scale(0.34)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(391 97) rotate(9) scale(0.34)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(130 125) rotate(-20) scale(0.34)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M249 158L260 144Q265 129 278 126M321 158L313 143Q310 128 300 126" fill="none" stroke="#8edfeb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(272 129) rotate(0) scale(0.51)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(306 129) rotate(0) scale(0.52)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g class="rx-flow" style="--dx:76px;--dy:38px;--delay:-1.1s;--speed:3s"><g transform="translate(200 88) rotate(0) scale(0.39)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g><text x="300" fill="#8edfeb" font-size="15" text-anchor="middle" font-weight="630"><tspan x="300" y="195">Фактор Виллебранда связывает тромбоциты с коллагеном</tspan></text></g><g class="hm-frame" style="display:none"><text x="300" fill="#bac8db" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="25">Повреждённая сосудистая стенка</tspan></text><rect x="17" y="39" width="566" height="135" rx="19" fill="#582c43" stroke="#8e4866"/><path d="M39 61H558" fill="none" stroke="#f3a5bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 151H224L241 165M359 165L376 151H558" fill="none" stroke="#f3a5bf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M237 166l20-13l18 11l29-15l29 16l23-12" fill="none" stroke="#ffd487" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(92 99) rotate(0) scale(0.57)"><ellipse cx="0" cy="0" rx="30" ry="18" fill="#ab4461" stroke="#ff879d" stroke-width="3"/><ellipse cx="0" cy="-1" rx="14.399999999999999" ry="8.280000000000001" fill="#782f49" stroke="none" stroke-width="1.5"/><path d="M-22 -3Q0 -20 22 -3" fill="none" stroke="#e38a9c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(485 96) rotate(0) scale(0.62)"><ellipse cx="0" cy="0" rx="30" ry="18" fill="#ab4461" stroke="#ff879d" stroke-width="3"/><ellipse cx="0" cy="-1" rx="14.399999999999999" ry="8.280000000000001" fill="#782f49" stroke="none" stroke-width="1.5"/><path d="M-22 -3Q0 -20 22 -3" fill="none" stroke="#e38a9c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(171 94) rotate(-13) scale(0.34)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(391 97) rotate(9) scale(0.34)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(130 125) rotate(-20) scale(0.34)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M249 158L260 144Q265 129 278 126M321 158L313 143Q310 128 300 126" fill="none" stroke="#8edfeb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(272 129) rotate(0) scale(0.51)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(306 129) rotate(0) scale(0.52)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(265 104) rotate(0) scale(0.51)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(300 102) rotate(0) scale(0.52)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(331 118) rotate(0) scale(0.51)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M255 106L277 119L300 104L326 115" fill="none" stroke="#89e4ba" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g class="rx-flow" style="--dx:-54px;--dy:-23px;--delay:-0.8s;--speed:3s"><circle cx="278" cy="104" r="3" fill="#8edfeb" stroke="none" stroke-width="1.5"/><circle cx="287" cy="93" r="3" fill="#8edfeb" stroke="none" stroke-width="1.5"/><circle cx="300" cy="90" r="3" fill="#8edfeb" stroke="none" stroke-width="1.5"/></g><text x="300" fill="#89e4ba" font-size="15" text-anchor="middle" font-weight="630"><tspan x="300" y="195">Фибриноген соединяет активированные тромбоциты</tspan></text></g><g class="hm-frame" style="display:none"><text x="300" fill="#bac8db" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="25">Повреждённая сосудистая стенка</tspan></text><rect x="17" y="39" width="566" height="135" rx="19" fill="#582c43" stroke="#8e4866"/><path d="M39 61H558" fill="none" stroke="#f3a5bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 151H224L241 165M359 165L376 151H558" fill="none" stroke="#f3a5bf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M237 166l20-13l18 11l29-15l29 16l23-12" fill="none" stroke="#ffd487" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(92 99) rotate(0) scale(0.57)"><ellipse cx="0" cy="0" rx="30" ry="18" fill="#ab4461" stroke="#ff879d" stroke-width="3"/><ellipse cx="0" cy="-1" rx="14.399999999999999" ry="8.280000000000001" fill="#782f49" stroke="none" stroke-width="1.5"/><path d="M-22 -3Q0 -20 22 -3" fill="none" stroke="#e38a9c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(485 96) rotate(0) scale(0.62)"><ellipse cx="0" cy="0" rx="30" ry="18" fill="#ab4461" stroke="#ff879d" stroke-width="3"/><ellipse cx="0" cy="-1" rx="14.399999999999999" ry="8.280000000000001" fill="#782f49" stroke="none" stroke-width="1.5"/><path d="M-22 -3Q0 -20 22 -3" fill="none" stroke="#e38a9c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(171 94) rotate(-13) scale(0.34)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(391 97) rotate(9) scale(0.34)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(130 125) rotate(-20) scale(0.34)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M249 158L260 144Q265 129 278 126M321 158L313 143Q310 128 300 126" fill="none" stroke="#8edfeb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(272 129) rotate(0) scale(0.51)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(306 129) rotate(0) scale(0.52)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(265 104) rotate(0) scale(0.51)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(300 102) rotate(0) scale(0.52)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(331 118) rotate(0) scale(0.51)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M255 106L277 119L300 104L326 115" fill="none" stroke="#89e4ba" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M243 151L300 80L356 149 M245 136L332 93 M255 103L343 136 M269 149L321 86" fill="none" stroke="#ffd487" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><text x="300" fill="#ffd487" font-size="15" text-anchor="middle" font-weight="630"><tspan x="300" y="195">Фибрин укрепляет тромбоцитарную пробку</tspan></text></g></svg>
+</div>
+<figcaption><p class="rx-caption hm-caption">Эндотелий повреждён, и кровь контактирует с коллагеном, который лежит под ним. На схеме коллаген выделен жёлтым.</p><p class="rx-caption hm-caption" hidden>Фактор Виллебранда (голубые линии) одним участком связывается с коллагеном, другим — с гликопротеиновым комплексом Ib–IX–V на тромбоците. Так он удерживает тромбоцит у стенки.</p><p class="rx-caption hm-caption" hidden>При активации тромбоциты выделяют аденозиндифосфат, который привлекает и активирует другие тромбоциты. Фибриноген (зелёные линии) соединяет интегрины αIIbβ3 на соседних активированных тромбоцитах.</p><p class="rx-caption hm-caption" hidden>Тромбин превращает фибриноген в фибрин. Фактор XIIIa сшивает фибриновые волокна (жёлтая сеть), укрепляя тромбоцитарную пробку.</p><p class="rx-mechanism-source"><a href="hematology-basics.html#manual">Сараева, 2015, гл. 1</a> · <a href="hematology-basics.html#hemostasis-source">OpenStax, §18.5</a></p><a class="lesson" href="hematology-basics.html#hm-platelet-plug">В учебную тему ↗</a></figcaption>
+</figure>
+</div><div class="hematology-deck rx-mechanism" id="hm-white-cells" aria-labelledby="hm-white-cells-title">
+<div class="rx-mechanism-head"><h4 id="hm-white-cells-title">Пять типов лейкоцитов в мазке</h4>
+<div class="rx-mechanism-actions hm-control">
+<button type="button" class="compare" aria-pressed="false">Сравнить</button><button type="button" class="rx-enlarge">Увеличить</button>
+<button type="button" class="rx-play">Пауза</button>
+</div></div>
+<figure class="hm-scene" id="hm-scene-white-cells">
+<div class="rx-stage-buttons hm-control" role="group" aria-label="Фазы схемы"><button type="button" class="hm-stage" aria-controls="hm-plot-white-cells">Нейтрофил</button><button type="button" class="hm-stage" aria-controls="hm-plot-white-cells">Эозинофил</button><button type="button" class="hm-stage" aria-controls="hm-plot-white-cells">Базофил</button><button type="button" class="hm-stage" aria-controls="hm-plot-white-cells">Лимфоцит</button><button type="button" class="hm-stage" aria-controls="hm-plot-white-cells">Моноцит</button></div>
+<div class="rx-diagram" id="hm-plot-white-cells" role="img" aria-label="Пять типов лейкоцитов в мазке">
+<svg viewBox="0 0 600 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g class="hm-frame"><text x="300" fill="#bac8db" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="24">Нейтрофил</tspan></text><rect x="20" y="40" width="560" height="144" rx="12" fill="#222f42" stroke="#455467"/><circle cx="136" cy="107" r="52" fill="#192333" stroke="#8edfeb" stroke-width="1.5"/><g transform="translate(136 107) rotate(0) scale(1.45)"><circle cx="0" cy="0" r="28" fill="#383750" stroke="#8edfeb" stroke-width="2.6"/><path d="M-17 1Q-5 -14 11 -3Q19 2 17 10" fill="none" stroke="#8edfeb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-14" cy="1" r="7.5" fill="#4c3a69" stroke="#8edfeb" stroke-width="1.5"/><circle cx="-3" cy="-8" r="7.5" fill="#4c3a69" stroke="#8edfeb" stroke-width="1.5"/><circle cx="8" cy="-4" r="7.5" fill="#4c3a69" stroke="#8edfeb" stroke-width="1.5"/><circle cx="16" cy="7" r="7.5" fill="#4c3a69" stroke="#8edfeb" stroke-width="1.5"/></g><path d="M200 106L308 106 M299.936 102.004L308 106L299.936 109.996" fill="none" stroke="#8edfeb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g class="rx-flow" style="--dx:108px;--dy:0px;--delay:-0.6s;--speed:3s"><circle cx="200" cy="106" r="4" fill="#8edfeb" stroke="none" stroke-width="1.5"/></g><g transform="translate(418 107) rotate(0) scale(1.1)"><path d="M-31 -5Q-42 -24 -20 -19Q-20 -36 -2 -32Q7 -42 18 -25Q33 -32 36 -11Q52 -10 39 5Q42 22 23 25Q13 42 -3 29Q-23 40 -25 20Q-44 20 -31 -5Z" fill="#423c65" stroke="#c9aff9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-17 2Q-22 -15 -10 -17Q4 -21 10 -12Q-4 -1 11 8Q0 24 -14 14Z" fill="#6d588d" stroke="#c9aff9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="-7" r="7" fill="#253950" stroke="#c9aff9" stroke-width="1.5"/><circle cx="16" cy="16" r="5" fill="#253950" stroke="#c9aff9" stroke-width="1.5"/><circle cx="18" cy="-24" r="4" fill="#ffd487" stroke="none" stroke-width="1.5"/><circle cx="33" cy="-16" r="4" fill="#ffd487" stroke="none" stroke-width="1.5"/></g><text x="300" fill="#ffd487" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="210">Сегментированное ядро и мелкая зернистость</tspan></text></g><g class="hm-frame" style="display:none"><text x="300" fill="#bac8db" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="24">Эозинофил</tspan></text><rect x="20" y="40" width="560" height="144" rx="12" fill="#222f42" stroke="#455467"/><circle cx="136" cy="107" r="52" fill="#192333" stroke="#ffd487" stroke-width="1.5"/><g transform="translate(136 107) rotate(0) scale(1.45)"><circle cx="0" cy="0" r="29" fill="#53374e" stroke="#f3a5bf" stroke-width="2"/><ellipse cx="-9" cy="0" rx="9" ry="13" fill="#4c3a69" stroke="#c9aff9" stroke-width="1.5"/><ellipse cx="9" cy="0" rx="9" ry="13" fill="#4c3a69" stroke="#c9aff9" stroke-width="1.5"/><path d="M-1 0H2" fill="none" stroke="#c9aff9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-18" cy="-16" r="2.6" fill="#ffd487" stroke="none" stroke-width="1.5"/><circle cx="-7" cy="-19" r="2.6" fill="#ffd487" stroke="none" stroke-width="1.5"/><circle cx="6" cy="-20" r="2.6" fill="#ffd487" stroke="none" stroke-width="1.5"/><circle cx="19" cy="-14" r="2.6" fill="#ffd487" stroke="none" stroke-width="1.5"/><circle cx="-21" cy="11" r="2.6" fill="#ffd487" stroke="none" stroke-width="1.5"/><circle cx="-13" cy="15" r="2.6" fill="#ffd487" stroke="none" stroke-width="1.5"/><circle cx="-4" cy="20" r="2.6" fill="#ffd487" stroke="none" stroke-width="1.5"/><circle cx="9" cy="17" r="2.6" fill="#ffd487" stroke="none" stroke-width="1.5"/><circle cx="20" cy="13" r="2.6" fill="#ffd487" stroke="none" stroke-width="1.5"/><circle cx="20" cy="2" r="2.6" fill="#ffd487" stroke="none" stroke-width="1.5"/></g><path d="M200 106L308 106 M299.936 102.004L308 106L299.936 109.996" fill="none" stroke="#ffd487" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g class="rx-flow" style="--dx:108px;--dy:0px;--delay:-0.6s;--speed:3s"><circle cx="200" cy="106" r="4" fill="#ffd487" stroke="none" stroke-width="1.5"/></g><g transform="translate(418 107) rotate(0) scale(1.1)"><path d="M-37 10Q-23 -29 -3 -12T32 -4Q46 -7 49 -20" fill="none" stroke="#ffd487" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-4" cy="13" r="4" fill="#f3a5bf" stroke="none" stroke-width="1.5"/><circle cx="4" cy="6" r="4" fill="#f3a5bf" stroke="none" stroke-width="1.5"/><circle cx="15" cy="19" r="4" fill="#f3a5bf" stroke="none" stroke-width="1.5"/></g><text x="300" fill="#ffd487" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="210">Две доли ядра и крупные зернистые гранулы</tspan></text></g><g class="hm-frame" style="display:none"><text x="300" fill="#bac8db" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="24">Базофил</tspan></text><rect x="20" y="40" width="560" height="144" rx="12" fill="#222f42" stroke="#455467"/><circle cx="136" cy="107" r="52" fill="#192333" stroke="#c9aff9" stroke-width="1.5"/><g transform="translate(136 107) rotate(0) scale(1.45)"><circle cx="0" cy="0" r="29" fill="#36364f" stroke="#c9aff9" stroke-width="2"/><path d="M-12 -14q15-9 24 3q8 17-11 24q-15 8-8-7" fill="none" stroke="#f3a5bf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-15" cy="-12" r="4" fill="#ad85e9" stroke="none" stroke-width="1.5"/><circle cx="-8" cy="-20" r="4" fill="#ad85e9" stroke="none" stroke-width="1.5"/><circle cx="3" cy="-12" r="4" fill="#ad85e9" stroke="none" stroke-width="1.5"/><circle cx="14" cy="-16" r="4" fill="#ad85e9" stroke="none" stroke-width="1.5"/><circle cx="-19" cy="1" r="4" fill="#ad85e9" stroke="none" stroke-width="1.5"/><circle cx="-9" cy="5" r="4" fill="#ad85e9" stroke="none" stroke-width="1.5"/><circle cx="2" cy="-2" r="4" fill="#ad85e9" stroke="none" stroke-width="1.5"/><circle cx="14" cy="3" r="4" fill="#ad85e9" stroke="none" stroke-width="1.5"/><circle cx="19" cy="12" r="4" fill="#ad85e9" stroke="none" stroke-width="1.5"/><circle cx="8" cy="18" r="4" fill="#ad85e9" stroke="none" stroke-width="1.5"/><circle cx="-6" cy="18" r="4" fill="#ad85e9" stroke="none" stroke-width="1.5"/><circle cx="-16" cy="11" r="4" fill="#ad85e9" stroke="none" stroke-width="1.5"/></g><path d="M200 106L308 106 M299.936 102.004L308 106L299.936 109.996" fill="none" stroke="#c9aff9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g class="rx-flow" style="--dx:108px;--dy:0px;--delay:-0.6s;--speed:3s"><circle cx="200" cy="106" r="4" fill="#c9aff9" stroke="none" stroke-width="1.5"/></g><g transform="translate(418 107) rotate(0) scale(1.1)"><circle cx="0" cy="0" r="17" fill="#5e4d49" stroke="#c9aff9" stroke-width="2"/><circle cx="-5" cy="0" r="2.8" fill="#c9aff9" stroke="none" stroke-width="1.5"/><circle cx="6" cy="3" r="2.8" fill="#c9aff9" stroke="none" stroke-width="1.5"/><circle cx="1" cy="-7" r="2.8" fill="#c9aff9" stroke="none" stroke-width="1.5"/><g class="rx-flow" style="--dx:67px;--dy:-13px;--delay:-0.7s;--speed:3s"><circle cx="14" cy="-10" r="4" fill="#c9aff9" stroke="none" stroke-width="1.5"/><circle cx="21" cy="4" r="4" fill="#c9aff9" stroke="none" stroke-width="1.5"/><circle cx="12" cy="14" r="4" fill="#c9aff9" stroke="none" stroke-width="1.5"/></g></g><text x="300" fill="#ffd487" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="210">Тёмные гранулы выделяют медиаторы</tspan></text></g><g class="hm-frame" style="display:none"><text x="300" fill="#bac8db" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="24">Лимфоцит</tspan></text><rect x="20" y="40" width="560" height="144" rx="12" fill="#222f42" stroke="#455467"/><circle cx="136" cy="107" r="52" fill="#192333" stroke="#c9aff9" stroke-width="1.5"/><g transform="translate(136 107) rotate(0) scale(1.45)"><circle cx="0" cy="0" r="28" fill="#383750" stroke="#c9aff9" stroke-width="2.6"/><ellipse cx="-5" cy="0" rx="15" ry="17" fill="#4c3a69" stroke="#c9aff9" stroke-width="1.5"/><ellipse cx="-8" cy="-4" rx="6" ry="4" fill="#a385cb" stroke="none" stroke-width="1.5"/></g><path d="M200 106L308 106 M299.936 102.004L308 106L299.936 109.996" fill="none" stroke="#c9aff9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g class="rx-flow" style="--dx:108px;--dy:0px;--delay:-0.6s;--speed:3s"><circle cx="200" cy="106" r="4" fill="#c9aff9" stroke="none" stroke-width="1.5"/></g><g transform="translate(418 107) rotate(0) scale(1.1)"><path d="M0 19V-1M0 -1L-14 -15M0 -1L14 -15" fill="none" stroke="#89e4ba" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-16 -16l5 4m27-4l-5 4" fill="none" stroke="#f2edf5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="300" fill="#ffd487" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="210">Круглое ядро и узкий ободок цитоплазмы</tspan></text></g><g class="hm-frame" style="display:none"><text x="300" fill="#bac8db" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="24">Моноцит</tspan></text><rect x="20" y="40" width="560" height="144" rx="12" fill="#222f42" stroke="#455467"/><circle cx="136" cy="107" r="52" fill="#192333" stroke="#8edfeb" stroke-width="1.5"/><g transform="translate(136 107) rotate(0) scale(1.45)"><circle cx="0" cy="0" r="30" fill="#384a61" stroke="#8edfeb" stroke-width="2"/><path d="M-16 6Q-25 -9 -9 -17Q1 -22 15 -13Q-2 -8 3 4Q6 10 16 11Q10 22 -6 21Q-13 16 -16 6Z" fill="#4c3a69" stroke="#c9aff9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M200 106L308 106 M299.936 102.004L308 106L299.936 109.996" fill="none" stroke="#8edfeb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g class="rx-flow" style="--dx:108px;--dy:0px;--delay:-0.6s;--speed:3s"><circle cx="200" cy="106" r="4" fill="#8edfeb" stroke="none" stroke-width="1.5"/></g><g transform="translate(418 107) rotate(0) scale(1.1)"><path d="M-31 -5Q-42 -24 -20 -19Q-20 -36 -2 -32Q7 -42 18 -25Q33 -32 36 -11Q52 -10 39 5Q42 22 23 25Q13 42 -3 29Q-23 40 -25 20Q-44 20 -31 -5Z" fill="#423c65" stroke="#c9aff9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-17 2Q-22 -15 -10 -17Q4 -21 10 -12Q-4 -1 11 8Q0 24 -14 14Z" fill="#6d588d" stroke="#c9aff9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="-7" r="7" fill="#253950" stroke="#c9aff9" stroke-width="1.5"/><circle cx="16" cy="16" r="5" fill="#253950" stroke="#c9aff9" stroke-width="1.5"/></g><text x="300" fill="#ffd487" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="210">Складчатое или почковидное ядро</tspan></text></g></svg>
+</div>
+<figcaption><p class="rx-caption hm-caption">Сегментированное ядро помогает узнать зрелый нейтрофил. В тканях нейтрофилы быстро мигрируют к очагу воспаления и фагоцитируют микроорганизмы.</p><p class="rx-caption hm-caption" hidden>У эозинофила часто две доли ядра и крупные оранжево-красные гранулы. Он участвует в защите от гельминтов и аллергическом воспалении.</p><p class="rx-caption hm-caption" hidden>Плотная зернистость может закрывать ядро. При активации базофил выделяет гистамин и другие медиаторы.</p><p class="rx-caption hm-caption" hidden>У малого лимфоцита ядро занимает большую часть клетки. B-, T- и NK-клетки надёжно различают специализированными методами, например иммунным фенотипированием.</p><p class="rx-caption hm-caption" hidden>Моноцит крупнее малого лимфоцита и часто имеет почковидное ядро. После выхода в ткани он может дифференцироваться в макрофаг.</p><p class="rx-mechanism-source"><a href="hematology-basics.html#manual">Сараева, 2015, гл. 1</a> · <a href="hematology-basics.html#leukocyte-source">OpenStax, §18.4</a></p><a class="lesson" href="hematology-basics.html#hm-white-cells">В учебную тему ↗</a></figcaption>
+</figure>
+</div><div class="hematology-deck rx-mechanism" id="hm-myeloma-cast" aria-labelledby="hm-myeloma-cast-title">
+<div class="rx-mechanism-head"><h4 id="hm-myeloma-cast-title">Как лёгкие цепи повреждают почечные канальцы</h4><div class="rx-mechanism-actions hm-control">
+<button type="button" class="compare" aria-pressed="false">Сравнить</button><button type="button" class="rx-enlarge">Увеличить</button><button type="button" class="rx-play">Пауза</button></div></div>
+<figure class="hm-scene">
+<div class="rx-stage-buttons hm-control" role="group" aria-label="Фазы схемы"><button type="button" class="hm-stage" aria-controls="hm-plot-myeloma-cast">Избыток лёгких цепей</button><button type="button" class="hm-stage" aria-controls="hm-plot-myeloma-cast">Образование цилиндров</button></div>
+<div id="hm-plot-myeloma-cast" class="rx-diagram" role="img" aria-label="Как лёгкие цепи повреждают почечные канальцы">
+<svg viewBox="0 0 600 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g class="hm-frame"><text x="300" fill="#bac8db" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="24">Избыток лёгких цепей</tspan></text><rect x="22" y="37" width="148" height="142" rx="12" fill="#222f42" stroke="#c9aff9"/><g transform="translate(96 92) rotate(0) scale(1)"><circle cx="0" cy="0" r="28" fill="#383750" stroke="#c9aff9" stroke-width="2.6"/><ellipse cx="-5" cy="0" rx="15" ry="17" fill="#4c3a69" stroke="#c9aff9" stroke-width="1.5"/><ellipse cx="-8" cy="-4" rx="6" ry="4" fill="#a385cb" stroke="none" stroke-width="1.5"/></g><text x="96" fill="#f2edf5" font-size="16" text-anchor="middle" font-weight="630"><tspan x="96" y="143.88">Клон</tspan><tspan x="96" y="162.12">плазмоцитов</tspan></text><rect x="226" y="37" width="148" height="142" rx="12" fill="#222f42" stroke="#ffd487"/><g transform="translate(300 92) rotate(0) scale(1)"><circle cx="0" cy="0" r="17" fill="#5e4d49" stroke="#ffd487" stroke-width="2"/><circle cx="-5" cy="0" r="2.8" fill="#ffd487" stroke="none" stroke-width="1.5"/><circle cx="6" cy="3" r="2.8" fill="#ffd487" stroke="none" stroke-width="1.5"/><circle cx="1" cy="-7" r="2.8" fill="#ffd487" stroke="none" stroke-width="1.5"/></g><text x="300" fill="#f2edf5" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="153">Лёгкие цепи</tspan></text><rect x="430" y="37" width="148" height="142" rx="12" fill="#222f42" stroke="#8edfeb"/><g transform="translate(504 92) rotate(0) scale(1)"><path d="M-11 -32H11M-8 -32v24L-25 24Q-29 34 -17 34H17Q29 34 25 24L8 -8V-32" fill="#314760" stroke="#8edfeb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-17 13Q0 19 17 13L23 28H-23Z" fill="#526b88" stroke="#8edfeb" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g><text x="504" fill="#f2edf5" font-size="16" text-anchor="middle" font-weight="630"><tspan x="504" y="143.88">Фильтрация</tspan><tspan x="504" y="162.12">в почке</tspan></text><path d="M173 106L223 106 M214.936 102.004L223 106L214.936 109.996" fill="none" stroke="#ffd487" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g class="rx-flow" style="--dx:50px;--dy:0px;--delay:-0.6s;--speed:3s"><circle cx="173" cy="106" r="4" fill="#ffd487" stroke="none" stroke-width="1.5"/></g><path d="M377 106L427 106 M418.936 102.004L427 106L418.936 109.996" fill="none" stroke="#8edfeb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g class="rx-flow" style="--dx:50px;--dy:0px;--delay:-0.6s;--speed:3s"><circle cx="377" cy="106" r="4" fill="#8edfeb" stroke="none" stroke-width="1.5"/></g></g><g class="hm-frame" style="display:none"><text x="300" fill="#bac8db" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="24">Образование цилиндров</tspan></text><rect x="22" y="37" width="148" height="142" rx="12" fill="#222f42" stroke="#8edfeb"/><g transform="translate(96 92) rotate(0) scale(1)"><path d="M-11 -32H11M-8 -32v24L-25 24Q-29 34 -17 34H17Q29 34 25 24L8 -8V-32" fill="#314760" stroke="#8edfeb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-17 13Q0 19 17 13L23 28H-23Z" fill="#526b88" stroke="#8edfeb" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g><text x="96" fill="#f2edf5" font-size="16" text-anchor="middle" font-weight="630"><tspan x="96" y="143.88">Содержимое</tspan><tspan x="96" y="162.12">канальца</tspan></text><rect x="226" y="37" width="148" height="142" rx="12" fill="#222f42" stroke="#f3a5bf"/><g transform="translate(300 92) rotate(0) scale(1)"><circle cx="0" cy="0" r="17" fill="#5e4d49" stroke="#f3a5bf" stroke-width="2"/><circle cx="-5" cy="0" r="2.8" fill="#f3a5bf" stroke="none" stroke-width="1.5"/><circle cx="6" cy="3" r="2.8" fill="#f3a5bf" stroke="none" stroke-width="1.5"/><circle cx="1" cy="-7" r="2.8" fill="#f3a5bf" stroke="none" stroke-width="1.5"/></g><text x="300" fill="#f2edf5" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="153">Цилиндры</tspan></text><rect x="430" y="37" width="148" height="142" rx="12" fill="#222f42" stroke="#ff879d"/><g transform="translate(504 92) rotate(0) scale(1)"><circle cx="0" cy="0" r="17" fill="#5e4d49" stroke="#ff879d" stroke-width="2"/><circle cx="-5" cy="0" r="2.8" fill="#ff879d" stroke="none" stroke-width="1.5"/><circle cx="6" cy="3" r="2.8" fill="#ff879d" stroke="none" stroke-width="1.5"/><circle cx="1" cy="-7" r="2.8" fill="#ff879d" stroke="none" stroke-width="1.5"/></g><text x="504" fill="#f2edf5" font-size="16" text-anchor="middle" font-weight="630"><tspan x="504" y="143.88">Обструкция</tspan><tspan x="504" y="162.12">канальца</tspan></text><path d="M173 106L223 106 M214.936 102.004L223 106L214.936 109.996" fill="none" stroke="#f3a5bf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g class="rx-flow" style="--dx:50px;--dy:0px;--delay:-0.6s;--speed:3s"><circle cx="173" cy="106" r="4" fill="#f3a5bf" stroke="none" stroke-width="1.5"/></g><path d="M377 106L427 106 M418.936 102.004L427 106L418.936 109.996" fill="none" stroke="#ff879d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g class="rx-flow" style="--dx:50px;--dy:0px;--delay:-0.6s;--speed:3s"><circle cx="377" cy="106" r="4" fill="#ff879d" stroke="none" stroke-width="1.5"/></g></g></svg></div>
+<figcaption><p class="rx-caption hm-caption">Клон плазматических клеток выделяет избыток свободных лёгких цепей. Они фильтруются и поступают в канальцы.</p><p class="rx-caption hm-caption" hidden>Лёгкие цепи связываются с уромодулином. Возникают цилиндры, обструкция и воспалительная реакция интерстиция.</p><p class="rx-mechanism-source"><a href="hematology-clinical.html#mm">Клинические рекомендации, §§1.2, 3</a></p><a class="lesson" href="hematology-clinical.html#hm-myeloma-cast">В учебную тему ↗</a></figcaption>
+</figure></div><div class="hematology-deck rx-mechanism" id="hm-dic-stages" aria-labelledby="hm-dic-stages-title">
+<div class="rx-mechanism-head"><h4 id="hm-dic-stages-title">Стадии ДВС по Лычёву</h4><div class="rx-mechanism-actions hm-control">
+<button type="button" class="compare" aria-pressed="false">Сравнить</button><button type="button" class="rx-enlarge">Увеличить</button><button type="button" class="rx-play">Пауза</button></div></div>
+<figure class="hm-scene" id="hm-scene-dic-stages">
+<div class="rx-stage-buttons hm-control" role="group" aria-label="Фазы схемы"><button type="button" class="hm-stage" aria-controls="hm-plot-dic-stages">I. Гиперкоагуляция</button><button type="button" class="hm-stage" aria-controls="hm-plot-dic-stages">II. Нормокоагуляция</button><button type="button" class="hm-stage" aria-controls="hm-plot-dic-stages">III. Гипокоагуляция</button><button type="button" class="hm-stage" aria-controls="hm-plot-dic-stages">IV. Исход</button></div>
+<div class="rx-diagram" id="hm-plot-dic-stages" role="img" aria-label="Стадии ДВС по Лычёву">
+<svg viewBox="0 0 600 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g class="hm-frame"><rect x="16" y="56" width="568" height="99" rx="30" fill="#582c43" stroke="#8e4866"/><path d="M37 73H563M37 139H563" fill="none" stroke="#8e4866" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="300" fill="#bac8db" font-size="18" text-anchor="middle" font-weight="630"><tspan x="300" y="25">I. Гиперкоагуляция</tspan></text><path d="M64 102H227" fill="none" stroke="#b5738c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g class="rx-flow" style="--dx:137px;--dy:0px;--delay:-0.6s;--speed:3.8s"><g transform="translate(83 101) rotate(0) scale(0.67)"><ellipse cx="0" cy="0" rx="30" ry="18" fill="#ab4461" stroke="#ff879d" stroke-width="3"/><ellipse cx="0" cy="-1" rx="14.399999999999999" ry="8.280000000000001" fill="#782f49" stroke="none" stroke-width="1.5"/><path d="M-22 -3Q0 -20 22 -3" fill="none" stroke="#e38a9c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(264 111) rotate(0) scale(0.82)"><g class="rx-pulse"><path d="M-37 -22l73 45M-36 13l71-15M-24 26l49-52M-37-4l69 8M-10-25l30 51" fill="none" stroke="#ffd487" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(258 105) rotate(0) scale(0.6)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(424 105) rotate(0) scale(0.74)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(510 104) rotate(0) scale(0.69)"><ellipse cx="0" cy="0" rx="30" ry="18" fill="#ab4461" stroke="#ff879d" stroke-width="3"/><ellipse cx="0" cy="-1" rx="14.399999999999999" ry="8.280000000000001" fill="#782f49" stroke="none" stroke-width="1.5"/><path d="M-22 -3Q0 -20 22 -3" fill="none" stroke="#e38a9c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><text x="300" fill="#ffd487" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="211">Тромбин и фибрин образуются быстрее</tspan></text></g><g class="hm-frame" style="display:none"><rect x="16" y="56" width="568" height="99" rx="30" fill="#582c43" stroke="#8e4866"/><path d="M37 73H563M37 139H563" fill="none" stroke="#8e4866" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="300" fill="#bac8db" font-size="18" text-anchor="middle" font-weight="630"><tspan x="300" y="25">II. Нормокоагуляция</tspan></text><path d="M64 102H227" fill="none" stroke="#b5738c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g class="rx-flow" style="--dx:137px;--dy:0px;--delay:-0.6s;--speed:3.8s"><g transform="translate(83 101) rotate(0) scale(0.67)"><ellipse cx="0" cy="0" rx="30" ry="18" fill="#ab4461" stroke="#ff879d" stroke-width="3"/><ellipse cx="0" cy="-1" rx="14.399999999999999" ry="8.280000000000001" fill="#782f49" stroke="none" stroke-width="1.5"/><path d="M-22 -3Q0 -20 22 -3" fill="none" stroke="#e38a9c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(264 111) rotate(0) scale(0.82)"><g class="rx-pulse"><path d="M-37 -22l73 45M-36 13l71-15M-24 26l49-52M-37-4l69 8M-10-25l30 51" fill="none" stroke="#ffd487" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(258 105) rotate(0) scale(0.6)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(332 116) rotate(0) scale(0.72)"><g class="rx-pulse"><path d="M-37 -22l73 45M-36 13l71-15M-24 26l49-52M-37-4l69 8M-10-25l30 51" fill="none" stroke="#ffd487" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(434 102) rotate(0) scale(0.48)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(516 100) rotate(0) scale(0.59)"><ellipse cx="0" cy="0" rx="30" ry="18" fill="#ab4461" stroke="#ff879d" stroke-width="3"/><ellipse cx="0" cy="-1" rx="14.399999999999999" ry="8.280000000000001" fill="#782f49" stroke="none" stroke-width="1.5"/><path d="M-22 -3Q0 -20 22 -3" fill="none" stroke="#e38a9c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><text x="300" fill="#ffd487" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="211">Фибрин образуется, запасы факторов расходуются</tspan></text></g><g class="hm-frame" style="display:none"><rect x="16" y="56" width="568" height="99" rx="30" fill="#582c43" stroke="#8e4866"/><path d="M37 73H563M37 139H563" fill="none" stroke="#8e4866" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="300" fill="#bac8db" font-size="18" text-anchor="middle" font-weight="630"><tspan x="300" y="25">III. Гипокоагуляция</tspan></text><path d="M64 102H227" fill="none" stroke="#b5738c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g class="rx-flow" style="--dx:137px;--dy:0px;--delay:-0.6s;--speed:3.8s"><g transform="translate(83 101) rotate(0) scale(0.67)"><ellipse cx="0" cy="0" rx="30" ry="18" fill="#ab4461" stroke="#ff879d" stroke-width="3"/><ellipse cx="0" cy="-1" rx="14.399999999999999" ry="8.280000000000001" fill="#782f49" stroke="none" stroke-width="1.5"/><path d="M-22 -3Q0 -20 22 -3" fill="none" stroke="#e38a9c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(264 111) rotate(0) scale(0.82)"><g class="rx-pulse"><path d="M-37 -22l73 45M-36 13l71-15M-24 26l49-52M-37-4l69 8M-10-25l30 51" fill="none" stroke="#ffd487" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(258 105) rotate(0) scale(0.6)"><path d="M-24 -1l6 -9l9 1l4 9l-7 7l-9 -2Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 -11l7 -6l9 3l3 9l-10 5l-8 -3Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12l6 -5l9 2l2 9l-9 5l-8 -5Z" fill="#aa7856" stroke="#ffd487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(332 116) rotate(0) scale(0.72)"><g class="rx-pulse"><path d="M-37 -22l73 45M-36 13l71-15M-24 26l49-52M-37-4l69 8M-10-25l30 51" fill="none" stroke="#ffd487" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(442 104) rotate(0) scale(0.6)"><path d="M-25 -5Q-16 -23 3 -18L-1 -3L19 7L4 22Q-12 20 -25 -5Z" fill="#a74563" stroke="#ff879d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="477" y="134" width="31" height="24" rx="0" fill="#582c43" stroke="none"/><g class="rx-flow" style="--dx:20px;--dy:33px;--delay:-0.4s;--speed:2.3s"><g transform="translate(494 146) rotate(0) scale(0.33)"><ellipse cx="0" cy="0" rx="30" ry="18" fill="#ab4461" stroke="#ff879d" stroke-width="3"/><ellipse cx="0" cy="-1" rx="14.399999999999999" ry="8.280000000000001" fill="#782f49" stroke="none" stroke-width="1.5"/><path d="M-22 -3Q0 -20 22 -3" fill="none" stroke="#e38a9c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></g><text x="300" fill="#ffd487" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="211">Микротромбы сохраняются, возможно кровотечение</tspan></text></g><g class="hm-frame" style="display:none"><text x="300" fill="#bac8db" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="24">Два возможных направления</tspan></text><rect x="16" y="38" width="270" height="141" rx="12" fill="#222f42" stroke="#89e4ba"/><g transform="translate(151 101) rotate(0) scale(1)"><g class="rx-flow" style="--dx:86px;--dy:0px;--delay:-0.4s;--speed:3s"><g transform="translate(-44 0) rotate(0) scale(0.52)"><ellipse cx="0" cy="0" rx="30" ry="18" fill="#ab4461" stroke="#ff879d" stroke-width="3"/><ellipse cx="0" cy="-1" rx="14.399999999999999" ry="8.280000000000001" fill="#782f49" stroke="none" stroke-width="1.5"/><path d="M-22 -3Q0 -20 22 -3" fill="none" stroke="#e38a9c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></g></g><text x="151" fill="#89e4ba" font-size="16" text-anchor="middle" font-weight="630"><tspan x="151" y="144.88">Восстановление</tspan><tspan x="151" y="163.12">кровотока</tspan></text><rect x="314" y="38" width="270" height="141" rx="12" fill="#222f42" stroke="#ff879d"/><g transform="translate(449 101) rotate(0) scale(1)"><g class="rx-pulse"><path d="M-37 -22l73 45M-36 13l71-15M-24 26l49-52M-37-4l69 8M-10-25l30 51" fill="none" stroke="#ff879d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g></g><text x="449" fill="#ff879d" font-size="16" text-anchor="middle" font-weight="630"><tspan x="449" y="144.88">Сохраняющийся</tspan><tspan x="449" y="163.12">микротромбоз</tspan></text><text x="300" fill="#ffd487" font-size="17" text-anchor="middle" font-weight="630"><tspan x="300" y="205">Динамику оценивают по клинике и анализам</tspan></text></g></svg>
+</div><figcaption><p class="rx-caption hm-caption">Клетки крови движутся по сосуду, а на участках активации уже откладывается фибрин. В этой фазе стандартные времена свёртывания могут оставаться обычными.</p><p class="rx-caption hm-caption" hidden>Одновременно с образованием новых микротромбов уменьшается запас свободных тромбоцитов и факторов. В коагулограмме важна динамика нескольких показателей.</p><p class="rx-caption hm-caption" hidden>При выраженном расходе компонентов кровь может выходить из повреждённого сосуда. Сохраняющиеся микротромбы одновременно мешают перфузии.</p><p class="rx-caption hm-caption" hidden>При устранении причины гемостаз и перфузия могут восстановиться. Если причина сохраняется, коагулопатия продолжается и органная дисфункция может усугубляться.</p><p class="rx-mechanism-source"><a href="hematology-clinical.html#manual">Сараева, 2015, с. 225–226</a></p><a class="lesson" href="hematology-clinical.html#hm-dic-stages">В учебную тему ↗</a></figcaption></figure></div><div class="hematology-deck rx-mechanism" id="hm-cell-shape" aria-labelledby="hm-cell-shape-title">
+<div class="rx-mechanism-head"><h4 id="hm-cell-shape-title">Форма эритроцита и молодая клетка</h4>
+<div class="rx-mechanism-actions hm-control">
+<button type="button" class="compare" aria-pressed="false">Сравнить</button><button type="button" class="rx-enlarge">Увеличить</button>
+<button type="button" class="rx-play">Пауза</button>
+</div></div>
+<figure class="hm-scene" id="hm-scene-cell-shape">
+<div class="rx-stage-buttons hm-control" role="group" aria-label="Фазы схемы"><button type="button" class="hm-stage" aria-controls="hm-plot-cell-shape">Зрелый эритроцит</button><button type="button" class="hm-stage" aria-controls="hm-plot-cell-shape">Ретикулоцит</button></div>
+<div class="rx-diagram" id="hm-plot-cell-shape" role="img" aria-label="Форма эритроцита и молодая клетка">
+<svg viewBox="0 0 600 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g class="hm-frame"><text x="300" fill="#bac8db" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="24">Деформация в узком просвете</tspan></text><rect x="16" y="56" width="568" height="99" rx="30" fill="#582c43" stroke="#8e4866"/><path d="M37 73H563M37 139H563" fill="none" stroke="#8e4866" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(100 103) rotate(0) scale(1.14)"><ellipse cx="0" cy="0" rx="30" ry="18" fill="#ab4461" stroke="#ff879d" stroke-width="3"/><ellipse cx="0" cy="-1" rx="14.399999999999999" ry="8.280000000000001" fill="#782f49" stroke="none" stroke-width="1.5"/><path d="M-22 -3Q0 -20 22 -3" fill="none" stroke="#e38a9c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M215 61q52 22 91 23t85-23M215 148q52-22 91-23t85 23" fill="none" stroke="#f3a5bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g class="rx-flow" style="--dx:165px;--dy:0px;--delay:-1.1s;--speed:3.4s"><ellipse cx="223" cy="104" rx="26" ry="8" fill="#be4d67" stroke="#f3a5bf" stroke-width="2.4"/></g><g transform="translate(473 104) rotate(0) scale(1.12)"><ellipse cx="0" cy="0" rx="30" ry="18" fill="#ab4461" stroke="#ff879d" stroke-width="3"/><ellipse cx="0" cy="-1" rx="14.399999999999999" ry="8.280000000000001" fill="#782f49" stroke="none" stroke-width="1.5"/><path d="M-22 -3Q0 -20 22 -3" fill="none" stroke="#e38a9c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M134 104L208 104 M199.936 100.004L208 104L199.936 107.996" fill="none" stroke="#f3a5bf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g class="rx-flow" style="--dx:74px;--dy:0px;--delay:-0.6s;--speed:3s"><circle cx="134" cy="104" r="4" fill="#f3a5bf" stroke="none" stroke-width="1.5"/></g><path d="M388 104L430 104 M421.936 100.004L430 104L421.936 107.996" fill="none" stroke="#f3a5bf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g class="rx-flow" style="--dx:42px;--dy:0px;--delay:-0.6s;--speed:3s"><circle cx="388" cy="104" r="4" fill="#f3a5bf" stroke="none" stroke-width="1.5"/></g><text x="300" fill="#ffd487" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="210">Форма меняется обратимо</tspan></text></g><g class="hm-frame" style="display:none"><text x="300" fill="#bac8db" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="24">Молодой и зрелый эритроцит</tspan></text><rect x="16" y="38" width="270" height="141" rx="12" fill="#222f42" stroke="#c9aff9"/><g transform="translate(151 101) rotate(0) scale(1)"><ellipse cx="0" cy="0" rx="30" ry="18" fill="#ab4461" stroke="#f3a5bf" stroke-width="3"/><ellipse cx="0" cy="-1" rx="14.399999999999999" ry="8.280000000000001" fill="#782f49" stroke="none" stroke-width="1.5"/><path d="M-22 -3Q0 -20 22 -3" fill="none" stroke="#e38a9c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-16 -4l5 4l-3 5m10-14l5 5l-3 4m9-7l5 2l1 5" fill="none" stroke="#c9aff9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g><text x="151" fill="#c9aff9" font-size="16" text-anchor="middle" font-weight="630"><tspan x="151" y="154">Ретикулоцит</tspan></text><rect x="314" y="38" width="270" height="141" rx="12" fill="#222f42" stroke="#f3a5bf"/><g transform="translate(449 101) rotate(0) scale(1)"><ellipse cx="0" cy="0" rx="30" ry="18" fill="#ab4461" stroke="#ff879d" stroke-width="3"/><ellipse cx="0" cy="-1" rx="14.399999999999999" ry="8.280000000000001" fill="#782f49" stroke="none" stroke-width="1.5"/><path d="M-22 -3Q0 -20 22 -3" fill="none" stroke="#e38a9c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><text x="449" fill="#f3a5bf" font-size="16" text-anchor="middle" font-weight="630"><tspan x="449" y="154">Зрелый эритроцит</tspan></text><text x="300" fill="#ffd487" font-size="17" text-anchor="middle" font-weight="630"><tspan x="300" y="205">Абсолютное число ретикулоцитов отражает выход новых клеток</tspan></text></g></svg>
+</div>
+<figcaption><p class="rx-caption hm-caption">Двояковогнутая форма даёт запас площади мембраны. Эритроцит вытягивается в узком сосуде и восстанавливает форму после прохождения.</p><p class="rx-caption hm-caption" hidden>Ретикулоцит уже лишён ядра, но ещё сохраняет остатки рибонуклеиновой кислоты. После их утраты клетка дозревает.</p><p class="rx-mechanism-source"><a href="hematology-basics.html#manual">Сараева, 2015, гл. 1</a> · <a href="hematology-basics.html#erythrocyte-source">OpenStax, §18.3</a></p><a class="lesson" href="hematology-basics.html#hm-cell-shape">В учебную тему ↗</a></figcaption>
+</figure>
+</div>
+</main><dialog class="rx-enlarged hm-dialog" id="hematology-enlarged" aria-label="Увеличенная схема">
+<div class="rx-enlarged-controls"><button type="button" class="rx-close">Закрыть</button></div>
+<p class="rx-enlarged-hint">На узком экране рисунок можно прокрутить по горизонтали.</p>
+<div class="rx-enlarged-content"></div>
+</dialog>
+<script>(() => {
+  const decks = [...document.querySelectorAll(".hematology-deck")];
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+  const root = document.documentElement;
+  const themeToggle = document.querySelector("#hematology-theme");
+  const themeKey = "hematology-theme";
+
+  function refreshTheme() {
+    const dark = root.dataset.theme === "dark" || (!root.dataset.theme && systemTheme.matches);
+    themeToggle.textContent = dark ? "Светлая тема" : "Тёмная тема";
+    themeToggle.setAttribute("aria-label", dark ? "Включить светлую тему" : "Включить тёмную тему");
+  }
+
+  try {
+    const theme = localStorage.getItem(themeKey);
+    if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+  } catch {
+    // File previews can deny local storage.
+  }
+  refreshTheme();
+  themeToggle.addEventListener("click", () => {
+    const dark = root.dataset.theme === "dark" || (!root.dataset.theme && systemTheme.matches);
+    root.dataset.theme = dark ? "light" : "dark";
+    try {
+      localStorage.setItem(themeKey, root.dataset.theme);
+    } catch {
+      // The selected theme still applies until the page closes.
+    }
+    refreshTheme();
+  });
+  systemTheme.addEventListener("change", refreshTheme);
+
+  const dialog = document.querySelector("#hematology-enlarged");
+  const enlargedContent = dialog.querySelector(".rx-enlarged-content");
+  let enlarged = null;
+  const controllers = new Map();
+
+  dialog.querySelector(".rx-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target.closest('a[href^="#"]')) dialog.close();
+  });
+  dialog.addEventListener("close", () => {
+    if (!enlarged) return;
+    const { placeholder, deck, button } = enlarged;
+    placeholder.replaceWith(deck);
+    enlarged = null;
+    controllers.forEach((controller) => controller.sync());
+    button.focus({ preventScroll: true });
+  });
+
+  function enlarge(deck, button) {
+    if (enlarged || dialog.open) return;
+    const placeholder = document.createComment("illustration location");
+    deck.before(placeholder);
+    enlarged = { placeholder, deck, button };
+    enlargedContent.append(deck);
+    dialog.showModal();
+    controllers.forEach((controller) => controller.sync());
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      controllers.get(entry.target).setVisible(entry.isIntersecting);
+    }
+  }, { rootMargin: "32px" });
+
+  function mount(deck) {
+    const scenes = [...deck.querySelectorAll(":scope > .hm-scene")].map((element) => ({
+      element,
+      frames: [...element.querySelectorAll(".hm-frame")],
+      stages: [...element.querySelectorAll(".hm-stage")],
+      captions: [...element.querySelectorAll(".hm-caption")],
+    }));
+    const tabs = [...deck.querySelectorAll(".hm-tab")];
+    const play = deck.querySelector(".rx-play");
+    const enlargeButton = deck.querySelector(".rx-enlarge");
+    let scene = 0;
+    let phase = 0;
+    let playing = !reducedMotion.matches;
+    let visible = false;
+
+    function frame() {
+      const current = scenes[scene];
+      current.frames.forEach((element, index) => {
+        element.classList.toggle("hm-shown", index === phase);
+        element.style.display = index === phase ? "" : "none";
+      });
+      current.stages.forEach((button, index) => button.setAttribute("aria-pressed", String(index === phase)));
+      current.captions.forEach((caption, index) => { caption.hidden = index !== phase; });
+      current.element.dataset.phase = String(phase);
+    }
+
+    function sync() {
+      const active = playing && visible && !document.hidden && (!enlarged || enlarged.deck === deck);
+      deck.dataset.playing = String(active);
+      play.textContent = playing ? "Пауза" : "Продолжить";
+      play.setAttribute("aria-label", playing ? "Приостановить анимацию" : "Продолжить анимацию");
+    }
+
+    function showScene(next) {
+      scene = next;
+      phase = 0;
+      scenes.forEach(({ element }, index) => { element.hidden = index !== scene; });
+      tabs.forEach((button, index) => button.setAttribute("aria-pressed", String(index === scene)));
+      frame();
+      sync();
+    }
+
+    tabs.forEach((button, index) => button.addEventListener("click", () => showScene(index)));
+    scenes.forEach(({ stages }, index) => stages.forEach((button, stage) => {
+      button.addEventListener("click", () => {
+        if (scene !== index) return;
+        phase = stage;
+        frame();
+      });
+    }));
+    enlargeButton.addEventListener("click", () => enlarge(deck, enlargeButton));
+    play.addEventListener("click", () => {
+      playing = !playing;
+      sync();
+    });
+
+    deck.dataset.enhanced = "";
+    showScene(0);
+    return {
+      sync,
+      setVisible(value) {
+        visible = value;
+        sync();
+      },
+      reduceMotion() {
+        if (reducedMotion.matches) {
+          playing = false;
+          sync();
+        }
+      },
+    };
+  }
+
+  for (const deck of decks) {
+    controllers.set(deck, mount(deck));
+    observer.observe(deck);
+  }
+  document.addEventListener("visibilitychange", () => controllers.forEach((controller) => controller.sync()));
+  reducedMotion.addEventListener("change", () => controllers.forEach((controller) => controller.reduceMotion()));
+
+  function updateContents() {
+    for (const link of document.querySelectorAll(".lesson-toc a[href^='#']")) {
+      if (link.hash === location.hash) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    }
+  }
+  updateContents();
+  addEventListener("hashchange", updateContents);
+})();
+</script>
+<script>/* Moving histology plates. Coordinates are schematic, not calibrated for measurement. */
+(() => {
+  'use strict';
+  const W = 800, H = 440, tau = Math.PI * 2;
+  const ice = '#a4f6fb', gold = '#ffdb8d', rose = '#ffafba', white = '#f6f7ff';
+  const clamp = x => Math.max(0, Math.min(1, x));
+  const mix = (a,b,u) => a + (b-a)*u;
+  function ease(t, a, b) {
+    const u = clamp((t-a)/(b-a));
+    return u*u*(3-2*u);
+  }
+  function random(seed) {
+    return () => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+  }
+  let ctx;
+  function local(x,y,angle,sx,sy,draw) {
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.rotate(angle);
+    ctx.scale(sx,sy);
+    draw();
+    ctx.restore();
+  }
+  function fade(alpha, draw) {
+    ctx.save();
+    ctx.globalAlpha *= clamp(alpha);
+    draw();
+    ctx.restore();
+  }
+  function shades(gradient,colors) {
+    colors.forEach((color,i) => gradient.addColorStop(i/(colors.length-1),color));
+    return gradient;
+  }
+  const linear = (x,y,u,v,...colors) => shades(ctx.createLinearGradient(x,y,u,v),colors);
+  const radial = (x,y,r,...colors) => shades(ctx.createRadialGradient(x,y,0,x,y,r),colors);
+  function paint(p, fill, line, width=1) {
+    if (fill) {ctx.fillStyle = fill; ctx.fill(p);}
+    if (line) {ctx.strokeStyle = line; ctx.lineWidth = width; ctx.stroke(p);}
+  }
+  function curve(d,fill,line,width) {paint(new Path2D(d),fill,line,width);}
+  function oval(x,y,rx,ry,fill,line,width,angle=0) {
+    const p = new Path2D();
+    p.ellipse(x,y,rx,ry,angle,0,tau);
+    paint(p,fill,line,width);
+  }
+  function line(x,y,u,v,color,width=1) {
+    ctx.beginPath();
+    ctx.moveTo(x,y);
+    ctx.lineTo(u,v);
+    ctx.lineWidth=width;
+    ctx.strokeStyle=color;
+    ctx.stroke();
+  }
+  function word(label,x,y,color=white,size=25,align='center') {
+    ctx.save();
+    ctx.font = '600 '+size+'px "Golos Text",system-ui,sans-serif';
+    ctx.textAlign=align;
+    ctx.textBaseline='middle';
+    ctx.shadowColor='#080c22';
+    ctx.shadowBlur=6;
+    ctx.fillStyle=color;
+    ctx.fillText(label,x,y);
+    ctx.restore();
+  }
+  function pointer(x,y,u,v,color) {
+    const end = v>y ? v-22 : v+22;
+    const knee = mix(y,end,.62);
+    curve('M'+x+' '+y+' L'+u+' '+knee+' V'+end,null,color,1.8);
+    oval(x,y,4.6,4.6,color,'#14223d',1.4);
+  }
+
+  // Cache intricate tissue and cell textures, so only moving parts require work per frame.
+  const sprites = new Map();
+  function texture(key,w,h,draw,quality=2) {
+    if (!sprites.has(key)) {
+      const canvas=document.createElement('canvas');
+      canvas.width=w*quality;
+      canvas.height=h*quality;
+      const previous=ctx;
+      ctx=canvas.getContext('2d');
+      ctx.scale(quality,quality);
+      ctx.lineCap=ctx.lineJoin='round';
+      draw();
+      ctx=previous;
+      sprites.set(key,canvas);
+    }
+    return sprites.get(key);
+  }
+  function scatter(seed,count,x,y,r,colors,size) {
+    const rng=random(seed);
+    for(let i=0;i<count;i++) {
+      const a=rng()*tau, d=r*Math.sqrt(rng()), s=.3+rng()*size;
+      oval(x+d*Math.cos(a),y+d*Math.sin(a),s,s,colors[i%colors.length]);
+    }
+  }
+  function field(seed=1) {
+    const image=texture('field'+seed,W,H,()=>{
+      const rng=random(seed);
+      ctx.fillStyle=radial(385,194,480,'#254863','#152d46','#101c32','#0a1021');
+      ctx.fillRect(0,0,W,H);
+      for(let i=0;i<200;i++){
+        const x=rng()*W, y=rng()*H, r=4+rng()*38;
+        oval(x,y,r,r,radial(x,y,r,'#81dfed0c','#83deee00'));
+      }
+      for(let i=0;i<5100;i++) {
+        const s=rng()*1.25;
+        oval(rng()*W,rng()*H,s,s,i%3?'#aeedff1c':'#080a201f');
+      }
+    });
+    ctx.drawImage(image,0,0,W,H);
+  }
+  function margins() {
+    ctx.fillStyle=linear(0,0,0,100,'#080e20f7','#0a132900');
+    ctx.fillRect(0,0,W,100);
+    ctx.fillStyle=linear(0,H,0,H-98,'#080e20fa','#0a132900');
+    ctx.fillRect(0,H-98,W,98);
+  }
+  function plasma(t,top,bottom,count=66,left=15,right=785) {
+    const rng=random(12);
+    for(let i=0;i<count;i++) {
+      const x=mix(left,right,(rng()+t)%1), y=mix(top,bottom,rng())+Math.sin(t*tau+i)*2;
+      const r=.7+rng()*1.5;
+      line(x-3*r,y,x,y,'#b4edf340',r);
+    }
+  }
+
+  function redImage(sphere) {
+    return texture(sphere?'sphere':'disc',240,240,()=>{
+      ctx.translate(120,120);
+      ctx.shadowColor='#190820b3';ctx.shadowBlur=18;ctx.shadowOffsetY=9;
+      oval(0,0,100,100,linear(-35,-100,40,99,'#ffe0cf','#fe6c69','#9b183d','#5c0e30'));
+      ctx.shadowColor='transparent';ctx.shadowOffsetY=0;
+      if(sphere) {
+        oval(0,-2,98,97,radial(-35,-40,144,'#ffb998','#f85250','#c92140','#700d2b','#df3247'));
+      } else {
+        oval(0,-4,98,94,radial(0,-7,98,'#ff9b8a','#df494a','#a91934','#ff5e55','#c41d38'));
+        oval(0,-6,97,92,linear(-22,-104,24,75,'#ffc1a8','#ff554831','#73031c00','#52062040'));
+        oval(0,-2,56,48,radial(-8,9,55,'#ffac98','#fb796b99','#c6323900'));
+        curve('M-54 -17 C-46 -60 34 -76 59 -20 C14 -55 -13 -47 -54 -17','#6b0c2542');
+        curve('M-54 15 C-41 64 37 66 57 16 C27 52 -22 52 -54 15','#ffb8a365');
+      }
+      scatter(37,1300,0,-1,96,['#ffd9b91e','#6b03171d','#ffdec918'],1.15);
+      curve('M-84 -32 Q-58 -98 13 -90 Q-47 -96 -84 -32','#fff1daba');
+      curve('M-85 -35 Q-66 -80 -24 -88',null,'#fff0d987',3);
+      curve('M-38 91 Q42 113 82 44',null,'#fb666967',2);
+    });
+  }
+  function red(x,y,r,angle=0,ratio=.76,sphere=false) {
+    const img=redImage(sphere);
+    local(x,y,angle,r/100,r*ratio/100,()=>ctx.drawImage(img,-120,-120,240,240));
+  }
+  function nucleus(x,y,rx,ry,angle=0,seed=1) {
+    local(x,y,angle,rx/40,ry/40,()=>{
+      oval(0,0,40,40,linear(-15,-42,15,42,'#e1c4ff','#9763c4','#593686','#3d275f'),'#543974',1.5);
+      scatter(seed,230,0,0,37,['#2d125953','#7e45b665','#e2bdff4d'],2.6);
+      curve('M-33 -14 Q-18 -43 13 -34',null,'#f9d6ff94',1.5);
+    });
+  }
+  function granule(x,y,r,light,dark) {
+    oval(x,y,r,r,radial(x-r*.35,y-r*.42,r*1.6,light,dark));
+    oval(x-r*.33,y-r*.43,r*.29,r*.22,'#fff8ed8c');
+  }
+  function outline(radius,amplitude,seed,n=84) {
+    const rng=random(seed), path=new Path2D();
+    for(let i=0;i<n;i++) {
+      const a=tau*i/n, r=radius+amplitude*(.55*Math.cos(8*a)+.45*rng());
+      path.lineTo(r*Math.cos(a),r*Math.sin(a));
+    }
+    path.closePath();
+    return path;
+  }
+  function leukocyte(index) {
+    return texture('white'+index,320,320,()=>{
+      ctx.translate(160,160);
+      const rng=random(235+index);
+      const body=outline(137,4,36,160);
+      const fill=radial(-40,-63,220,'#faf6ff',index===4?'#9abade':'#e0dafa','#ada5da','#4a548b');
+      paint(body,fill,'#d7eaff',2.4);
+      scatter(84,2300,0,0,134,['#edf5ff50','#615d9940','#ffffff45'],1.4);
+      if(index===0) {
+        curve('M-78 3 Q-66 -40 -18 -52 Q37 -90 69 -8 Q89 64 -26 78',null,'#543279',10);
+        nucleus(-78,9,38,61,.19);
+        nucleus(-25,-65,53,35,-.3,3);
+        nucleus(66,-12,40,61,-.48,2);
+        nucleus(14,77,59,32,-.22,7);
+        scatter(39,420,0,0,130,['#ae678d8a','#b64d6c6d','#9965a78a'],2);
+      } else if(index===1) {
+        line(-51,16,51,25,'#4e2a72',13);
+        nucleus(-54,-8,44,74,.32);
+        nucleus(56,8,45,73,.18,4);
+      } else if(index===2) {
+        nucleus(-30,-31,63,86,-.66);
+        nucleus(39,41,57,76,-.72);
+      } else if(index===3) {
+        nucleus(-12,-7,112,117,.2,31);
+        scatter(92,1050,-12,-7,108,['#40205368','#2c175f52','#efe1ff33'],2.6);
+      } else {
+        const kidney = new Path2D('M72 -57 C12 -144 -103 -101 -111 -11 C-117 66 -55 126 36 95 C106 71 97 14 55 25 C-14 56 -48 14 -14 -24 C16 -50 61 11 80 -25 Q87 -40 72 -57Z');
+        paint(kidney,linear(-32,-100,19,100,'#b698d9','#7863a3','#55467e'),'#655484',3);
+        ctx.save();ctx.clip(kidney);
+        scatter(16,1900,0,0,120,['#43295940','#ede4ff4a'],2.5);
+        ctx.restore();
+        for(const [x,y,r] of [[85,0,11],[24,4,8],[66,-87,9],[99,-55,6],[-80,88,8]]) {
+          oval(x,y,r,r,'#eaf6ff87','#a69bc4',1.5);
+        }
+      }
+      if(index===1||index===2) {
+        const dots=[];
+        for(let i=0;i<1400;i++){
+          const x=rng()*252-126,y=rng()*252-126;
+          const r=index===1?4+rng()*3:5+rng()*6;
+          if(Math.hypot(x,y)>130-r)continue;
+          if(index===1 && ((x+54)/44)**2+((y+8)/72)**2<1.04)continue;
+          if(index===1 && ((x-56)/45)**2+((y-8)/73)**2<1.04)continue;
+          if(dots.some(([a,b,s])=>Math.hypot(a-x,b-y)<(s+r)*.9))continue;
+          dots.push([x,y,r]);
+          if(index===1) granule(x,y,r,'#ffba72','#c93636');
+          else granule(x,y,r,'#9b69cf','#231538');
+        }
+      }
+      curve('M-122 -49 Q-78 -152 34 -128',null,'#ffffffaa',3.3);
+    });
+  }
+  function smear(t,index) {
+    field(7);
+    const cells=[[85,116,43],[158,198,45],[55,265,50],[165,336,47],[655,124,41],[742,196,45],[623,276,50],[710,349,44]];
+    cells.forEach(([x,y,r],i)=>fade(.56,()=>red(x,y,r,i*2,.89)));
+    const scales=[1,1.02,1,.75,1.12], k=scales[index];
+    const y=219;
+    ctx.drawImage(leukocyte(index),400-160*k,y-160*k,320*k,320*k);
+    const annotations=[
+      [['Доли ядра',379,151],['Мелкие гранулы',339,295]],
+      [['Две доли ядра',452,225],['Оранжевые гранулы',318,290]],
+      [['Крупные гранулы',346,139],['Ядро под гранулами',420,256]],
+      [['Крупное ядро',388,173],['Ободок цитоплазмы',466,286]],
+      [['Почковидное ядро',315,167],['Вакуоли',430,223]]
+    ][index];
+    margins();
+    annotations.forEach(([label,x,py],i)=>{
+      const u=i?545:251,v=i?407:34;
+      const pulse=(1+Math.cos(t*tau-i*Math.PI))*.5;
+      const color=i?gold:ice;
+      pointer(x,py,u,v,color);
+      word(label,u,v,color,26);
+      fade(.35+pulse*.65,()=>oval(x,py,12+8*pulse,12+8*pulse,null,color,2.4));
+    });
+  }
+
+  function tissueCell(x,y,w,h,angle,seed) {
+    local(x,y,angle,w/120,h/56,()=>{
+      const contour='M-60 0 Q-54 -23 -14 -26 Q35 -30 60 0 Q52 25 14 26 Q-46 28 -60 0Z';
+      curve(contour,linear(0,-29,0,29,'#aae8ed','#538ea7','#28556e','#4d8c99'),'#84ccd2',1.8);
+      const rng=random(seed);
+      for(let j=0;j<68;j++) {
+        const a=tau*rng(),d=Math.sqrt(rng());
+        oval(Math.cos(a)*49*d,Math.sin(a)*21*d,1.8,1,'#c0f6ea35');
+      }
+      nucleus(-3,0,24,12,.04,seed);
+      curve('M-51 -6 Q-21 -31 36 -15',null,'#b3ffeb8c',1.2);
+    });
+  }
+  function macrophage(t,reach) {
+    const body=texture('macrophage',300,210,()=>{
+      ctx.translate(150,106);
+      const rng=random(33);
+      const shape=new Path2D('M-80 -8 Q-107 -43 -74 -33 C-56 -32 -73 -81 -36 -67 Q-13 -52 -11 -82 Q-4 -99 16 -75 C40 -55 67 -91 70 -51 Q72 -32 92 -22 Q108 -10 78 7 C57 23 107 52 63 48 Q37 44 31 73 Q29 90 5 78 Q-27 56 -36 72 C-61 95 -50 39 -79 39 Q-99 39 -80 -8Z');
+      local(0,0,0,1.39,.94,()=>{
+        paint(shape,radial(-28,-20,125,'#d7c6ff','#a785d8','#6859a6','#392e6c'),'#c8adf7',2);
+        scatter(13,520,0,0,74,['#4016753e','#fde4ff56'],1.5);
+        for(let i=0;i<36;i++) {
+          const a=rng()*tau,d=32+rng()*37;
+          granule(d*Math.cos(a),d*Math.sin(a),rng()*5+2,'#ead2ff','#693188');
+        }
+      });
+      nucleus(-24,4,50,37,-.37);
+      nucleus(17,23,31,21,.25,18);
+    });
+    local(229,331-12*reach,Math.sin(t*tau)*.035,1,1,()=>{
+      for(const side of [-1,1]) {
+        const tip= -61-reach*74;
+        const x=side*(54-30*reach)+38+35*reach;
+        curve('M'+(side*96)+' -17 Q'+(side*106+23)+' '+(tip*.85)+' '+x+' '+tip+
+          ' Q'+(x+side*35)+' '+(tip+45)+' 25 -15Z',linear(0,tip,0,-18,'#e2cbff','#9e83d1','#7965b1'));
+      }
+      ctx.drawImage(body,-150,-106,300,210);
+    });
+  }
+  function filterWall() {
+    const wall=texture('slit',W,H,()=>{
+      const rng=random(74);
+      for(const side of [-1,1]) {
+        for(let i=0;i<20;i++) {
+          const x=365+rng()*82;
+          curve('M'+x+' '+(204+side*45)+' Q'+(x-66)+' '+(204+side*135)+' '+(x+17)+' '+(204+side*231),null,'#74dace35',2);
+        }
+        tissueCell(402,204+side*140,234,96,Math.PI/2,43);
+        tissueCell(421,204+side*274,130,93,Math.PI/2,61);
+      }
+    });
+    ctx.drawImage(wall,0,0,W,H);
+  }
+  // Draw a continuous biconcave disc through the slit, narrowing each slice locally.
+  function deform(x,y,r,center,neck) {
+    const img=redImage(false);
+    const scale=img.width/240;
+    const stretch=1+.64*Math.exp(-(((x-center)/108)**2));
+    const width=2*r*stretch;
+    const steps=Math.ceil(width*1.6);
+    for(let i=0;i<steps;i++){
+      const u=i/steps, px=x+width*(u-.5);
+      const a=clamp((Math.abs(px-center)-neck)/72);
+      const height=r*1.63*(.39+.61*a*a*(3-2*a));
+      ctx.drawImage(img,scale*(20+u*200),20*scale,200*scale/steps,200*scale,px,y-height*.5,width/steps+.35,height);
+    }
+  }
+  function spleen(t,sphere) {
+    field(3);
+    const tissue=texture('cords',W,H,()=>{
+      const rng=random(34);
+      for(let i=0;i<70;i++){
+        const x=rng()*340;
+        curve('M'+x+' 0 Q'+(x-280+rng()*460)+' 200 '+rng()*395+' 440',null,'#bd80b521',1+rng()*2);
+      }
+      ctx.fillStyle=linear(0,0,385,0,'#8533554d','#a12e4529','#14142c00');
+      ctx.fillRect(0,0,385,H);
+    });
+    ctx.drawImage(tissue,0,0,W,H);
+    plasma(t,185,224,29);
+    for(let i=0;i<4;i++) {
+      const x=562+i*61,y=57+((i*.27+t)%1)*321;
+      fade(.52*Math.sin((y-57)/321*Math.PI),()=>red(x,y,36+i*2,-1+i*.7+t*.2,.56));
+    }
+    filterWall();
+    const reach=sphere?ease(t,.41,.69)*(1-ease(t,.73,.96)):0;
+    macrophage(t,reach);
+    if(!sphere) {
+      const x=92+605*ease(t,.02,.97);
+      fade(1-ease(t,.88,1),()=>deform(x,204,53,402,23));
+      fade(ease(t,.88,1),()=>red(92,204,53,0,.81));
+    } else {
+      const x=94+258*ease(t,.02,.39)-89*ease(t,.5,.75);
+      const y=204+84*ease(t,.53,.78);
+      const r=43-26*ease(t,.64,.82);
+      fade(1-ease(t,.67,.81),()=>red(x,y,r,0,1,true));
+      fade(ease(t,.79,1),()=>red(94,204,43,0,1,true));
+    }
+    margins();
+    word('Селезёночный тяж',179,34,white,25);
+    word('Венозный синус',615,34,ice,25);
+    word('Щель',493,112,ice,23);
+    pointer(409,196,493,112,ice);
+    word('Макрофаг',173,407,'#dbbbff',25);
+    pointer(193,357,173,407,'#dbbbff');
+    word(sphere?'Задержка и захват':'Прохождение клетки',601,407,sphere?gold:rose,24);
+  }
+
+  function cellShape(t,retic) {
+    field(1);
+    if(!retic) {
+      const vessel=texture('capillary',W,H,()=>{
+        for(const side of [-1,1]) {
+          const border=new Path2D();
+          border.moveTo(0,220+side*200);
+          for(let x=0;x<=W;x+=4) {
+            const h=32+111*ease(Math.abs(x-400),28,263);
+            border.lineTo(x,220+side*h);
+          }
+          border.lineTo(W,220+side*200);
+          border.closePath();
+          paint(border,'#377c8d40','#71cccda3',4);
+          for(let i=0;i<9;i++){
+            const x=28+93*i;
+            const y=220+side*(56+111*ease(Math.abs(x-400),28,263));
+            const angle=side*Math.sign(x-400)*.57*Math.sin(Math.PI*clamp((Math.abs(x-400)-28)/235));
+            tissueCell(x,y,108,42,angle,i+22);
+          }
+        }
+      });
+      ctx.drawImage(vessel,0,0,W,H);
+      plasma(t,198,242);
+      const x=112+576*ease(t,.04,.94);
+      fade(1-ease(t,.88,1),()=>deform(x,220,67,400,87));
+      fade(ease(t,.88,1),()=>red(112,220,67,0,.81));
+      margins();
+      word('Сужение капилляра',400,35,ice,26);
+      pointer(405,181,400,35,ice);
+      word('Двояковогнутый диск',192,407,rose,23);
+      word('Форма восстанавливается',604,407,white,23);
+    } else {
+      const u=ease(t,0,.81)*(1-ease(t,.88,1));
+      const r=134-u*20;
+      fade(.4,()=>{red(140,167,63,.4);red(656,291,63,-.44);});
+      const offset=6*Math.sin(t*tau);
+      red(400+offset,220,r,0,.97);
+      const mesh=texture('retic',240,240,()=>{
+        const rng=random(190);
+        for(let i=0;i<27;i++) {
+          let x=40+rng()*152,y=45+rng()*142;
+          for(let j=0;j<6;j++){
+            const a=x+rng()*28-14,b=y+rng()*28-14;
+            if(Math.hypot(a-120,b-120)>102)continue;
+            line(x,y,a,b,'#46236c',2.1);
+            granule(x,y,3.8,'#c1a8ff','#482665');
+            x=a;y=b;
+          }
+        }
+      });
+      fade(1-u,()=>ctx.drawImage(mesh,280+offset,100,240,240));
+      margins();
+      word('Ретикулоцит',400,36,rose,26);
+      word('Остатки рибонуклеиновой кислоты исчезают',400,404,white,23);
+    }
+  }
+
+  function platelet(x,y,r,angle,active) {
+    const dot=texture(active?'activated':'platelet',110,110,()=>{
+      ctx.translate(55,55);
+      if(active) {
+        for(let i=0;i<9;i++) {
+          local(0,0,i*tau/9,1,1,()=>{
+            const tip=-40-9*Math.cos(i*1.7);
+            curve('M-16 -23 Q0 -27 4 '+tip+' Q4 -31 13 -23Z','#baa9f3','#b7a2eb',1.6);
+          });
+        }
+      }
+      paint(outline(30,active?6:1,12),radial(-9,-12,49,'#fff2ff','#ccafff','#8063bf','#493579'),'#ecd4ff',1.6);
+      scatter(349,42,0,0,22,['#51316f99','#753778bf','#fff2ff95'],2.8);
+    });
+    local(x,y,angle,r/30,active?r/30:r/43,()=>ctx.drawImage(dot,-55,-55,110,110));
+  }
+  function vessels(gap=false,bleed=false) {
+    const image=texture('vessel'+gap+bleed,W,H,()=>{
+      const rng=random(163);
+      for(const side of [-1,1]) {
+        const y=208+side*114;
+        if(!gap||side===-1) line(0,y+side*16,W,y+side*16,'#55bcca66',9);
+        for(let i=0;i<=7;i++) {
+          if(gap && side>0 && (i===3||i===4))continue;
+          tissueCell(i*106+30,y,129,45,.04*Math.sin(i),i+47);
+        }
+        for(let i=0;i<75;i++){
+          const x=rng()*W;
+          curve('M'+x+' '+(y+side*23)+' q22 '+side*12+' 49 '+side*8,null,'#8bc5c251',1.4);
+        }
+      }
+      if(gap && !bleed) {
+        for(let i=0;i<9;i++) {
+          const y=330+rng()*23;
+          curve('M251 '+y+' C328 '+(y-33)+' 415 '+(y+19)+' 545 '+(y-7),null,i%2?'#b87837':'#ffce71',3);
+        }
+      }
+    });
+    ctx.drawImage(image,0,0,W,H);
+  }
+  function mesh(x,y,rx,ry,progress,seed=12) {
+    const rng=random(seed);
+    local(x,y,0,1,1,()=>{
+      const points=[];
+      for(let i=0;i<24;i++){
+        const a=rng()*tau,d=Math.sqrt(rng());
+        points.push([rx*Math.cos(a)*d,ry*Math.sin(a)*d]);
+      }
+      for(let i=0;i<points.length;i++){
+        const [u,v]=points[i];
+        for(let j=0;j<2;j++){
+          const [a,b]=points[Math.floor(rng()*points.length)];
+          const f=ease(progress,i/56,.45+i/46);
+          if(f<=0)continue;
+          const dx=mix(u,a,f),dy=mix(v,b,f);
+          const fiber=new Path2D();
+          fiber.moveTo(u,v);
+          const cx=(u+dx)*.5+(dy-v)*.085;
+          const cy=(v+dy)*.5+(u-dx)*.085;
+          fiber.quadraticCurveTo(cx,cy,dx,dy);
+          paint(fiber,null,'#a9622677',3);
+          paint(fiber,null,j===1?'#fff5b4db':'#ffca65ca',1.65);
+        }
+      }
+    });
+  }
+  function plug(t,phase) {
+    field(4);
+    plasma(t,127,275);
+    for(let i=0;i<5;i++){
+      const u=(i/5+t)%1;
+      fade(.88*Math.min(1,12*u,12-12*u),()=>red(58+684*u,161+15*Math.sin(i*4+u*5),33,.26*Math.cos(i+u*4),.62));
+    }
+    vessels(true);
+    const build=ease(t,.04,.76)*(1-ease(t,.9,1));
+    if(phase===0) {
+      for(let i=0;i<3;i++) {
+        const u=(t+i/3)%1;
+        fade(Math.sin(Math.PI*u),()=>platelet(40+710*u,234+12*Math.sin(i+u*6),19,u*4,false));
+      }
+    }
+    if(phase>=1) {
+      const bind=phase===1?build:1;
+      for(let i=0;i<4;i++){
+        const x=334+i*34;
+        const y=327-33*bind;
+        curve('M'+x+' 334 Q'+(x-26)+' '+(y-10)+' 392 '+y,null,'#7bf4ff',3.5);
+        oval(x,334,4,4,ice);
+      }
+      const x=mix(170,392,bind),y=mix(219,274,bind);
+      platelet(x,y,29,-.45*(1-bind),phase>1);
+      if(phase===1) {
+        for(let i=0;i<3;i++)oval(x-12+12*i,y+19,4,5,'#8bfcff');
+      }
+    }
+    if(phase>=2) {
+      const positions=[[317,282],[466,280],[357,225],[431,225],[394,185]];
+      for(let i=0;i<positions.length;i++) {
+        const [x,y]=positions[i];
+        const f=phase===3?1:ease(build,.06+i*.095,.49+i*.122);
+        const a=i%2?705:75;
+        const px=mix(a,x,f),py=mix(247-i*10,y,f);
+        if(phase===2 && f<.01) continue;
+        if(f>.72) {
+          const [u,v]=i<2?[392,274]:positions[i-2];
+          const x1=mix(u,px,.27), y1=mix(v,py,.27);
+          const x2=mix(u,px,.73), y2=mix(v,py,.73);
+          line(x1,y1,x2,y2,'#64f8b5',6);
+          line(x1,y1,x2,y2,'#e4ffb9',1.6);
+        }
+        fade(f*3,()=>platelet(px,py,27,i*1.6+f,f>.65));
+      }
+      if(phase===2) {
+        for(let i=0;i<18;i++) {
+          const u=(i/18+t*2)%1;
+          fade(Math.sin(Math.PI*u),()=>oval(392+182*u*Math.cos(i*4),260-70*u*Math.abs(Math.sin(i*4)),3.6,3.6,'#ffe7a7'));
+        }
+      }
+    }
+    if(phase===3) mesh(399,252,159,92,.29+.71*build);
+    margins();
+    word(['Дефект эндотелия','Прикрепление тромбоцита','Связи между тромбоцитами','Укрепление пробки'][phase],400,36,white,27);
+    const bottom=['Обнажённый коллаген','Фактор Виллебранда','Фибриноген','Сеть фибрина'][phase];
+    const color=[gold,ice,'#8afcca',gold][phase];
+    word(bottom,400,404,color,25);
+    pointer([400,365,431,420][phase],[334,313,277,302][phase],400,404,color);
+  }
+
+  function stages(t,phase) {
+    field(3);
+    const leaking=phase===2;
+    const recovery=phase===3;
+    const u=ease(t,.06,.82)*(1-ease(t,.91,1));
+    const density=[.36+.56*u,1,1,1-u][phase];
+    vessels(leaking,leaking);
+    plasma(t,135,279,phase===2?18:48);
+    const speed=[1,.72,.44,.94][phase];
+    for(let i=0;i<8;i++) {
+      const x=(t+i/8)%1;
+      const travel=x+(.016+.16*(1-speed))*Math.sin(tau*x);
+      const pos=61+travel*670;
+      const y=208+(i%2===0?1:-1)*(33-24*density*Math.exp(-(((pos-400)/146)**2)))
+        +density*16*Math.sin((400-pos)/72);
+      const r=25+i%3*2;
+      fade(Math.min(1,11*x,11-11*x),()=>red(pos,y+7*Math.sin(x*5+i),r,.21*Math.cos(x*7+i),.64));
+    }
+    for(let i=0;i<(phase===0?8:phase===1?4:phase===2?1:6);i++){
+      const a=(t+i*.18)%1;
+      fade(Math.sin(a*Math.PI),()=>platelet(40+710*a,182+38*Math.sin(i+tau*a),12,a*3,false));
+    }
+    for(const [x,y,side] of [[302,118,1],[513,298,-1]]) {
+      fade(Math.min(1,density*2),()=>{
+        for(let i=0;i<8;i++){
+          const a=i*1.35;
+          platelet(x+71*Math.cos(a)*density,y+side*(12+54*Math.abs(Math.sin(a)))*density,17,a,true);
+        }
+        mesh(x,y+side*32,110,64,density,x);
+      });
+    }
+    if(leaking) {
+      for(let i=0;i<4;i++) {
+        const f=(t+i/4)%1;
+        fade(Math.sin(f*Math.PI),()=>red(348+36*Math.sin(5*i+f),257+123*f,24,1.3*f,.72));
+      }
+    }
+    margins();
+    word(['Отложение фибрина','Расход тромбоцитов и факторов','Микротромбы и кровотечение','При устранении причины'][phase],400,36,white,26);
+    word(['Кровоток ещё сохранён','Кровоток замедляется','Кровь выходит через дефект стенки','Возможное восстановление кровотока'][phase],400,404,leaking?rose:ice,24);
+  }
+
+  function tubule() {
+    const image=texture('tubule',W,H,()=>{
+      const rng=random(12);
+      for(const sign of [-1,1]) {
+        const y=sign===1?292:144;
+        for(let i=-1;i<12;i++){
+          const x=i*74+22;
+          local(x,y,0,1,sign,()=>{
+            const cell='M-37 4 Q-14 -7 1 1 T36 3 L38 82 Q8 94 -38 84Z';
+            curve(cell,linear(0,-3,0,89,'#a8e8ed','#548eb0','#366385','#263352'),'#7ab7c8',1.8);
+            for(let j=0;j<90;j++){
+              const px=rng()*60-30,py=rng()*64+12;
+              oval(px,py,rng()*2,rng()*2,'#b4d2ec40');
+            }
+            nucleus(-2+rng()*10,48,20,19,.17,34+i);
+            for(let j=0;j<7;j++){
+              const x=-29+9*j;
+              line(x,69,x,83,'#78bac378',1.7);
+            }
+          });
+        }
+        line(0,y+sign*90,W,y+sign*90,'#70adb6',3);
+      }
+    });
+    ctx.drawImage(image,0,0,W,H);
+  }
+  function protein(x,y,angle) {
+    local(x,y,angle,1,1,()=>{
+      line(-5,0,5,0,'#ffb44a',5);
+      oval(-7,0,7,5,linear(-9,-5,-9,6,'#fff2bd','#f39f32','#ae501e'),'#ffe2a6',1);
+      oval(7,0,7,5,linear(-9,-5,-9,6,'#fff2bd','#f39f32','#ae501e'),'#ffe2a6',1);
+    });
+  }
+  function myeloma(t,phase) {
+    field(6);
+    tubule();
+    const growth=phase ? .38+.62*ease(t,.04,.79)*(1-ease(t,.91,1)) : 0;
+    const start=560-(110+170*growth)/2;
+    plasma(t,162,271,53,20,phase?start:780);
+    const rng=random(412);
+    for(let i=0;i<27;i++){
+      const p=(t+rng())%1;
+      const distance=phase ? (1-(1-p)**1.55)*(start-41) : p*740;
+      fade(Math.min(1,11*p,11-11*p),()=>protein(30+distance,163+103*rng()+Math.sin(p*tau)*6,8*p+i));
+    }
+    // Wavy blue strands represent tubular uromodulin, orange pairs are light chains.
+    for(let i=0;i<5;i++){
+      const x=phase?491+i*15:310+i*79;
+      const y=174+i*20;
+      const path=new Path2D();
+      for(let j=0;j<=110;j+=2){
+        path.lineTo(x+j,y+Math.sin(j*.13+i+tau*t)*9);
+      }
+      paint(path,null,'#75eaf3',3.4);
+    }
+    if(phase) {
+      const cast=texture('cast',316,166,()=>{
+        const rng=random(45);
+        const shape=new Path2D('M8 88 Q10 15 38 14 Q141 5 272 12 Q306 17 308 87 Q305 147 278 151 Q140 161 32 150 Q5 143 8 88Z');
+        paint(shape,linear(0,9,0,159,'#fff4cd','#e5ad6a','#b56c4e','#81506b'),'#fdde9c',2);
+        ctx.save();ctx.clip(shape);
+        for(let i=0;i<44;i++) {
+          const x=rng()*305,y=rng()*158;
+          curve('M'+x+' '+y+' q18 -21 38 0 t38 0 t38 0',null,'#9bfbffaf',3);
+        }
+        for(let i=0;i<72;i++) protein(rng()*314,rng()*166,rng()*tau);
+        for(let i=0;i<670;i++) oval(rng()*316,rng()*166,1.4,1.4,'#ffe9b657');
+        ctx.restore();
+      });
+      const w=110+170*growth,h=80+84*growth;
+      ctx.drawImage(cast,560-w/2,219-h/2,w,h);
+    }
+    margins();
+    word(phase?'Цилиндр перекрывает просвет':'Просвет дистального канальца',400,33,white,26);
+    if(phase) pointer(560,163,490,33,gold);
+    word('Свободные лёгкие цепи',204,404,gold,23);
+    word('Уромодулин',616,404,ice,23);
+    protein(206,364,.14);
+    curve('M576 364 q10 -13 20 0 t20 0 t20 0 t20 0',null,ice,4);
+  }
+
+  const plates = {
+    'cell-shape': [cellShape, 6, [.46,.14]],
+    'white-cells': [smear, 5, [0,0,0,0,0]],
+    'platelet-plug': [plug, 6, [.35,.71,.83,.82]],
+    'spherocyte': [spleen, 6, [.52,.42]],
+    'myeloma-cast': [myeloma, 7, [.42,.8]],
+    'dic-stages': [stages, 7, [.66,.45,.54,.79]]
+  };
+  function mount(deck, [draw, duration, keyframes]) {
+    const plot=deck.querySelector('.rx-diagram');
+    const scene=deck.querySelector('.hm-scene');
+    const canvas=document.createElement('canvas');
+    const context=canvas.getContext('2d',{alpha:false});
+    if(!context)return;
+    const controls=document.createElement('div');
+    controls.className='atlas-controls';
+    controls.innerHTML='<button type="button" class="atlas-rewind" aria-label="В начало фазы">В начало</button>'+
+      '<input type="range" min="0" max="1000" value="0" aria-label="Положение в выбранной фазе">'+
+      '<button class="atlas-speed" type="button" aria-label="Замедлить вдвое">1×</button>';
+    const track=controls.querySelector('input');
+    const speed=controls.querySelector('.atlas-speed');
+    const play=deck.querySelector('.rx-play');
+    let index=Number(scene.dataset.phase), time=keyframes[index], rate=1;
+    let last=0,frameId=0;
+    function render() {
+      ctx=context;
+      ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
+      ctx.lineCap=ctx.lineJoin='round';
+      draw(time,index);
+      track.value=Math.round(time*1000);
+      const value=Math.round(time*100)+' %';
+      if(track.getAttribute('aria-valuetext')!==value)track.setAttribute('aria-valuetext',value);
+    }
+    function tick(now) {
+      if(last) time=(time+Math.min(100,now-last)*rate/(1000*duration))%1;
+      last=now;
+      render();
+      frameId=requestAnimationFrame(tick);
+    }
+    function sync() {
+      const next=Number(scene.dataset.phase);
+      if(next!==index) {
+        index=next;
+        time=deck.dataset.playing==='true' ? 0 : keyframes[index];
+        render();
+      }
+      if(deck.dataset.playing==='true' && !deck.classList.contains('original')) {
+        if(!frameId)frameId=requestAnimationFrame(tick);
+      } else {
+        cancelAnimationFrame(frameId);
+        frameId=0;
+        last=0;
+      }
+    }
+    function resize() {
+      const w=Math.min(2400,Math.round(Math.max(canvas.clientWidth,plot.clientWidth)*Math.max(1.6,devicePixelRatio)));
+      if(w>0 && w!==canvas.width) {
+        canvas.width=w;
+        canvas.height=Math.round(w*H/W);
+      }
+      render();
+    }
+    track.addEventListener('input',()=>{
+      if(deck.dataset.playing==='true')play.click();
+      time=Number(track.value)/1000;
+      render();
+    });
+    speed.addEventListener('click',()=>{
+      rate=rate===1 ? .5 : 1;
+      speed.textContent=rate===1?'1×':'0,5×';
+      speed.setAttribute('aria-label',rate===1?'Замедлить вдвое':'Вернуть обычную скорость');
+    });
+    controls.querySelector('.atlas-rewind').addEventListener('click',()=>{
+      time=0;
+      render();
+    });
+    canvas.className='atlas-canvas';
+    canvas.setAttribute('aria-hidden','true');
+    resize();
+    plot.append(canvas);
+    plot.classList.add('atlas-ready');
+    plot.after(controls);
+    new ResizeObserver(resize).observe(plot);
+    const observer=new MutationObserver(sync);
+    observer.observe(deck,{attributes:true,attributeFilter:['data-playing','class']});
+    observer.observe(scene,{attributes:true,attributeFilter:['data-phase']});
+    sync();
+  }
+  for(const [key,plate] of Object.entries(plates)){
+    const deck=document.getElementById('hm-'+key);
+    if(deck && deck.hasAttribute('data-enhanced'))mount(deck,plate);
+  }
+})();
+</script>
+<script>
+for (const button of document.querySelectorAll('.compare')) {
+  const deck=button.closest('.hematology-deck');
+  button.addEventListener('click',()=>{
+    const original=deck.classList.toggle('original');
+    button.setAttribute('aria-pressed',String(original));
+    button.textContent=original?'Вернуть новую':'Сравнить';
+  });
+}
+</script>
+</body></html>
