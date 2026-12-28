@@ -92,113 +92,6 @@
 
 .organ-move { animation-iteration-count:infinite; animation-play-state:paused }
 [data-organ-motion="playing"] .organ-move { animation-play-state:running }
-.heart-beat {
-  transform-origin:115px 78px;
-  animation-name:heart-beat;
-  animation-duration:2.6s;
-}
-.heart-ejection {
-  stroke-dasharray:20 100;
-  animation-name:heart-ejection;
-  animation-duration:2.6s;
-  animation-timing-function:linear;
-}
-@keyframes heart-beat {
-  0%, 62%, 100% { transform:scale(1) }
-  32% { transform:scale(.91,.87) }
-}
-@keyframes heart-ejection {
-  0%, 11% { opacity:0; stroke-dashoffset:20 }
-  20%, 35% { opacity:.9 }
-  49%, 100% { opacity:0; stroke-dashoffset:-100 }
-}
-.knee-load,.knee-meniscus {
-  animation-duration:3.6s;
-  animation-name:knee-load;
-  animation-timing-function:ease-in-out;
-}
-.knee-meniscus {
-  transform-origin:120px 101px;
-  animation-name:knee-meniscus;
-}
-@keyframes knee-load {
-  0%, 100% { transform:translateY(0) }
-  47%, 56% { transform:translateY(-3.2px) }
-}
-@keyframes knee-meniscus {
-  0%, 100% { transform:scale(1) }
-  47%, 56% { transform:translateY(-1px) scale(1.09,.68) }
-}
-.marrow-focus,.marrow-cells { animation-duration:4.8s }
-.marrow-focus { animation-name:marrow-focus }
-.marrow-cells { animation-name:marrow-cells }
-@keyframes marrow-focus {
-  0%, 55%, 100% { opacity:0 }
-  20%, 37% { opacity:1 }
-}
-@keyframes marrow-cells {
-  0%, 19%, 100% { opacity:1 }
-  40% { opacity:.25 }
-  70% { opacity:1; transform:translateY(-2px) }
-}
-.urine-flow {
-  stroke-dasharray:29 100;
-  animation-name:urine-flow;
-  animation-duration:3.7s;
-  animation-timing-function:linear;
-}
-@keyframes urine-flow {
-  0% { opacity:0; stroke-dashoffset:30 }
-  14%, 72% { opacity:1 }
-  91%, 100% { opacity:0; stroke-dashoffset:-102 }
-}
-.gut-wave {
-  animation-name:gut-wave;
-  animation-duration:3.8s;
-  animation-timing-function:linear;
-}
-@keyframes gut-wave {
-  0% { opacity:0; transform:translate(-5px,0) }
-  18%, 72% { opacity:1 }
-  44% { transform:translate(15px,-2px) }
-  87%, 100% { opacity:0; transform:translate(37px,0) }
-}
-.lungs-breath,.lungs-diaphragm { animation-duration:4.8s; animation-timing-function:ease-in-out }
-.lungs-breath { transform-origin:120px 52px; animation-name:lungs-breath }
-.lungs-diaphragm { animation-name:lungs-diaphragm; transform-origin:120px 156px }
-@keyframes lungs-breath {
-  0%, 100% { transform:scale(1) }
-  44%, 50% { transform:scale(1.09,1.08) }
-}
-@keyframes lungs-diaphragm {
-  0%, 100% { transform:translateY(0) scaleY(1) }
-  44%, 50% { transform:translateY(8px) scaleY(.55) }
-}
-.bronchus-ring,.bronchus-lumen {
-  transform-origin:150px 118px;
-  animation-duration:4.4s;
-  animation-timing-function:ease-in-out;
-}
-.bronchus-ring { animation-name:bronchus-ring }
-.bronchus-lumen { animation-name:bronchus-lumen }
-@keyframes bronchus-ring {
-  0%, 100% { stroke-width:3px }
-  47%, 64% { stroke-width:9px }
-}
-@keyframes bronchus-lumen {
-  0%, 100% { transform:scale(1.16) }
-  47%, 64% { transform:scale(.59) }
-}
-.muscle-contract {
-  animation-name:muscle-contract;
-  animation-duration:4s;
-  animation-timing-function:ease-in-out;
-  transform-origin:120px 90px;
-}
-@keyframes muscle-contract {
-  0%, 100% { transform:scale(1) }
-  44%, 60% { transform:scale(.82,1.19) }
-}
 @media (max-width:50rem) {
   .organ-stage .organ-svg { max-width:13rem }
   .organ-stage-small .organ-svg { max-width:8rem }
@@ -215,17 +108,6 @@
   .sp-card[data-section] .sp-count,.sp-card[data-section] .sp-progress { grid-column:2; justify-self:stretch }
   .sp-card[data-section] .sp-name { overflow-wrap:anywhere }
 }
-.gut-wall {
-  animation-name:gut-wall;
-  animation-duration:3.8s;
-  animation-timing-function:linear;
-}
-@keyframes gut-wall {
-  0%, 100% { stroke-width:6px; d:path("M78 108q-11 12-4 19 4 4 27-1 19-3 29 4 7 6-6 9-13 3-27 1-15-2-16 5-1 6 10 6 13-1 28-1 13 0 14-7") }
-  25% { d:path("M78 108q-11 12-4 16 4 2 27 2 19-3 29 4 7 6-6 9-13 3-27 1-15-2-16 5-1 6 10 6 13-1 28-1 13 0 14-7") }
-  60% { d:path("M78 108q-11 12-4 19 4 4 27-1 19-6 29 2 7 8-6 11-13 3-27 1-15-2-16 5-1 6 10 6 13-1 28-1 13 0 14-7") }
-}
-
 .organ-demo .organ-caption .renal-key { display:inline; color:inherit }
 .renal-key::before {
   display:inline-block;
@@ -240,3 +122,72 @@
 .renal-cortex { --renal-key-color:#edafa6 }
 .renal-medulla { --renal-key-color:#a74d6c }
 .renal-collecting { --renal-key-color:#f8d69c }
+
+/* One transparent plate per subject in both views. */
+.organ-stage > svg.organ-svg[data-plate] {
+  background:transparent;
+  width:100%;
+  max-width:22rem;
+  aspect-ratio:320 / 228;
+  border:0;
+  border-radius:0;
+  padding:0;
+}
+.organ-stage.organ-stage-small > svg.organ-svg[data-plate] {max-width:12.4rem}
+.organ-stage-small { position:relative; isolation:isolate }
+.organ-stage-small::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--study-accent) 10%,transparent),transparent);
+}
+.organ-demo .organ-stage {padding:.45rem 0}
+.organ-demo .organ-stage > svg.organ-svg {margin-inline:auto}
+@media(min-width:34.01rem){
+ .sp-card[data-section] {padding-block-start:.54rem;gap:.45rem}
+}
+@media(max-width:34rem){
+ .sp-card[data-section] {grid-template-columns:clamp(5.3rem,25vw,7.6rem) minmax(0,1fr);padding:.8rem;column-gap:.6rem}
+}
+.organ-svg[data-plate] .organ-move {
+  animation-duration:var(--period,4s);
+  animation-timing-function:ease-in-out;
+}
+[data-plate="heart"] {--period:2.6s}
+.plate-heart{animation-name:plate-heart;transform-origin:152px 87px}
+@keyframes plate-heart{0%,55%,100%{transform:scale(1)}27%,31%{transform:scale(.91,.87)}}
+.plate-eject{animation-name:plate-jet;stroke-dasharray:20 102;opacity:0}
+@keyframes plate-jet{0%,5%{stroke-dashoffset:21;opacity:0}13%,34%{opacity:1}46%,100%{stroke-dashoffset:-100;opacity:0}}
+.plate-femur{animation-name:plate-load}
+.plate-meniscus{animation-name:plate-pad;transform-origin:158px 123px}
+@keyframes plate-load{0%,100%{transform:translateY(0)}43%,56%{transform:translateY(5px)}}
+@keyframes plate-pad{0%,100%{transform:scale(1)}43%,56%{transform:scale(1.05,.72)}}
+[data-plate="marrow"]{--period:4.8s}
+.plate-marrow{animation-name:plate-focus;opacity:0}
+.plate-cells{animation-name:plate-cell;transform-origin:224px 119px}
+@keyframes plate-focus{0%,50%,100%{opacity:0}18%,33%{opacity:.93}}
+@keyframes plate-cell{0%,100%{opacity:1}23%,32%{opacity:.62;transform:scale(.97)}64%,78%{opacity:1;transform:translateY(-2px) scale(1.04)}}
+.plate-collect,.plate-ureter{stroke-dasharray:24 103;opacity:0}
+.plate-collect{animation-name:plate-collect}
+.plate-ureter{animation-name:plate-ureter}
+@keyframes plate-collect{0%{stroke-dashoffset:25;opacity:0}7%,32%{opacity:1}45%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes plate-ureter{0%,31%{stroke-dashoffset:25;opacity:0}42%,88%{opacity:1}100%{stroke-dashoffset:-100;opacity:0}}
+.plate-gut {animation-name:plate-gut;stroke-dasharray:12 110;opacity:0}
+@keyframes plate-gut{0%{stroke-dashoffset:14;opacity:0}12%,84%{opacity:1}100%{stroke-dashoffset:-100;opacity:0}}
+[data-plate="lungs"]{--period:4.8s}
+.plate-lungs{animation-name:plate-breathe;transform-origin:160px 72px}
+.plate-diaphragm{animation-name:plate-diaphragm;transform-origin:160px 208px}
+@keyframes plate-breathe{0%,100%{transform:scale(1)}42%,48%{transform:scale(1.074,1.105)}}
+@keyframes plate-diaphragm{0%,100%{transform:scaleY(1)}42%,48%{transform:scaleY(.62) translateY(3px)}}
+[data-plate="bronchus"]{--period:4.4s}
+.plate-ring{animation-name:plate-ring}
+.plate-lumen{animation-name:plate-lumen}
+.plate-pollen{animation-name:plate-pollen}
+@keyframes plate-ring{0%,100%{stroke-width:13px}45%,61%{stroke-width:23px}}
+@keyframes plate-lumen{0%,100%{transform:scale(1)}45%,61%{transform:scale(.56)}}
+@keyframes plate-pollen{0%,100%{transform:translateY(0)}45%,61%{transform:translateY(-7px) rotate(34deg)}}
+.plate-shorten{animation-name:plate-shorten}
+@keyframes plate-shorten{0%,100%{transform:scale(1)}43%,57%{transform:scale(.82,1.18)}}
+
+#home #sup {position:relative;inset:auto;width:max-content;margin:1.35rem auto 0}
+#home #sup-card {right:50%;transform:translateX(50%)}
+#home .sp-card[data-section] { scroll-margin-block:4rem }
+
