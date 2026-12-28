@@ -1,0 +1,46 @@
+body:not(.reading) .lesson-layout { display:block }
+body:not(.reading) .lesson-toc { max-height:none; position:static }
+body:not(.reading) .lesson-toc ul {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:.5rem}
+body:not(.reading) .lesson-toc a {padding:.6rem;display:block}
+.reading .hematology-top nav a:not([href="index.html#section-3"]) {display:none}
+.reading .lesson-layout { grid-template-columns:minmax(0,16rem) minmax(0,1fr) }
+.answer-outline { position:sticky; top:1rem; max-height:calc(100dvh - 2rem); overflow:auto; border-radius:14px; padding:.75rem; background:var(--paper); border:1px solid var(--line) }
+.answer-outline summary {font-weight:700; color:var(--accent); cursor:pointer; padding:.25rem}
+.answer-outline nav a {display:block; text-decoration:none; font-size:.9rem; line-height:1.4; color:var(--ink); padding:.48rem .3rem; border-radius:.4rem}
+.answer-outline nav a:hover,.answer-outline nav a:focus-visible {background:var(--accent-soft); color:var(--accent)}
+.answer-outline nav a[href="#review"],.answer-outline nav a[href="#sources"],.answer-outline nav a[href="#content"] {color:var(--muted); font-size:.82rem}
+.reading .lesson-body > section > h3 {border-top:1px solid var(--line); padding-top:1.3rem; margin-top:1.7rem}
+.reading h2:focus {outline:0}
+.reading #sources li:target { background:var(--accent-soft); scroll-margin-top:5rem }
+.turn-page {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.7rem; margin-top:2rem; padding-top:1.4rem; border-top:1px solid var(--line)}
+.turn-page a {background:var(--accent-soft); border-radius:.8rem; font-weight:650; padding:.75rem 1rem; text-decoration:none}
+.turn-page a:last-child {color:var(--paper); background:var(--accent); margin-left:auto}
+.turn-page a:hover {text-decoration:underline}
+.clinical-key {margin:1rem 0 1.4rem; padding:1rem 1.15rem; background:var(--soft); border-radius:12px; border-left:4px solid var(--accent)}
+.clinical-key > :last-child {margin-bottom:0}
+.clinical-key h4 {color:var(--accent)}
+.clinical-key ol {padding-left:1.25rem}
+.reading .clinical-key + .small {margin-top:-.7rem}
+.answer-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.55rem; margin:1rem 0}
+.answer-grid > div {background:var(--soft);border-radius:.7rem;padding:.8rem 1rem;overflow-wrap:anywhere}
+.answer-grid dt {font-weight:700;color:var(--accent);line-height:1.35;margin-bottom:.3rem}
+.answer-grid dd {margin:0;font-size:.95rem}
+@media (max-width:52.99rem) {
+ .reading .lesson-layout {grid-template-columns:minmax(0,1fr);gap:.8rem}
+ .answer-outline {position:static;max-height:none;padding:.45rem .75rem}
+ .reading main {padding-top:1rem}
+ .reading .hematology-top {gap:.4rem;font-size:.9rem;margin-bottom:.7rem}
+ .turn-page a {font-size:.92rem;padding:.7rem .85rem}
+ .reading .lesson-body h2 {font-size:clamp(1.25rem,5.3vw,1.55rem);text-wrap:pretty;overflow-wrap:anywhere}
+}
+@media print {.answer-outline,.turn-page {display:none} .reading .lesson-layout {display:block}}
+/* Keep the return link visible when a browser resolves the initial fragment after load. */
+.reading .lesson-body > section {scroll-margin-top:16rem}
+.reading .lesson-body > section > h3:target { color:var(--accent) }
+.reading .answer-outline nav a[aria-current] {background:var(--accent-soft); color:var(--accent)}
+.reading .question > details:last-of-type {margin-top:1.35rem}
+.reading .clinical-key li+li {margin-top:.7rem}
+.reading .answer-grid dd {line-height:1.55}
+@media(min-width:53rem) {.reading .answer-grid {grid-template-columns:repeat(2,minmax(0,1fr))} .reading .answer-grid>div:last-child:nth-child(odd) {grid-column:1/-1}}
+@media(max-width:26rem){.reading .hematology-top nav a {font-size:.83rem} .reading #hematology-theme{font-size:.79rem; padding:.54rem .6rem}}
+
