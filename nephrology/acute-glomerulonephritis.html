@@ -6,8 +6,8 @@
 <title>Острый гломерулонефрит · вопросы 4.1 и 4.2</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="drug-mechanisms.css">
-<script src="drug-mechanisms.js" defer></script>
+<link rel="stylesheet" href="drug-mechanisms.css?v=20261228b">
+<script src="drug-mechanisms.js?v=20261228b" defer></script>
 <link rel="stylesheet" href="../back-to-top.css">
 <script src="../back-to-top.js" defer></script>
 <link rel="stylesheet" href="clinical-detail.css">
@@ -212,7 +212,10 @@ document.querySelectorAll('[data-demo]').forEach((figure, index) => {
     else start();
   }
   button.addEventListener('click', () => timer ? stop() : start());
-  choices.forEach((choice, n) => choice.addEventListener('click', () => { stop(); show(n); }));
+  choices.forEach((choice, n) => choice.addEventListener('click', () => {
+    show(n);
+    if (timer !== null) start();
+  }));
   show(0);
   preference();
   motion.addEventListener('change', preference);

@@ -57,3 +57,26 @@
 @keyframes rx-urine-stream { from { stroke-dashoffset: 14; } to { stroke-dashoffset: -86; } }
 .rx-mechanism[data-playing="false"] .rx-urine-path { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .rx-urine-path { animation:none;stroke-dasharray:none; } }
+
+
+.rx-mechanism[data-atlas=true] .rx-diagram {border-radius:14px;background:#101e30}
+.rx-mechanism[data-atlas=true] .rx-diagram svg {background:transparent;margin:0;font-family:"Golos Text",system-ui,sans-serif}
+.az-stream {animation:az-flow var(--secs) infinite linear}
+.az-drift {animation:az-drift var(--secs) infinite linear}
+.az-wave {animation:az-wave 2.4s infinite ease-in-out}
+.rx-mechanism[data-playing=false] :is(.az-stream,.az-drift,.az-wave){animation-play-state:paused}
+@keyframes az-flow {to {stroke-dashoffset:-100}}
+@keyframes az-drift {0% {transform:translate(0,0);opacity:0} 11%,87%{opacity:1} 100%{transform:translate(var(--mx),var(--my));opacity:0}}
+@keyframes az-wave {0%,100%{opacity:.42}50%{opacity:1}}
+@media print{.az-stream,.az-wave,.az-drift{animation-play-state:paused}}
+.rx-mechanism[data-atlas=true] .rx-legend i{outline:1px solid #8798ab77}
+.rx-mechanism[data-atlas=true] .rx-caption{min-height:var(--az-h,5em)}
+.rx-mechanism[data-atlas=true] .rx-stage-buttons button{font-weight:600}
+.rx-mechanism[data-atlas=true] .rx-diagram text{letter-spacing:normal}
+
+
+.rx-mechanism[data-atlas=true] .rx-caption{display:grid;grid-template-columns:1fr}
+#atlas .rx-mechanism[data-atlas=true] .rx-caption:before{grid-area:1/1}
+#atlas .rx-mechanism[data-atlas=true] .rx-caption span{grid-area:2/1!important}
+#atlas .rx-legend {align-self:start}
+.rx-mechanism[data-atlas=true] .rx-caption span{min-width:0}

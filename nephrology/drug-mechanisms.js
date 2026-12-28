@@ -415,11 +415,233 @@
     ['https://openstax.org/books/anatomy-and-physiology-2e/pages/25-3-gross-anatomy-of-the-kidney','OpenStax, анатомия почки, рис. 25.8']);
   const mechanisms = {renalStructure, amyloidAA, amyloidAL, colchicine, nephronLoss, renalAnemia, mineralBone, hyperK, dialysis, crescent, ifLinear, ifGranular, ifPauci, plasmaExchange, proteinuria, hematuria, casts, edemaRenal, edemaProtein, edemaHeart, edemaLiver, akiPre, akiIntrinsic, akiPost, loop, thiazide, sglt, arb, amlodipine, albumin, steroid, finerenone, calcineurin, mmf, azathioprine, cyclophosphamide, enoxaparin, factorXa, amoxicillin, clavulanate, daratumumab, bortezomib};
 
+function atlas(){
+  const ink='#f2f7ff',ice='#89d7ff',mint='#63e6d1',gold='#ffd082',red='#ff8793',purple='#c1abff',dim='#adc3db',dark='#101e30';
+  const rep=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+  const g=(v,tr='',attrs='')=>`<g transform="${tr}" ${attrs}>${v}</g>`;
+  const at=(x,y,v,r=0,s=1)=>g(v,`translate(${x} ${y}) rotate(${r}) scale(${s})`);
+  const p=(d,f='none',s='none',w=1,a='')=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${a}/>`;
+  const line=(d,s,w=2,a='')=>p(d,'none',s,w,a);
+  const el=(x,y,rx,ry,c,s='none',w=1)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" stroke="${s}" stroke-width="${w}"/>`;
+  const dot=(x,y,r,c,s,w)=>el(x,y,r,r,c,s,w);
+  const tx=(x,y,t,c=ink,a='middle',sz=16)=>`<text x="${x}" y="${y}" font-size="${sz}" font-weight="600" fill="${c}" text-anchor="${a}">${t}</text>`;
+  const color=id=>`url(#az-${id})`;
+  const gradient=(id,arr,rad=false)=>`<${rad?'radialGradient':'linearGradient'} id="az-${id}" ${rad?'cx=".4" cy=".35" r=".7"':'x2="0%" y2="100%"'}>${arr.map((c,i)=>`<stop offset="${i/(arr.length-1)}" stop-color="${c}"/>`).join('')}</${rad?'radialGradient':'linearGradient'}>`;
+  const defs='<defs>'+gradient('bg',['#203750','#0e1c2e'],true)+gradient('cortex',['#ffbd99','#f28c7f','#b34c63'],true)+gradient('medulla',['#e87983','#b73e57','#6c2546'])+gradient('cell',['#7761a4','#493872'])+gradient('blood',['#ffaba3','#eb545e','#9a2246'],true)+gradient('lumen',['#285570','#10304c'])+gradient('rose',['#692d46','#311f37'])+gradient('halo',['#ffe69f','#ee8642'])+gradient('lens',['#314b60','#142a3b'],true)+'</defs>';
+  const bg=h=>defs+`<rect width="480" height="${h}" fill="${color('bg')}"/>`+g(rep(20,i=>rep(14,j=>dot(i*25,j*25,.8,'#94b8cc'))),'','opacity=".095"');
+  const lead=(x,y,b,ty,t,c=ink)=>line(`M${x} ${y} L${b-20} ${ty-5} h12`,dim,1.25)+dot(x,y,3.2,c,dark,1)+tx(b,ty,t,c,'start');
+  const dash=(d,c,w=3,s=2.3,o=0)=>line(d,c,w,`class="az-stream" pathLength="100" stroke-dasharray="11 14" style="--secs:${s}s;animation-delay:-${o}s"`);
+  const arrow=(x,y,r=0,c=ink,size=1)=>at(x,y,p('M-8 -5L1 0L-8 5L-5 0Z',c,c,1),r,size);
+  const stripe=(t,c=mint,y=320)=>line(`M18 ${y-23}H462`,'#34516a',1)+tx(240,y+2,t,c,'middle',16);
+  const bloodCell=(x,y,r=0,s=1)=>at(x,y,el(0,0,15,10,color('blood'),'#ff9b96',1.2)+el(0,0,8,4.7,'#a93150')+line('M-11 -3Q-6 -9 5 -7','#ffcab5',1.4),r,s);
+  const albuminArt=(x,y,s=1)=>at(x,y,p('M-7 0Q-7 -7 -1 -5Q6 -10 8 -2Q10 5 4 5Q2 9 -3 5Q-10 6 -7 0Z',color('halo'),'#ffe3a2',1)+line('M-4 -1Q0 -5 3 -2','#fff1c8',1.3),-20,s);
+  const movement=(art,dx,dy,i=0,t=3)=>`<g class="az-drift" style="--mx:${dx}px;--my:${dy}px;--secs:${t}s;animation-delay:-${i}s">${art}</g>`;
+  const wave=(art)=>g(art,'','class="az-wave"');
+  const src=(id,title)=>['https://pmc.ncbi.nlm.nih.gov/articles/PMC'+id+'/',title];
+  const book=['https://www.ncbi.nlm.nih.gov/books/NBK482385/','Анатомия почки и собирательной системы · StatPearls'];
+  const atlasScene=(title,labels,before,after,legend,b,a,source,height=340)=>({title,labels,before,after,legend,body:bg(height)+phase(b,a),height,source,atlas:true});
+  // Longitudinal section. Each fan converges towards a distinct papilla.
+  function renal(flow,blocked=false){
+    const outline='M223 117C254 80 228 24 171 18C87 6 27 70 27 164C27 266 84 328 165 309C216 297 236 248 211 220C193 200 171 207 174 169C177 137 204 141 223 117Z';
+    const pyramids=[
+      [126,44,184,47,160,103,179,125],[82,73,118,48,135,114,160,133],
+      [56,126,77,82,117,138,150,149],[52,188,54,139,110,163,148,165],
+      [68,243,54,201,114,191,148,183],[107,279,75,252,131,216,157,196],
+      [170,282,119,283,161,231,173,208],[206,57,222,93,181,114,182,132]
+    ];
+    let art=p(outline,color('cortex'),'#ffb4a3',3)+g(p(outline,'none','#ffdfb8',5),'translate(6 7) scale(.946)','opacity=".52"')+
+       g(p(outline,'none','#9e3758',7,'stroke-dasharray="1 4"'),'translate(10 13) scale(.90)','opacity=".46"')+
+       p('M192 116Q141 87 117 131Q92 181 137 230Q172 259 198 215L219 157Z','#ffc98f');
+    const trunk='M189 151 C199 152 215 160 226 179 Q247 197 243 231 L244 292';
+    const pelvis=blocked?'M151 123Q178 102 204 133 Q238 152 241 188L221 195Q208 180 170 202Q121 214 126 163Z':'M162 139 Q181 129 199 148Q225 162 231 181L221 189Q211 174 193 181Q152 207 158 170Z';
+    let branches='',rays='',streams='',branchFill='',cups='';
+    const junctions=[[166,133],[143,163],[157,199]];
+    for (const [x,y] of junctions){
+      const route=`M${x} ${y}Q168 163 186 164`;
+      branches+=line(route,'#a6534b',blocked?37:22);
+      branchFill+=line(route,blocked?'#6ac9ed':'#ffe6a9',blocked?34:19);
+    }
+    pyramids.forEach(([ax,ay,bx,by,x,y,u,v],i)=>{
+      const mx=(ax+bx)/2,my=(ay+by)/2,dx=mx-x,dy=my-y;
+      const [jx,jy]=junctions[i<2||i===7?0:i<5?1:2];
+      const d=`M${x} ${y} Q${u} ${v} ${jx} ${jy}`;
+      const a=Math.atan2(-dy,-dx)*180/Math.PI;
+      branches+=line(d,'#ae5c56',blocked?26:14);branchFill+=line(d,blocked?'#6ac9ed':'#ffe6a9',blocked?23:11);cups+=at(x,y,p('M-4 -12Q15 -11 15 0Q15 11 -4 12Q6 0 -4 -12Z',blocked?ice:'#fff0c4','#b97557',1.2),a,blocked?1.32:1);
+      const apexX=blocked?x+dx*.13:x,apexY=blocked?y+dy*.13:y;
+      rays+=p(`M${ax} ${ay} Q${mx+dx*.16} ${my+dy*.16} ${bx} ${by} Q${bx*.3+apexX*.7} ${by*.3+apexY*.7} ${apexX} ${apexY} Q${ax*.32+apexX*.68} ${ay*.32+apexY*.68} ${ax} ${ay}`,color('medulla'),'#8b334d',1.7)
+        +rep(7,j=>{let k=(j+1)/8;return line(`M${ax+(bx-ax)*k} ${ay+(by-ay)*k} L${apexX*.9+mx*.1} ${apexY*.9+my*.1}`,'#ffb1a3',1,'opacity=".58"')});
+      if(flow&&!blocked)streams+=dash(`M${mx} ${my}L${x} ${y} Q${u} ${v} ${jx} ${jy}Q168 163 181 164`,mint,2.4,3.7,i*.4);
+    });
+    art+=branches+branchFill+cups+rays+line(trunk,'#a6534b',16)+line(trunk,'#ffe9af',11)+p(pelvis,blocked?'#6ac9ed':'#ffe5a4')+line('M184 164Q206 152 228 183Q244 202 243 231',blocked?ice:'#fff5cc',blocked?16:6);
+    if(blocked)art+=wave(el(243,235,17,19,'#ff995433','#ffc989',1))+p('M235 225L244 222L253 232L247 244L235 240L232 233Z','#d08a50','#ffdfa0',2)+line('M237 230L243 227L248 233',gold)+dash('M242 213Q242 156 165 156',ink,3,3)+arrow(164,156,180);
+    else if(flow)art+=streams+line('M181 164Q206 152 228 183Q244 202 243 231L244 290','#148998',5)+dash('M181 164Q206 152 228 183Q244 202 243 231L244 290','#b6fff3',3.3,2.8)+arrow(244,297,90,mint,1.35);
+    const notes=blocked?lead(139,163,295,65,'Чашечки',ice)+lead(195,165,295,120,'Лоханка',ice)+lead(243,197,295,180,'Давление ↑',gold)+lead(244,235,295,237,'Камень',gold)+lead(244,273,295,285,'Ниже блока',dim):
+      lead(197,41,300,36,'Кора','#ffc3a5')+lead(155,72,300,76,'Пирамида','#ffb3ba')+lead(161,103,300,111,'Сосочек',ink)+
+      lead(164,112,300,146,'Малая чашечка',gold)+lead(169,137,300,181,'Большая чашечка',gold)+lead(201,165,300,220,'Лоханка',gold)+lead(244,263,300,269,'Мочеточник',gold);
+    return art+notes+(!flow?wave(dot(160,103,7,'none',ink,1.8)):'')+stripe(blocked?'Выше препятствия растёт давление':flow?'От сосочка через чашечки в лоханку':'Основание пирамиды обращено к коре',blocked?gold:mint,347);
+  }
+  const output={};
+  output.renalStructure=atlasScene('Как моча покидает почку',['Разрез почки','Путь мочи'],'Между пирамидами проходят столбы коркового вещества. Вершина каждой пирамиды образует сосочек, который выступает в малую чашечку.','Собирательные трубочки сходятся к сосочку. Из его протоков моча поступает в малую чашечку, затем в большую чашечку, лоханку и мочеточник.',[['#ffac92','Кора'],['#cd526a','Мозговое вещество'],[gold,'Чашечки и лоханка'],[mint,'Ток мочи']],renal(false),renal(true),book,365);
+  output.akiPost=atlasScene('Обструкция мочеточника',['Свободный отток','Камень в мочеточнике'],'Моча из нескольких малых чашечек собирается в большую чашечку. Из лоханки она свободно оттекает по мочеточнику.','При перекрытии мочеточника давление передаётся вверх по канальцам и противодействует фильтрации. Чашечки и лоханка могут расшириться. Для выраженного снижения общей функции особенно важна двусторонняя обструкция или блок единственной работающей почки.',[[mint,'Отток мочи'],[ice,'Расширение полостей'],[gold,'Место блока']],renal(true),renal(true,true),src(9269622,'Механизм обструкции мочевых путей · 2022'),365);
+
+  function vessel(d,w,speed=3){
+    return line(d,'#782841',w+5)+line(d,'#ff9695',w+2)+line(d,'#ce405d',w-3)+line(d,'#f46370',w*.45)+dash(d,'#ffc4ac',Math.max(1.7,w*.14),speed);
+  }
+  function tuftArt(){
+    const paths=[
+      'M143 131C166 129 145 68 202 72S244 133 219 125S183 73 238 68S317 124 282 132S239 89 286 97Q335 104 318 155',
+      'M146 186Q173 175 177 208C184 260 254 234 235 198S180 190 210 222S306 242 281 197S243 210 277 213S338 178 318 155',
+      'M155 132C181 79 223 97 202 143S165 161 164 138S213 102 241 140S223 195 203 180S190 128 245 125S307 144 290 174S246 186 256 159Q274 129 318 155',
+      'M143 131C170 129 185 190 146 186M146 186Q180 194 204 178M225 122L241 140M253 171Q236 195 263 212M307 110Q330 152 307 178'
+    ];
+    return paths.map((d,i)=>vessel(d,i===3?10:17,5+i)).join('')+
+      [[198,73,-9],[267,76,27],[293,148,65],[191,231,31],[227,182,-8],[165,133,90],[281,211,-37],[230,128,56]].map(([x,y,r])=>bloodCell(x,y,r,.49)).join('');
+  }
+  function corpuscle(cres,after){
+    const compressed=cres&&after;
+    let art=p('M126 124C151 -32 361 0 367 136L425 136V183H365C345 319 150 322 126 197Z',color('lumen'))+
+      line('M123 120C165 -12 343 1 365 136H431 M123 198C158 315 337 319 365 182H431',ice,6)+
+      line('M132 118C168 -1 337 12 358 143H431 M132 201C163 304 328 310 358 175H431','#5493b8',1.8);
+    if(compressed){
+      const shape='M168 66C236 -7 355 63 354 151C354 248 251 294 175 251C300 247 305 80 168 66Z';
+      art+=p(shape,'#8e5348',gold,2)+rep(3,j=>rep(10,i=>{
+        let a=-1.85+i*.40,r=104-Math.sin(i*.35)*j*22;
+        return at(241+Math.cos(a)*r,155+Math.sin(a)*r,el(0,0,10,7,'#db9574','#ffcb92',.9)+el(0,0,5,4,'#673c67'),a*57+90);
+      }))+wave(rep(8,i=>line(`M${248+i*3} ${89+i*9} l22 14 -14 10 18 12`,gold,1.3)));
+    }
+    art+=vessel('M24 120H100Q130 120 153 133',29)+vessel('M153 184Q130 197 99 197H24',cres?20:after?29:13)+
+      arrow(90,120,0,ink,1.45)+arrow(52,197,180,ink,1.22)+
+      g(tuftArt(),compressed?'translate(52 43) scale(.66 .72)':'translate(0 0)')+
+      tx(14,79,'Приносящая',red,'start',15)+tx(14,96,'артериола',red,'start',15)+tx(14,239,'Выносящая',!cres&&after?mint:red,'start',15)+tx(14,257,'артериола',!cres&&after?mint:red,'start',15)+
+      tx(414,208,'Фильтрат',ice,'middle',15)+dash('M369 159H443',ice,3,compressed?7:2)+arrow(447,159,0,ice);
+    if(!compressed)art+=rep(4,i=>{const x=200+i*27;return dash(`M${x} 241Q${x+16} 258 ${x+31} 246`,ice,1.9,3,i*.4)});
+    if(cres){
+      art+=lead(compressed?314:340,compressed?103:119,362,49,compressed?'Клеточное':'Мочевое',compressed?gold:ice)+tx(362,68,compressed?'полулуние':'пространство',compressed?gold:ice,'start',15);
+      if(compressed) art+=wave(arrow(270,150,180,gold,1.7)+arrow(255,111,205,gold,1.7)+arrow(256,196,155,gold,1.7));
+      return art+stripe(after?'Полулуние сдавливает капиллярный пучок':'Капилляры окружены мочевым пространством',after?gold:ice,314);
+    }
+    art+=lead(278,84,358,37,'Давление',after?mint:gold)+tx(358,57,after?'снизилось':'повышено',after?mint:gold,'start',15)+
+      rep(after?1:4,i=>movement(albuminArt(333+i*6,151+i*5,.7),95,0,.8*i+.7,3.8))+albuminArt(396,159,.78)+
+      (after?wave(arrow(89,171,-90,mint)+arrow(89,220,90,mint)):arrow(96,180,90,gold)+arrow(96,213,-90,gold));
+    return art+stripe(after?'Отток крови облегчается • Потеря белка ↓':'Сужение на выходе • Давление в клубочке ↑',after?mint:gold,314);
+  }
+  output.arb=atlasScene('Лозартан и давление в клубочке',['До блокады','На фоне лозартана'],'Ангиотензин II сужает выносящую артериолу. При клубочковой гипертензии сопротивление на выходе поддерживает высокое давление в капиллярах и усиливает утечку альбумина.','Лозартан блокирует рецепторы ангиотензина II первого типа. Выносящая артериола расширяется, давление и потеря альбумина обычно снижаются. Если приток крови уже резко снижен, фильтрация может заметно упасть.',[[red,'Кровоток'],[ice,'Фильтрат'],[gold,'Альбумин']],corpuscle(false,false),corpuscle(false,true),src(2064942,'Гемодинамика и прогрессирование болезни почек · 2007'),335);
+  output.crescent=atlasScene('Как образуется полулуние',['Целый клубочек','Клеточное полулуние'],'Между стенкой капсулы Боумена и капиллярным пучком остаётся пространство. В него поступает фильтрат, который затем уходит в проксимальный каналец.','При тяжёлом повреждении капилляров в мочевое пространство выходит фибриноген и образуется фибрин. Размножаются париетальные клетки капсулы, накапливаются макрофаги. Растущее полулуние сдавливает пучок, фильтрация снижается.',[[red,'Капилляры'],[ice,'Капсула Боумена'],[gold,'Фибрин и клетки']],corpuscle(true,false),corpuscle(true,true),src(6063495,'Механизмы формирования полулуний · 2018'),335);
+  function wall(loss){
+    const bgBlood=p('M0 0H480V103H0Z',color('rose'))+tx(17,29,'Кровь',red,'start',17)+p('M0 160H480V282H0Z',color('lumen'));
+    const moving=bloodCell(46,62,-21)+bloodCell(213,33,23,1.12)+bloodCell(403,60,-14,1.5)+movement(bloodCell(90,41,20,.87),85,0,2,5)+
+      rep(6,i=>albuminArt(29+47*i,81-(i%3)*10,.82))+dash('M320 27H452',red,2.4,3)+arrow(457,27,0,red);
+    const layers=rep(7,i=>at(1+i*40,105,p('M0 13Q-2 2 6 1Q15 -4 23 0Q35 1 32 13Z','#cd6173','#ff9b96',1.4)+
+      rep(7,j=>line(`M${j*4+3} 1l${2-(j%3)*2} -7`,'#ffb4a1',1.1))))+
+      p('M0 120H280V149H0Z','#3c88a5',ice,2)+rep(19,i=>line(`M${i*14} 124l13 20M${i*14} 144l13 -20`,'#a9eeff',.85))+
+      rep(loss?3:7,i=>{let w=loss?[80,120,80][i]:40;return at((loss?[0,80,200][i]:i*w)+1,151,p(`M1 0 H${w-10}Q${w-5} 23 ${w*.52} 23L${w*.52} 41H${w*.32}V23Q-2 21 1 0Z`,color('cell'),purple,1.5)+
+      (!loss&&i<6?line('M31 7h10',ink,2.5):''))})+
+      rep(3,i=>at([37,137,237][i],204,g(p('M-65 -13Q-22 -15 -19 -23Q3 -34 26 -20Q42 -13 64 -13L64 -4Q24 -2 17 10Q-10 27 -32 3L-65 -4Z',color('cell'),purple,1.4),i===1?'scale(.78 1)':'scale(.5 1)')+el(-2,-2,13,10,'#44306a',purple,1.2)));
+    return bgBlood+moving+layers+
+      rep(2,i=>{let x=77+i*120;return line(`M${x} 94V242`,'#2ea295',1.3)+dash(`M${x} 94V242`,mint,2.6,3,i*.7)+arrow(x,245,90,mint)})+
+      (loss?rep(2,i=>movement(albuminArt(77+i*120,91,.58),0,164,1.4*i+.45,3.6)+albuminArt(101+i*119,243,.87)):
+       rep(2,i=>arrow(76+120*i,62,-90,gold)))+
+      lead(251,110,306,105,'Эндотелий','#ffabb0')+lead(247,133,306,138,'Базальная',ice)+tx(306,156,'мембрана',ice,'start')+
+      lead(241,165,306,191,loss?'Сглаженные':'Ножки',purple)+tx(306,209,loss?'ножки':'подоцитов',purple,'start')+
+      tx(306,259,'Фильтрат',ice,'start',17)+dash('M16 270H269',ice,2.7,4)+arrow(272,270,0,ice)+
+      stripe(loss?'В фильтрат попадает больше альбумина':'Барьер удерживает почти весь альбумин',loss?gold:mint,316);
+  }
+  output.proteinuria=atlasScene('Почему в моче появляется белок',['Целый барьер','Повреждение подоцитов'],'Фильтрация идёт сверху вниз. Вода проходит через поры эндотелия, базальную мембрану и щели между ножками подоцитов. Гликокаликс эндотелия и другие слои барьера вместе ограничивают переход альбумина.','В этом примере ножки подоцитов уплощаются, работа щелевых диафрагм нарушается. В фильтрат поступает больше альбумина, чем проксимальный каналец успевает вернуть. Возникает альбуминурия.',[[red,'Эритроциты'],[gold,'Альбумин'],[mint,'Путь воды']],wall(false),wall(true),src(6115656,'Клубочковый фильтрационный барьер · 2018'),336);
+
+  function tubule(key,block){
+    const proximal=key==='sglt',ascending=key==='loop';
+    const region=proximal?'Проксимальный':ascending?'Восходящий':'Дистальный';
+    const target=proximal?'SGLT2':ascending?'NKCC2':'NCC';
+    const parts=[
+      'M73 87C103 91 89 49 116 58S114 102 101 105S64 96 60 124S94 133 84 162',
+      'M84 162V254Q84 282 109 268Q115 264 115 250V204',
+      'M115 204V147Q115 123 82 110Q65 103 64 77',
+      'M64 77Q60 33 91 38C114 40 95 19 124 25S134 80 166 82',
+      'M166 23V275'];
+    const k=proximal?0:ascending?2:3;
+    let art=tx(19,311,region,ice,'start',15)+tx(19,329,ascending?'отдел петли':'каналец',ice,'start',15)+
+      line('M12 164H181','#58738c',1,'stroke-dasharray="3 5"')+
+      line('M12 59Q27 57 42 79M9 99Q28 100 44 79',red,6)+dot(49,83,23,'#442d46',ice,2)+g(tuftArt(),'translate(3 54) scale(.19 .19)')+
+      parts.map(d=>line(d,'#577393',10)+line(d,'#99bed5',4)).join('')+line(parts[k],mint,12)+line(parts[k],'#196869',6)+dash(parts[k],'#d2fff5',2,3.8)+
+      arrow(166,284,90,ice,1.3)+line('M190 13V285','#47637d',1,'stroke-dasharray="3 5"')+
+      p('M200 45H480V146H200Z',color('lumen'))+tx(338,31,'Просвет канальца',ice)+
+      p('M200 149H480V276H200Z','#273c57')+el(433,247,26,18,color('cell'),purple)+el(438,244,9,6,'#5e4d8c')+
+      line('M200 145H473M200 152H473',ice,2)+
+      rep(30,i=>i>10&&i<18?'':dot(203+i*9.2,145,2.1,ice)+dot(203+i*9.2,152,2.1,ice))+
+      at(330,148,p('M-29 -22Q-7 -26 -7 -12V14Q-7 26 -29 21L-32 6V-12Z M29 -22Q7 -26 7 -12V14Q7 26 29 21L32 6V-12Z',block?'#854657':'#277477',block?red:mint,2))+
+      tx(289,199,target,block?red:mint,'end',16)+line('M275 184L300 165',dim,1.2)+
+      tx(214,261,'Клетка канальца',dim,'start',15);
+    const ions=proximal?[['Na⁺',ice],['Глюкоза',gold]]:ascending?[['Na⁺',ice],['K⁺',gold],['2Cl⁻',purple]]:[['Na⁺',ice],['Cl⁻',purple]];
+    const start=ions.length===3?258:281;
+    art+=ions.map(([v,c],i)=>{let x=start+(ions.length===3?70:98)*i;return el(x,79,v==='Глюкоза'?48:26,18,dark,c,1.6)+tx(x,84,v,c,'middle',15)}).join('');
+    if(block)art+=wave(at(330,146,dot(0,0,18,'#763046',red,2)+line('M-8 -8L8 8M-8 8L8 -8',ink,3.4)))+line('M218 111H458',mint,2.6)+arrow(460,111,0,mint,1.3)+
+      ions.map(([,c],i)=>movement(dot(222,111,5,c,dark),225,0,i*.47+.4,3.2)).join('')+
+      tx(341,222,'Перенос снижен',red)+tx(335,307,proximal?'Больше глюкозы':'Больше натрия',mint)+tx(335,327,'остаётся в просвете',mint);
+    else art+=line('M330 104V226',mint,2)+arrow(330,229,90,mint,1.2)+
+      ions.map(([,c],i)=>movement(dot(330,100,5,c,dark),0,123,i*.67+.3,3)).join('')+
+      tx(335,307,'Перенос из просвета',mint)+tx(335,327,'в клетку',mint);
+    return art;
+  }
+  const salt=src(10823342,'Котранспортёры и мишени диуретиков · 2023, онлайн');
+  const na=[ice,'Натрий'],cl=[purple,'Хлорид'],segment=[mint,'Место действия'];
+  output.sglt=atlasScene('Дапаглифлозин и эмпаглифлозин',['Реабсорбция','Блокада переносчика'],'В проксимальном канальце натрий-глюкозный котранспортёр 2-го типа (SGLT2, sodium–glucose cotransporter 2) переносит натрий и глюкозу из просвета в клетку. При диабетической гиперфильтрации до плотного пятна доходит меньше соли.','Препарат тормозит совместный перенос. Часть глюкозы выводится с мочой. Больше хлорида натрия достигает плотного пятна. При диабетической гиперфильтрации приносящая артериола может в ответ сузиться, снижая давление в клубочке.',[segment,na,[gold,'Глюкоза']],tubule('sglt',false),tubule('sglt',true),src(8017904,'Канальцево-клубочковая обратная связь · 2021'),350);
+  output.loop=atlasScene('Фуросемид и петля Генле',['Реабсорбция','Фуросемид'],'В толстом восходящем отделе петли Генле один переносчик захватывает один ион натрия, один ион калия и два иона хлорида (NKCC2, sodium–potassium–2 chloride cotransporter 2). Вода через этот отдел почти не проходит.','Фуросемид блокирует переносчик со стороны просвета. Больше соли остаётся в канальце. Осмотический градиент в мозговом веществе ослабевает, поэтому почке труднее концентрировать мочу и выведение воды растёт.',[segment,na,[gold,'Калий'],cl],tubule('loop',false),tubule('loop',true),salt,350);
+  output.thiazide=atlasScene('Индапамид и гидрохлоротиазид',['Реабсорбция','Блокада переносчика'],'В дистальном извитом канальце натрий-хлоридный котранспортёр (NCC, sodium–chloride cotransporter) возвращает натрий и хлорид из просвета в эпителиальную клетку.','При блокаде натрий-хлоридного котранспортёра меньше соли возвращается в кровь. Больше натрия поступает в собирательные трубочки, где его реабсорбция может усилить секрецию калия. С мочой выводится больше соли и воды.',[segment,na,cl],tubule('thiazide',false),tubule('thiazide',true),salt,350);
+  function fibre(uf){
+    const solute=(x,y)=>at(x,y,p('M-5 0L-2 -5H3L6 0L3 5H-2Z','#c3ffaa','#4b8e4a',1));
+    const drop=(x,y)=>at(x,y,p('M0 -8C-16 10 16 10 0 -8Z',ice,'#bdfaff'));
+    return tx(20,29,'Кровь внутри волокна',red,'start')+
+      p('M0 43H480V148H0Z',color('rose'))+line('M13 57H462','#f6a4ab',1.8)+dash('M13 57H462',ink,3,5)+arrow(467,57,0,ink)+
+      rep(5,i=>movement(bloodCell(-12,85+i%2*21,(i-2)*14),520,0,i*1.83+.3,9))+
+      rep(3,i=>albuminArt(53+75*i,132,.72))+
+      rep(9,i=>solute(17+i*24,71+(i*29)%44))+
+      p('M0 148H480V177H0Z','#93acb6')+rep(16,i=>line(`M${i*30} 149v28`,dark,10))+
+      p('M0 177H480V251H0Z',color('lumen'))+
+      rep(5,i=>solute(33+i*31,190+(i*23)%32))+
+      rep(4,i=>{let x=240+i*60;return line(`M${x} 125v86`,uf?ice:'#c3ffaa',1.8)+arrow(x,213,90,uf?ice:'#c3ffaa')+movement((uf?drop:solute)(x,116),0,96,.8*i+.3,3)})+
+      line('M463 232H18',ice,1.8)+dash('M463 232H18',ink,3,5)+arrow(15,232,180,ink)+
+      tx(20,274,'Диализат',ice,'start')+tx(458,274,'Свежий раствор',dim,'end',15)+
+      (uf?tx(456,28,'Перепад давления',ice,'end',14):tx(457,29,'Меньше мочевины','#c3ffaa','end',14))+
+      stripe(uf?'Вода • Перепад давления через мембрану':'Мочевина • Разница концентраций',uf?ice:'#c3ffaa',319);
+  }
+  output.dialysis=atlasScene('Как работает гемодиализ',['Диффузия','Ультрафильтрация'],'Кровь и диализный раствор движутся навстречу друг другу по разные стороны мембраны. Мочевины в крови больше, поэтому она переходит в диализат. Встречный ток поддерживает разницу концентраций.','Аппарат создаёт перепад давления через мембрану, чтобы удалить заданный объём воды. Клетки крови и большая часть альбумина остаются в волокне. Оба процесса идут одновременно, здесь они показаны по отдельности.',[[red,'Эритроциты'],['#95abb5','Мембрана'],[gold,'Альбумин'],['#b4e690','Мочевина'],[ice,'Вода']],fibre(false),fibre(true),['https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/hemodialysis','Гемодиализ и устройство диализатора · Национальный институт диабета, болезней органов пищеварения и почек Соединённых Штатов Америки'],340);
+
+  function field(cast,other){
+    const lens=dot(168,155,132,'#0b1725','#58738c',1)+dot(168,155,125,color('lens'),'#7a9fb0',2)+
+      rep(97,i=>{let a=i*2.39,r=120*Math.sqrt(i/97);return dot(168+r*Math.cos(a),155+r*Math.sin(a),.75+i%3*.4,'#a2cde435')});
+    const disc=(x,y,r,s,acanth=false)=>at(x,y,dot(0,0,17,'#af5362','#ffb9a2',1.8)+dot(0,0,10,acanth?'#33465a':'#e9a29c','#eb887a',1.3)+line('M-12 0Q-10 -14 3 -12','#ffddbf',1.5)+(acanth?p('M-8 -14C-5 -18 -14 -21 -7 -26Q4 -31 2 -20L3 -16M15 -7Q22 -2 23 -10Q34 -14 30 -1Q27 4 17 2M-16 5Q-16 11 -23 10Q-31 16 -22 20Q-15 21 -10 14','#b95763','#ffbca4',1.8):''),r,s);
+    let sample,labels;
+    if(cast){
+      const shape='M-86 -33Q-47 -30 -12 -33T84 -32C113 -30 107 34 85 34 Q25 31 5 35T-87 33C-111 31 -109 -32 -86 -33Z';
+      sample=at(166,154,p(shape,other?'#775135':'#783f54',other?gold:'#f4bca7',2)+
+        (other?rep(190,i=>dot(-91+(i*73)%182,-26+(i*41)%54,1.1+i%4,['#b57537','#f9d590','#c79964','#55302c'][i%4])):rep(12,i=>disc(-78+i%6*31+(i>5?5:0),i>5?14:-13,i*18,.73)))+line('M-88 -27Q-40 -22 78 -27','#ffe1b4',1.3),-24)+
+        (other?at(183,231,el(0,0,24,17,'#a08562','#edbc87',1.7)+el(-5,0,10,9,'#694565',purple),14):disc(133,79,15,.8));
+      labels=lead(228,117,317,90,other?'Зёрна':'Эритроциты',other?gold:red)+lead(214,165,317,170,'Белковая',dim)+tx(317,189,'матрица',dim,'start')+
+        (other?lead(188,230,317,241,'Клетка',gold)+tx(317,260,'канальца',gold,'start'):'');
+    }else{
+      sample=[[112,84,42,.86],[197,69,56,.61],[239,113,0,1.05],[88,155,73,.68],[162,147,30,1.3],[240,198,13,.83],[159,229,70,1.06],[105,202,56,.69]].map(([x,y,r,s],i)=>disc(x,y,r,s,!other&&[0,2,4,6].includes(i))).join('');
+      labels=lead(other?256:242,112,315,90,other?'Ровный край':'Акантоцит',red)+lead(other?162:197,other?146:161,315,180,other?'Просветление':'Выпячивание',gold)+tx(315,199,other?'в центре':'мембраны',gold,'start');
+    }
+    const note=cast?(other?'Зернистый цилиндр • Повреждение канальцев':'Эритроцитарный цилиндр • Почечный источник'):(other?'Преобладают однотипные эритроциты':'Видны кольцевидные клетки с пузырьками');
+    return lens+sample+wave(dot(cast?225:242,cast?126:112,cast?24:32,'none',mint,2))+labels+stripe(note,mint,315);
+  }
+  const micro=src(11303840,'Диагностическая ценность микроскопии мочи · 2024');
+  output.hematuria=atlasScene('Форма эритроцитов в моче',['Клубочковый источник','Мочевые пути'],'Акантоциты похожи на кольца с пузырьками на ободке. Такие изменённые эритроциты в моче поддерживают клубочковое происхождение крови. Особенно важна находка эритроцитарных цилиндров.','При кровотечении из мочевых путей эритроциты чаще сходны по размеру и форме. Этот признак сам по себе не исключает поражения клубочков. Учитывают белок в моче, цилиндры и клиническую картину.',[[mint,'Клетка для сравнения'],[red,'Эритроциты']],field(false,false),field(false,true),micro,335);
+  output.casts=atlasScene('Что находится внутри цилиндра',['Эритроцитарный','Зернистый'],'Белковая матрица принимает форму канальца и захватывает эритроциты. Их расположение внутри слепка указывает на внутрипочечный источник крови, чаще на поражение клубочков.','Грубые бурые зёрна возникают при распаде клеток и белков. Такие цилиндры вместе с клетками канальцевого эпителия поддерживают диагноз острого канальцевого повреждения.',[[red,'Эритроциты'],[gold,'Клеточный детрит']],field(true,false),field(true,true),micro,335);
+  return output;
+}
+
+
+  const preview=document.querySelector('#atlas #viewer');
+  const updated=atlas();
+  if(preview) for(const key of Object.keys(updated))mechanisms['old_'+key]=mechanisms[key];
+  Object.assign(mechanisms,updated);
+  let instance=0;
   // Keep the physiological phase and animation independent for every figure.
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const running = new Set();
   const controllers = [];
-  const period = 8500, switchAt = 3500;
+  const classicPeriod=8500;
   const visible = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       const controller = controllers.find(item => item.element === entry.target);
@@ -461,8 +683,8 @@
   }
 
   function mount(element, keys) {
-    let index=0, elapsed=0, last=0, onScreen=false, playing=!reducedMotion.matches, currentPhase=-1;
-    if (!playing) elapsed=switchAt;
+    const uid=++instance; let index=0, elapsed=0, last=0, onScreen=false, playing=!reducedMotion.matches, currentPhase=-1;
+    let period=classicPeriod,switchAt=3500;
     element.className='rx-mechanism';
     element.innerHTML=`<div class="rx-mechanism-head"><h5></h5><div class="rx-mechanism-actions"><button type="button" class="rx-enlarge" aria-label="Увеличить рисунок">Увеличить</button><button type="button" class="rx-play" aria-label="Пауза анимации">Пауза</button></div></div><div class="rx-scenes" aria-label="Темы рисунков"></div><div class="rx-stage-buttons" aria-label="Стадия механизма"><button type="button" data-stage="0">До действия</button><button type="button" data-stage="1">После действия</button></div><div class="rx-diagram" role="img"></div><div class="rx-legend"></div><p class="rx-caption"></p><p class="rx-mechanism-source"><a target="_blank" rel="noopener noreferrer"></a></p>`;
     const heading=element.querySelector('h5'), play=element.querySelector('.rx-play'), diagram=element.querySelector('.rx-diagram'), caption=element.querySelector('.rx-caption'), legend=element.querySelector('.rx-legend'), source=element.querySelector('.rx-mechanism-source a'), tabs=element.querySelector('.rx-scenes'), stages=[...element.querySelectorAll('[data-stage]')];
@@ -478,15 +700,28 @@
       if(nextPhase===currentPhase) return;
       currentPhase=nextPhase;
       element.dataset.phase=String(nextPhase);
-      caption.textContent=nextPhase===0?mechanisms[keys[index]].before:mechanisms[keys[index]].after;
+      const current=mechanisms[keys[index]];
+      if(current.atlas){
+        caption.replaceChildren(...[current.before,current.after].map((s,i)=>{
+          const para=document.createElement('span');
+          para.textContent=s;
+          para.style.gridArea='1 / 1';
+          para.style.visibility=i===nextPhase?'visible':'hidden';
+          return para;
+        }));
+      }else caption.textContent=nextPhase===0?current.before:current.after;
       stages.forEach((stage,i)=>stage.setAttribute('aria-pressed',String(i===nextPhase)));
     };
-    const render = () => {
+    const render = (preserved=-1) => {
       const data=mechanisms[keys[index]];
+      element.dataset.atlas=String(!!data.atlas);
+      period=data.atlas?16000:classicPeriod;
+      switchAt=data.atlas?7200:3500;
+      elapsed=preserved>=0?(preserved?switchAt:0):(playing?0:switchAt);
       heading.textContent=data.title;
       stages.forEach((stage,i)=>stage.textContent=(data.labels || ['До действия','После действия'])[i]);
       diagram.setAttribute('aria-label',data.title+'. '+data.before+' '+data.after);
-      diagram.innerHTML=`<svg viewBox="0 0 480 ${data.height || 270}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${data.body}</svg>`;
+      diagram.innerHTML=`<svg viewBox="0 0 480 ${data.height || 270}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${data.body.replaceAll('#az-', '#az'+uid+'-').replaceAll('id="az-', 'id="az'+uid+'-')}</svg>`;
       legend.innerHTML=data.legend.map(([color,label])=>`<span><i style="--rx-color:${color}"></i>${label}</span>`).join('');
       source.href=data.source[0];source.textContent=data.source[1];
       [...tabs.children].forEach((tab,i)=>tab.setAttribute('aria-pressed',String(i===index)));
@@ -499,13 +734,85 @@
     play.addEventListener('click',()=>{playing=!playing;sync();});
     const enlargeButton=element.querySelector('.rx-enlarge');
     enlargeButton.addEventListener('click',()=>enlarge(element,enlargeButton));
-    stages.forEach((stage,i)=>stage.addEventListener('click',()=>{playing=false;elapsed=i===0?0:switchAt;last=0;show();sync();}));
+    // Stage selection seeks the timeline. Only the playback control changes playing.
+    stages.forEach((stage,i)=>stage.addEventListener('click',()=>{
+      elapsed=i===0?0:switchAt;
+      last=0;
+      show();
+    }));
+    if(element===preview) element.selectScene=key=>{
+      const same=keys[0].replace(/^old_/,'')===key.replace(/^old_/,'');
+      keys[0]=key;last=0;render(same?currentPhase:-1);
+    };
     controllers.push(controller);render();visible.observe(element);
   }
   document.querySelectorAll('[data-rx-mech]').forEach(element=>{
     const keys=element.dataset.rxMech.split(' ').filter(key=>mechanisms[key]);
-    if(keys.length)mount(element,keys);
+    if(keys.length){
+      mount(element,keys);
+    }
   });
+  function focusIllustration(){
+    if(!location.hash.startsWith('#az-'))return;
+    const chosen=location.hash.slice(4);
+    for(const element of document.querySelectorAll('[data-rx-mech]')){
+      const keys=element.dataset.rxMech.split(' ').filter(k=>mechanisms[k]);
+      const ix=keys.indexOf(chosen);
+      if(ix<0)continue;
+      for(let parent=element.parentElement;parent;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;
+      element.id='az-'+chosen;
+      if(keys.length>1)element.querySelectorAll('.rx-scenes button')[ix].click();
+      requestAnimationFrame(()=>element.scrollIntoView({block:'center'}));
+      break;
+    }
+  }
+  focusIllustration();
+  window.addEventListener('hashchange',focusIllustration);
+
+function gallery(){
+  const pages=[
+    ['renalStructure','Путь мочи','13','Строение и функция'],
+    ['akiPost','Обструкция','13'],
+    ['proteinuria','Белок в моче','11','Клубочек и осадок'],
+    ['crescent','Полулуние','10'],
+    ['hematuria','Гематурия','11'],
+    ['casts','Цилиндры','11'],
+    ['arb','Лозартан','9','Механизмы лечения'],
+    ['sglt','Глифлозины','9'],
+    ['loop','Фуросемид','acute-glomerulonephritis'],
+    ['thiazide','Тиазидные диуретики','chronic-glomerulonephritis'],
+    ['dialysis','Гемодиализ','9']
+  ];
+  const $=s=>document.querySelector(s),buttons=[],menu=$('#atlas select'),rail=$('.rail'),view=$('#viewer'),vers=[...document.querySelectorAll('.compare button')];
+  let page=0,mode=1;
+  pages.forEach(([key,name,num,section],i)=>{
+    if(section){const h=document.createElement('b');h.textContent=section;rail.append(h)}
+    const btn=document.createElement('button');
+    btn.innerHTML=`<span>${String(i+1).padStart(2,'0')}</span>${name}`;
+    btn.onclick=()=>go(i);buttons.push(btn);rail.append(btn);
+    menu.add(new Option(`${i+1} · ${name}`,i));
+  });
+  const go=i=>{location.hash=pages[(i+pages.length)%pages.length][0]};
+  const show=()=>{
+    page=Math.max(0,pages.findIndex(row=>row[0]===location.hash.slice(1)));
+    const [key,name,id]=pages[page];
+    const num=id==='acute-glomerulonephritis'?'1–4.2':id==='chronic-glomerulonephritis'?'3–4.4':id;
+    menu.value=String(page);
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===page)));
+    vers.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)));
+    $('#counter').textContent=`${page+1} / ${pages.length}`;
+    $('#lesson').textContent=`К теме 4.${num} ↗`;
+    $('#lesson').href=(/^\d+$/.test(id)?'question-4-'+id:id)+'.html#az-'+key;
+    view.selectScene(mode?key:'old_'+key);
+  };
+  mount(view,['renalStructure']);
+  vers.forEach((b,i)=>b.onclick=()=>{mode=i;show()});
+  $('#prev').onclick=()=>go(page-1);$('#next').onclick=()=>go(page+1);
+  menu.onchange=()=>go(Number(menu.value));
+  addEventListener('hashchange',show);show();
+}
+
+  if(preview)gallery();
   document.addEventListener('visibilitychange',()=>controllers.forEach(controller=>controller.sync()));
   reducedMotion.addEventListener('change',()=>controllers.forEach(controller=>controller.preference()));
 })();

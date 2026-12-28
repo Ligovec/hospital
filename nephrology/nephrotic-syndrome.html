@@ -28,8 +28,8 @@
 @media(prefers-reduced-motion:reduce){.ns-content .ns-cause-figure.is-playing .ns-cause-rail i,.ns-content .ns-cause-figure.is-playing .ns-cause-stages span{animation:none}.ns-content .ns-cause-figure.is-playing .ns-cause-rail i{left:calc(100% - 13px)}}
 </style>
 <link rel="stylesheet" href="nephrotic-theme.css">
-<link rel="stylesheet" href="drug-mechanisms.css">
-<script src="drug-mechanisms.js" defer></script>
+<link rel="stylesheet" href="drug-mechanisms.css?v=20261228b">
+<script src="drug-mechanisms.js?v=20261228b" defer></script>
 <link rel="stylesheet" href="../back-to-top.css">
 <script src="../back-to-top.js" defer></script>
 <link rel="stylesheet" href="clinical-detail.css">
@@ -297,26 +297,42 @@
     const status = figure.querySelector('[data-morph-status]');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const describe = view => figure.querySelector('[data-morph-copy="' + view + '"]').textContent;
-    function setView(view) {
-      figure.dataset.view = view;
-      figure.dataset.paused = 'false';
-      play.hidden = motion.matches;
-      play.textContent = view === 'playing' ? 'Пауза' : 'Запустить анимацию';
+    let tracks = [], timer;
+    function caption(view) {
+      if (figure.dataset.phase === view) return;
+      figure.dataset.phase = view;
       for (const button of compare) button.setAttribute('aria-pressed', String(button.dataset.morphView === view));
       status.textContent = describe(view);
     }
-    for (const button of compare) button.addEventListener('click', () => setView(button.dataset.morphView));
-    play.addEventListener('click', () => {
-      if (motion.matches) return;
-      if (figure.dataset.view !== 'playing') {
-        setView('playing');
-        return;
-      }
-      const pause = figure.dataset.paused !== 'true';
-      figure.dataset.paused = String(pause);
-      play.textContent = pause ? 'Продолжить' : 'Пауза';
+    function syncCaption() {
+      if (!tracks.length) return;
+      const progress = tracks[0].effect.getComputedTiming().progress;
+      if (progress === null) return;
+      caption(progress < .16 ? 'normal' : progress >= .65 && progress < .92 ? 'lesion' : 'playing');
+    }
+    function setPaused(paused) {
+      clearInterval(timer);
+      figure.dataset.paused = String(paused);
+      play.textContent = paused ? 'Продолжить' : 'Пауза';
+      status.setAttribute('aria-live', paused ? 'polite' : 'off');
+      if (!paused) timer = setInterval(syncCaption, 180);
+    }
+    for (const button of compare) button.addEventListener('click', () => {
+      const view = button.dataset.morphView;
+      if (motion.matches) figure.dataset.view = view;
+      // Seek all layers of the nine-second illustration together, including on pause.
+      for (const track of tracks) track.currentTime = view === 'normal' ? 0 : 5900;
+      caption(view);
     });
-    const applyMotionPreference = () => setView(motion.matches ? 'lesion' : 'playing');
+    play.addEventListener('click', () => setPaused(figure.dataset.paused !== 'true'));
+    function applyMotionPreference() {
+      play.hidden = motion.matches;
+      figure.dataset.view = motion.matches ? 'lesion' : 'playing';
+      tracks = motion.matches ? [] : figure.getAnimations({subtree:true})
+        .filter(track => track.animationName?.startsWith('ns-morph-'));
+      setPaused(motion.matches);
+      caption(motion.matches ? 'lesion' : 'normal');
+    }
     motion.addEventListener('change', applyMotionPreference);
     applyMotionPreference();
   }
@@ -334,6 +350,7 @@
     <button class="btn" type="button" data-mode="normal" aria-pressed="true">Исходное состояние</button>
     <button class="btn" type="button" data-mode="underfill" aria-pressed="false">Недостаточное наполнение</button>
     <button class="btn" type="button" data-mode="overfill" aria-pressed="false">Переполнение</button>
+    <button class="btn" type="button" data-edema-play>Пауза</button>
   </div>
   <div class="ne-labels"><span>Сосудистое русло</span><span>Ткани</span></div>
   <svg class="ne-scene" role="img" aria-labelledby="ne-title ne-desc">
@@ -506,6 +523,60 @@ const modes={normal:{a:.55,b:.18,v:'Объём обычный',e:'Отёка н�
 let state='normal',a=.55,b=.18,raf=0,w=0;
 const set=(q,attrs)=>Object.entries(attrs).forEach(([k,v])=>er.querySelector(q).setAttribute(k,v));
 function draw(){w=svg.clientWidth;if(w<60)return;svg.setAttribute('viewBox',`0 0 ${w} 164`);const bw=(w-72)/2,c={y:8,width:bw,height:148,rx:20};set('.ne-vessel-bg',{...c,x:12});set('.ne-tissue-bg',{...c,x:w/2+24});set('.ne-left-clip',{...c,x:12});set('.ne-right-clip',{...c,x:w/2+24});set('.ne-blood',{x:12,y:156-148*a,width:bw,height:148*a});set('.ne-tissue',{x:w/2+24,y:156-148*b,width:bw,height:148*b});set('.ne-transfer',{d:state==='normal'?'':`M${w/2-14} 82H${w/2+14} M${w/2+8} 76L${w/2+14} 82L${w/2+8} 88`});}
-er.querySelectorAll('[data-mode]').forEach(btn=>btn.addEventListener('click',()=>{cancelAnimationFrame(raf);state=btn.dataset.mode;const m=modes[state],aa=a,bb=b,begin=performance.now(),duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:1600;er.querySelector('[data-volume]').textContent=m.v;er.querySelector('[data-edema]').textContent=m.e;er.querySelector('.ne-sequence').textContent=m.t;svg.querySelector('desc').textContent=m.t;er.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));function tick(now){const t=duration?Math.min(1,(now-begin)/duration):1,ee=t*t*(3-2*t);a=aa+(m.a-aa)*ee;b=bb+(m.b-bb)*ee;draw();drop.setAttribute('cx',w/2-10+20*t);drop.setAttribute('cy',82);drop.setAttribute('visibility',state!=='normal'&&t<1?'visible':'hidden');if(t<1)raf=requestAnimationFrame(tick);}tick(begin);}));new ResizeObserver(draw).observe(svg);draw();})();
+const steps = [...er.querySelectorAll('[data-mode]')];
+const play = er.querySelector('[data-edema-play]');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const sequence = er.querySelector('.ne-sequence');
+let playing = !motion.matches, visible = false, elapsed = 1600, last = 0, fromA = a, fromB = b;
+function select(btn) {
+  state = btn.dataset.mode;
+  fromA = a;
+  fromB = b;
+  last = 0;
+  elapsed = playing ? 0 : 1600;
+  const m = modes[state];
+  er.querySelector('[data-volume]').textContent = m.v;
+  er.querySelector('[data-edema]').textContent = m.e;
+  sequence.textContent = m.t;
+  svg.querySelector('desc').textContent = m.t;
+  steps.forEach(x => x.setAttribute('aria-pressed', String(x === btn)));
+  frame();
+}
+function frame() {
+  const t = Math.min(1, elapsed / 1600), ease = t*t*(3-2*t);
+  const target = modes[state];
+  a = fromA + (target.a - fromA) * ease;
+  b = fromB + (target.b - fromB) * ease;
+  draw();
+  drop.setAttribute('cx',w/2-10+20*t);
+  drop.setAttribute('cy',82);
+  drop.setAttribute('visibility',state !== 'normal' && t < 1 ? 'visible':'hidden');
+}
+function tick(now) {
+  const previous = elapsed;
+  if (last) elapsed += Math.min(100, now-last);
+  last = now;
+  if (elapsed >= 8500) {
+    const current = steps.findIndex(x=>x.dataset.mode === state);
+    select(steps[(current+1)%steps.length]);
+  } else if (previous < 1600) frame();
+  raf = requestAnimationFrame(tick);
+}
+function sync() {
+  cancelAnimationFrame(raf);
+  last = 0;
+  play.textContent = playing ? 'Пауза' : 'Продолжить';
+  er.dataset.paused = String(!playing);
+  sequence.setAttribute('aria-live', playing ? 'off' : 'polite');
+  if (playing && visible && !document.hidden) raf = requestAnimationFrame(tick);
+}
+steps.forEach(btn=>btn.addEventListener('click',()=>select(btn)));
+play.addEventListener('click',()=>{ playing=!playing; sync(); });
+motion.addEventListener('change',()=>{ playing=!motion.matches; if (!playing) elapsed=1600; frame(); sync(); });
+document.addEventListener('visibilitychange',sync);
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}).observe(er);
+new ResizeObserver(draw).observe(svg);
+draw();sync();
+})();
 </script>
 </body></html>
