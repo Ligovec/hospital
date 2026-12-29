@@ -628,6 +628,161 @@ function atlas(){
   const micro=src(11303840,'Диагностическая ценность микроскопии мочи · 2024');
   output.hematuria=atlasScene('Форма эритроцитов в моче',['Клубочковый источник','Мочевые пути'],'Акантоциты похожи на кольца с пузырьками на ободке. Такие изменённые эритроциты в моче поддерживают клубочковое происхождение крови. Особенно важна находка эритроцитарных цилиндров.','При кровотечении из мочевых путей эритроциты чаще сходны по размеру и форме. Этот признак сам по себе не исключает поражения клубочков. Учитывают белок в моче, цилиндры и клиническую картину.',[[mint,'Клетка для сравнения'],[red,'Эритроциты']],field(false,false),field(false,true),micro,335);
   output.casts=atlasScene('Что находится внутри цилиндра',['Эритроцитарный','Зернистый'],'Белковая матрица принимает форму канальца и захватывает эритроциты. Их расположение внутри слепка указывает на внутрипочечный источник крови, чаще на поражение клубочков.','Грубые бурые зёрна возникают при распаде клеток и белков. Такие цилиндры вместе с клетками канальцевого эпителия поддерживают диагноз острого канальцевого повреждения.',[[red,'Эритроциты'],[gold,'Клеточный детрит']],field(true,false),field(true,true),micro,335);
+
+  // Anatomy and common visual vocabulary. Coordinates in a 480 x 320 viewBox.
+  const cellArt=(x,y,r=45,c=purple)=>at(x,y,dot(0,0,r,color('cell'),c,2.4)+dot(-.25*r,r*.18,r*.42,'#392b5c',purple,1.3)+rep(9,i=>dot(Math.cos(i*.7)*r*.77,Math.sin(i*.7)*r*.77,2.4,c)));
+  const stopMark=(x,y)=>at(x,y,wave(dot(0,0,15,'#63273d',red,2.2)+line('M-6 -6L6 6M6 -6L-6 6',ink,3.8)));
+  const kidney=(x,y,r=1)=>at(x,y,p('M17 0C48 -17 32 -60 -7 -53C-53 -44 -55 46 -9 55C20 61 39 29 18 17Q5 9 17 0Z',color('cortex'),'#ffb39e',2)+
+    p('M17 8L-11 -44L14 -44L8 -8L-28 -27L-34 -8L5 5L-35 5L-29 24L3 11L-15 40L3 44Z','#993858')+line('M2 -9L10 6L-9 3M5 18L10 6Q30 8 34 32V62',gold,4),0,r);
+  const liver=(x,y)=>at(x,y,p('M-74 17C-76 -43 -28 -55 24 -35Q49 -25 78 -24Q77 3 19 10C-7 12 -23 47 -65 41Q-77 40 -74 17Z',color('medulla'),'#ff9997',2)+line('M16 -30Q1 -20 9 8','#ffca9d',2)+p('M-1 5Q-16 29 -6 33Q4 35 6 6Z','#97c293')+line('M7 17L15 34M13 26L26 12',mint,2));
+  const fibrils=(x,y)=>at(x,y,rep(10,i=>at(0,i*4-18,line('M-38 0q8 -6 16 0t16 0t16 0t16 0t16 0',i%2?gold:'#fd9c65',2.4),i*37)));
+  const helix=(x,y,cross=false)=>at(x,y,rep(15,i=>{let dx=17*Math.sin(i*.46);return line(`M${dx} ${i*6}h${-dx*2}`,dim,1.8)})+[-1,1].map(s=>line(`M0 0q${s*34} 20 0 42t0 42`,s>0?ice:mint,4)).join('')+(cross?wave(line('M-18 17L16 25M-16 63L16 54',red,6)):''));
+  const signal=(x,y,end,c=mint)=>line(`M${x} ${y}H${end}`,c,1.8)+dash(`M${x} ${y}H${end}`,ink,2.6,4)+arrow(end,y,0,c,1.35);
+  const immune=(x,y)=>at(x,y,rep(6,i=>at(0,0,antibody(0,-29,gold),i*60))+dot(0,0,17,'#8160ac',purple,2));
+  const butt=(words,x,y,c=ink)=>words.split('/').map((s,i)=>tx(x,y+i*20,s,c,'middle',16)).join('');
+  const panel=(name,labels,legend,draw,custom={})=>{
+    const ref=mechanisms[name];
+    output[name]={...ref,atlas:true,legend,labels:labels||ref.labels,body:bg(320)+phase(draw(false),draw(true)),height:320,...custom};
+  };
+  const pathArt=(type,after)=>{
+    let art='',title='',subtitle='',res='',action='',paint=mint;
+    if(type==='amyloidAA'||type==='amyloidAL'){
+      const aa=type==='amyloidAA';
+      title=aa?'Печень':'Клон плазмоцитов';subtitle=aa?'Белок острой фазы':'Лёгкие цепи';res=after?'Фибриллы':'Предшественник';
+      action=after?'Отложения повреждают клубочковый фильтр':'Белок-предшественник поступает в кровь';
+      art=(aa?liver(98,136):cellArt(70,124,37)+cellArt(128,154,31)+cellArt(125,94,22))+
+        rep(3,i=>movement(aa?albuminArt(165,121+i*16):line(`M166 ${118+i*18}l5 -7 4 9 7 -6`,gold,3),110,0,i+.1,3.3))+
+        g(tuftArt(),'translate(210 39) scale(.63)')+(after?wave(fibrils(357,129))+movement(albuminArt(411,160),27,45,.4):'');
+    }else if(type==='nephronLoss'){
+      title='Нефроны';subtitle=after?'Часть утрачена':'Общая нагрузка';res=after?'Гиперфильтрация':'Равная нагрузка';
+      action=after?'В каждом уцелевшем нефроне нагрузка выше':'Фильтрация распределена между нефронами';
+      art=rep(6,i=>{const x=49+(i%3)*51,y=i<3?90:163,scar=after&&[0,2,4].includes(i);return at(x,y,dot(0,0,18,scar?'#5e5374':'#3c2237',scar?dim:red,2)+line('M15 5q20 3 9 13t-5 23q-12 15 -14 -1V24',scar?dim:ice,3)+(scar?line('M-9 -9L9 9M-9 9L9 -9',dim,3):g(tuftArt(),'translate(-31 -22) scale(.14)')))})+
+        g(tuftArt(),after?'translate(172 16) scale(.76)':'translate(218 51) scale(.54)')+wave(dot(350,132,after?82:61,'none',after?gold:ice,2));
+    }else if(type==='renalAnemia'){
+      title='Почка';subtitle='Эритропоэтин';res='Костный мозг';action=after?'Сигнал ослабевает • Эритроцитов меньше':'Эритропоэтин поддерживает кроветворение';
+      art=kidney(95,131,1.14)+rep(after?1:4,i=>movement(dot(150,133,5,mint),136,0,i*.8,3.2))+el(351,133,77,64,color('rose'),red,2)+rep(after?3:12,i=>bloodCell(311+i%4*26,102+Math.floor(i/4)*30,21*i,.77));
+    }else if(type==='mineralBone'){
+      title='Почка';subtitle=after?'Кальцитриол ↓':'Кальцитриол';res='Костная ткань';action=after?'Фосфат задерживается • Паратгормон растёт':'Почки регулируют обмен кальция и фосфата';
+      art=kidney(94,129)+rep(after?9:3,i=>dot(125+i%3*15,86+Math.floor(i/3)*17,5,gold))+at(345,124,p('M-24 -34Q-58 -46 -44 -64T0 -64Q25 -83 42 -66T24 -34V35Q62 44 43 65T0 64Q-33 86 -45 64T-24 35Z','#ad8267','#ffe1b4',3)+rep(after?5:12,i=>line(`M-19 ${i*(after?13:6)-36}l38 10`,'#ffdea6',3)))+signal(181,138,271,after?gold:mint);
+    }else if(type==='hyperK'){
+      title='Вне клетки';subtitle='Калий';res='В клетке';action=after?'Перенос в клетки временно снижает калий':'Избыток калия нарушает возбудимость сердца';
+      art=el(344,130,86,74,color('cell'),purple,3)+rep(16,i=>{const inside=i<(after?13:5),n=inside?i:i-5;return dot((inside?303:41)+n%4*27,89+Math.floor(n/4)*27,7,gold,'#fff0c1',1.4)})+(after?signal(155,132,287)+movement(dot(158,132,6,gold),117,0,1.2):line('M177 137h17l8 -18 8 34 8 -66 12 50h10',red,3));
+    }else if(type==='akiPre'){
+      title='Приток крови';subtitle=after?'Перфузия ↓':'Перфузия';res='Фильтрация';action=after?'Снижение перфузии ограничивает фильтрацию':'Клубочек получает достаточный кровоток';
+      art=vessel('M30 116H210Q242 116 279 119',after?14:35,after?10:4)+vessel('M279 162H161',17,4)+g(tuftArt(),'translate(165 4) scale(.82)')+rep(after?1:4,i=>movement(dot(375+i*12,186,4,ice),0,29,i*.5,2));
+    }else if(type==='akiIntrinsic'){
+      title='Эпителий';subtitle='Просвет канальца';res=after?'Слущивание':'Ток жидкости';action=after?'Слущенные клетки затрудняют ток фильтрата':'Щёточная кайма обращена в просвет';
+      art=p('M20 88H460V181H20Z',color('lumen'))+rep(2,row=>rep(11,i=>{let bad=after&&i>5&&i<10;return at(40+i*40,75+row*115+(bad?(row?-1:1)*(16+i%3*10):0),rect(-18,-21,36,42,'#47688b',ice,8,1.5)+dot(0,-6,8,'#253655',purple)+(bad?'':rep(6,j=>line(`M${j*5-13} 22v8`,mint,2))),180*row+(bad?i*18:0))}))+signal(32,132,after?230:447,ice)+(after?wave(rep(14,i=>dot(285+i%6*16,116+i%4*11,5,gold))):'');
+    }else if(type==='plasmaExchange'){
+      title='Кровь';subtitle='Клетки крови';res=after?'Возврат клеток':'Плазма и клетки';action=after?'Удаляется плазма с циркулирующими антителами':'Антитела находятся в плазме';
+      art=vessel('M24 113H451',47,4)+rep(5,i=>bloodCell(60+86*i,116,18))+rep(after?2:5,i=>antibody(89+80*i,99,gold))+(after?line('M204 138V201H290',gold,18)+dash('M204 138V201H290',ink,3)+arrow(295,201,0,ink)+antibody(323,201,gold):'');
+    }
+    return butt(title,111,33,ink)+butt(res,355,33,ink)+art+tx(240,253,subtitle,paint)+stripe(action,ice,296);
+  };
+  const visualKeys={
+    amyloidAA:[[gold,'Сывороточный амилоид A'],[red,'Капилляры']],
+    amyloidAL:[[gold,'Лёгкие цепи и фибриллы'],[purple,'Плазматические клетки']],
+    nephronLoss:[[red,'Капилляры'],[dim,'Склерозированный клубочек']],
+    renalAnemia:[[mint,'Эритропоэтин'],[red,'Эритроциты']],
+    mineralBone:[[gold,'Фосфат'],['#edb68d','Кость']],
+    hyperK:[[gold,'Калий'],[purple,'Клетка']],
+    akiPre:[[red,'Артериолы'],[ice,'Фильтрат']],
+    akiIntrinsic:[[mint,'Щёточная кайма'],[ice,'Фильтрат'],[gold,'Детрит']],
+    plasmaExchange:[[red,'Эритроциты'],[gold,'Антитела и удаляемая плазма']]
+  };
+  Object.entries(visualKeys).forEach(([k,legend])=>panel(k,null,legend,a=>pathArt(k,a)));
+  ['ifLinear','ifGranular','ifPauci'].forEach((key,k)=>{
+    panel(key,['Контур петель','Свечение'],[[mint,'Иммунные отложения'],[dim,'Контуры клубочка']],a=>{
+      const pattern=['Линейное','Гранулярное','Скудное'][k];
+      const rings=rep(8,i=>{let r=i*Math.PI/4;return at(152+56*Math.cos(r),141+56*Math.sin(r),el(0,0,32,22,'#14283a',dim,1.3)+
+        (a?wave(k===0?el(0,0,31,21,'none',mint,5):rep(k===1?10:i===3?2:0,j=>dot(30*Math.cos(.64*j),21*Math.sin(.64*j),2+j%3,mint))):''),45*i)});
+      return dot(152,141,111,'#091625','#45647c',3)+rings+line('M226 112L309 67H442',dim,1.2)+dot(226,112,4,ink)+
+        butt(a?pattern:'Участок петли',369,52,mint)+el(365,151,73,55,dark,dim,2)+
+        (a?wave(k===0?el(365,151,71,53,'none',mint,6):rep(k===1?20:2,i=>dot(365+70*Math.cos(.31*i),151+52*Math.sin(.31*i),3+i%4,mint))):dash('M314 155Q370 128 409 156',red,4))+
+        stripe(a?['Антитела вдоль базальной мембраны','Комплексы образуют отдельные скопления','Выраженное воспаление при скудных депозитах'][k]:'Увеличенный фрагмент капиллярной петли',a?mint:ice,293);
+    });
+  });
+  const drops=(k,a)=>{
+    let leak=a&&k!=='albumin'||!a&&k==='albumin';
+    const high=k==='edemaHeart'||k==='edemaRenal', liverCase=k==='edemaLiver';
+    const left=k==='edemaHeart'?'Вены':k==='edemaRenal'?'Почки':liverCase?'Печень':k==='albumin'?'Инфузия':'Фильтр';
+    const emblem=k==='edemaHeart'?at(66,86,p('M0 33C-74 -9 -27 -50 0 -19C27 -50 74 -9 0 33Z',color('blood'),red,2)+wave(line('M-28 0H-10L-5 -11L4 13L9 0H25',ink,2.4))):
+      liverCase?at(65,91,liver(0,0),0,.62):k==='albumin'?rect(45,53,40,49,'#5d4140',gold)+line('M65 103v17h44',gold,3)+rep(3,i=>albuminArt(54+i*10,74,.64)):kidney(62,84,.75);
+    let header=k==='albumin'?(a?'Введение альбумина':'Дефицит альбумина'):k==='edemaHeart'?'Давление в венах':high?'Задержка натрия':liverCase?'Портальное давление':'Альбумин плазмы';
+    const outcome={edemaHeart:'Венозный застой усиливает выход воды',edemaLiver:'Портальная гипертензия способствует асциту',edemaRenal:'Задержка натрия увеличивает внеклеточный объём',edemaProtein:'Снижается онкотическое давление плазмы',albumin:'Эффект зависит от проницаемости сосудов'}[k];
+    return tx(65,29,left)+emblem+tx(294,29,header+(a&&k!=='albumin'?(high||liverCase?' ↑':' ↓'):''),ink)+
+      p('M129 53H462V136H129Z',color('rose'))+line('M129 53H462M129 136H462',red,4)+
+      rep(4,i=>bloodCell(168+80*i,78+i%2*15,i*23))+
+      rep(leak&&!high?2:8,i=>albuminArt(146+i*42,117,.75))+
+      (high&&leak?rep(4,i=>arrow(165+86*i,147,90,red,1.4)):'')+
+      p('M18 257V'+(leak?178:231)+'Q118 '+(leak?151:208)+' 221 '+(leak?175:228)+'T462 '+(leak?168:228)+'V257Z',color('lumen'),ice,1.2)+
+      rep(leak?7:2,i=>movement(dot(150+i*(leak?48:274),127,4.7,ice),0,82,i*.41,2.7))+
+      (liverCase?'':rep(4,i=>el(69+i*112,222,33,13,'#35566e','#76a2c2')))+tx(240,250,liverCase?'Брюшная полость':'Межклеточная жидкость',ink,'middle',14)+
+      stripe(a?outcome:leak?'Дефицит альбумина способствует отёкам':'Лимфатический отток компенсирует фильтрацию',a?gold:mint,296);
+  };
+  ['edemaRenal','edemaProtein','edemaHeart','edemaLiver','albumin'].forEach(k=>panel(k,null,[[gold,'Альбумин'],[ice,'Вода'],[red,'Капилляр']],a=>drops(k,a)));
+
+  const medicines={
+    amlodipine:['Артериола','Канал кальция','Ca²⁺ поступает в мышечную клетку','Мышца расслабляется • Просвет шире'],
+    steroid:['Иммунная клетка','Ядро','Синтез воспалительных белков','Меняется работа генов • Меньше цитокинов'],
+    finerenone:['Рецептор в клетке','Ядро','Сигнал воспаления и фиброза','Слабее сигнал от рецептора альдостерона'],
+    calcineurin:['Кальциневрин','Ядро Т-лимфоцита','Включается синтез интерлейкина 2','Т-лимфоциты получают меньше сигналов к делению'],
+    mmf:['Синтез гуанина','Лимфоциты','Есть материал для копирования генома','Дефицит гуанина ограничивает деление'],
+    azathioprine:['Пурины','Лимфоциты','Пурины нужны для синтеза нуклеиновых кислот','Тиопурины ограничивают деление клеток'],
+    cyclophosphamide:['Двойная спираль','Копирование','Цепи могут разойтись перед копированием','Сшивки мешают копированию генома'],
+    enoxaparin:['Антитромбин','Нити фибрина','Активный фактор Xa помогает образовать тромбин','Антитромбин активнее подавляет фактор Xa'],
+    factorXa:['Фактор Xa','Нити фибрина','Тромбин превращает фибриноген в фибрин','Прямая блокада Xa • Меньше тромбина'],
+    amoxicillin:['Бактерия','Фрагмент стенки','Между цепями образуются поперечные связи','Новые сшивки не образуются • Стенка слабеет'],
+    clavulanate:['Бета-лактамаза','Амоксициллин','Фермент может разорвать кольцо антибиотика','Ингибирование фермента защищает антибиотик'],
+    daratumumab:['Плазмоцит','Лёгкие цепи','Клон вырабатывает патологический белок','Антитело связывается с мишенью на плазмоците'],
+    bortezomib:['Меченый белок','Протеасома','Протеасома расщепляет белки','Белки накапливаются • Клеточный стресс'],
+    colchicine:['Нейтрофил','Микротрубочки','Микротрубочки участвуют в движении клетки','Нарушение сборки ограничивает миграцию']
+  };
+  Object.entries(medicines).forEach(([key,[left,right,start,end]])=>{
+    const xa=['enoxaparin','factorXa'].includes(key),pur=['mmf','azathioprine'].includes(key);
+    const legend=({amlodipine:'Кальций',steroid:'Цитокины',finerenone:'Альдостерон',calcineurin:'Интерлейкин 2',mmf:'Гуаниновые нуклеотиды',azathioprine:'Пуриновые нуклеотиды',cyclophosphamide:'Участок копирования',enoxaparin:'Фибрин',factorXa:'Фибрин',amoxicillin:'Сшивки стенки',clavulanate:'Бета-лактамное кольцо',daratumumab:'Лёгкие цепи',bortezomib:'Белки',colchicine:'Микротрубочки'})[key];
+    panel(key,null,[[gold,legend],[red,key==='daratumumab'?'Антитело':key==='cyclophosphamide'?'Сшивки':'Подавление процесса']],a=>{
+      let art='',ex='';
+      if(key==='amlodipine'){
+        art=dot(112,142,85,'#753953',red,2)+rep(15,i=>at(112,142,el(0,-62,12,a?8:17,'#e48691'),i*24))+dot(112,142,a?51:31,color('rose'),red,2)+bloodCell(111,144,14)+line('M270 132H453M270 144H453',ice,4)+rect(339,113,39,48,'#256f7e',mint)+rep(4,i=>movement(dot(357,66,5,gold),0,a?44:143,i*.8,3.2))+(a?stopMark(358,133):arrow(357,214,90,gold));
+        ex=a?'Снижение сосудистого сопротивления':'Тонус мышечной стенки';
+      }else if(['steroid','finerenone','calcineurin'].includes(key)){
+        art=cellArt(111,139,79)+at(317,138,el(0,0,66,75,color('cell'),purple,2)+helix(0,-42))+
+          (key==='finerenone'?receptor(134,100,mint)+dot(134,91,6,gold):key==='calcineurin'?rect(125,103,34,32,'#0b4054',mint):receptor(133,103,mint))+
+          signal(191,137,247,a?red:mint)+rep(a?1:6,i=>movement(dot(377,104+i*12,5,gold),77,0,i*.53,3.2));
+        if(a)art+=key==='steroid'?wave(dot(288,133,10,mint))+stopMark(380,140):stopMark(144,111);
+        ex=key==='steroid'?'Изменение транскрипции':key==='finerenone'?'Минералокортикоидный рецептор':'Сигнал к синтезу интерлейкина 2';
+      }else if(pur){
+        art=rep(9,i=>at(52+i%3*44,100+Math.floor(i/3)*40,p('M-12 0l6 -11h12l6 11 -6 11h-12Z',a&&i>1?'#54546c':gold,ink,1)))+signal(174,142,265)+(a?stopMark(211,142):'')+(a?cellArt(365,141,55):cellArt(317,126,42)+cellArt(402,163,42));
+        ex=key==='mmf'?'Образование гуаниновых нуклеотидов':'Обмен пуриновых оснований';
+      }else if(key==='cyclophosphamide'){
+        art=at(110,77,helix(0,0,a),0,1.5)+signal(167,142,266)+(a?stopMark(232,142):'')+(a?helix(359,99,true):helix(330,99)+helix(396,99))+dash('M87 201V78',gold,3,5);
+        ex=a?'Поперечные связи между цепями':'Удвоение генетического материала';
+      }else if(xa){
+        art=(key==='enoxaparin'?dot(64,142,32,'#155253',mint,2)+tx(64,148,'АТ',mint):'')+dot(139,142,38,'#4c4278',purple,2)+tx(139,148,'Xa')+signal(184,142,260)+rep(a?2:10,i=>line(`M${274+i*16} 84L${420-i*15} 202M275 ${87+i*12}l152 6`,gold,2.4))+(a?stopMark(key==='enoxaparin'?101:150,111):'');
+        ex=key==='enoxaparin'?'АТ — антитромбин':'Xa — активированный фактор X';
+      }else if(key==='amoxicillin'){
+        art=at(110,142,rect(-69,-41,138,82,'#2c6878',mint,40,5)+line('M-51 -4q24 36 45 4t50 3',purple,4)+rep(16,i=>line(`M${i*8-60} 34l2 9`,mint,1.6)),-28)+
+        rep(4,i=>line(`M262 ${84+i*37}H439`,ice,5)+rep(9,j=>dot(267+j*21,84+i*37,6,mint)))+rep(3,i=>rep(a?1:4,j=>line(`M${288+j*42} ${90+i*37}v25`,gold,4)))+(a?stopMark(354,141):wave(line('M327 124v30',ink,3)));
+        ex='Пептидогликан бактериальной стенки';
+      }else if(key==='clavulanate'){
+        art=at(107,141,p('M58 -18A60 60 0 1 0 58 18L25 18V-18Z','#345674',ice,3))+(a?stopMark(148,140):signal(196,140,263))+at(354,141,line('M-19 -19V19H19V-19'+(a?'Z':''),gold,7)+line('M19 -19L47 -26L60 0L45 26L19 19',mint,5));
+        ex=a?'Кольцо сохранено':'Раскрытое кольцо';
+      }else if(key==='daratumumab'){
+        art=cellArt(117,143,68)+rep(8,i=>at(117,143,receptor(0,-79,mint)+(a?wave(at(0,-93,antibody(0,0,red),180,.8)):''),45*i))+rep(a?2:11,i=>movement(line(`M258 ${80+i*11}l14 -6 7 11 13 -4`,gold,3.4),131,0,i*.6,4));
+        ex='Мембранная мишень CD38';
+      }else if(key==='bortezomib'){
+        art=rep(a?12:4,i=>at(53+i%4*46,98+Math.floor(i/4)*44,line('M-12 1q8 -29 14 2t15 -4',gold,4)))+rep(5,i=>el(346,96+i*21,52,16,'#4c537d',purple,2))+(a?stopMark(344,99):rep(5,i=>movement(dot(337+i*5,201,4,gold),0,33,i*.4,2)))+signal(229,115,277);
+        ex=a?'Нарушение распада белков':'Расщепление на короткие фрагменты';
+      }else{
+        art=dot(112,141,66,'#756aa6',purple,2)+rep(3,i=>dot(82+i*28,130+i%2*22,19,'#382650',purple))+rep(4,i=>rep(a?4:10,j=>dot(260+j*18,110+i*18,8,j%2?gold:'#e9905c',ink,.65)))+(a?stopMark(333,138):signal(247,195,438));
+        ex=a?'Сборка микротрубочек замедляется':'Сборка из субъединиц тубулина';
+      }
+      return tx(117,34,left)+tx(358,34,right)+art+tx(240,253,ex,ice)+stripe(a?end:start,a?mint:gold,296);
+    });
+  });
+
+
   return output;
 }
 
@@ -688,6 +843,12 @@ function atlas(){
     element.className='rx-mechanism';
     element.innerHTML=`<div class="rx-mechanism-head"><h5></h5><div class="rx-mechanism-actions"><button type="button" class="rx-enlarge" aria-label="Увеличить рисунок">Увеличить</button><button type="button" class="rx-play" aria-label="Пауза анимации">Пауза</button></div></div><div class="rx-scenes" aria-label="Темы рисунков"></div><div class="rx-stage-buttons" aria-label="Стадия механизма"><button type="button" data-stage="0">До действия</button><button type="button" data-stage="1">После действия</button></div><div class="rx-diagram" role="img"></div><div class="rx-legend"></div><p class="rx-caption"></p><p class="rx-mechanism-source"><a target="_blank" rel="noopener noreferrer"></a></p>`;
     const heading=element.querySelector('h5'), play=element.querySelector('.rx-play'), diagram=element.querySelector('.rx-diagram'), caption=element.querySelector('.rx-caption'), legend=element.querySelector('.rx-legend'), source=element.querySelector('.rx-mechanism-source a'), tabs=element.querySelector('.rx-scenes'), stages=[...element.querySelectorAll('[data-stage]')];
+    let rate=1;
+    const speed=document.createElement('button');
+    speed.type='button';speed.className='np-speed';speed.textContent='½×';speed.setAttribute('aria-label','Замедлить анимацию вдвое');speed.setAttribute('aria-pressed','false');
+    play.before(speed);
+    function applySpeed(){for(const a of diagram.getAnimations({subtree:true}))if(a.animationName)a.playbackRate=rate}
+    speed.onclick=()=>{rate=rate===1?.5:1;speed.setAttribute('aria-pressed',String(rate!==1));applySpeed()};
     const sync = () => {
       const active=playing&&onScreen&&!document.hidden;
       element.dataset.playing=String(active);
@@ -699,7 +860,7 @@ function atlas(){
       const nextPhase=elapsed<switchAt?0:1;
       if(nextPhase===currentPhase) return;
       currentPhase=nextPhase;
-      element.dataset.phase=String(nextPhase);
+      element.dataset.phase=String(nextPhase);if(rate!==1)applySpeed();
       const current=mechanisms[keys[index]];
       if(current.atlas){
         caption.replaceChildren(...[current.before,current.after].map((s,i)=>{
@@ -727,7 +888,7 @@ function atlas(){
       [...tabs.children].forEach((tab,i)=>tab.setAttribute('aria-pressed',String(i===index)));
       currentPhase=-1;show();sync();
     };
-    const controller={element, setVisible(value){onScreen=value;sync();}, tick(now){if(last) elapsed=(elapsed+Math.min(now-last,100))%period;last=now;show();}, sync, preference(){playing=!reducedMotion.matches;last=0;if(!playing){elapsed=switchAt;show();}sync();}};
+    const controller={element, setVisible(value){onScreen=value;sync();}, tick(now){if(last) elapsed=(elapsed+Math.min(now-last,100)*rate)%period;last=now;show();}, sync, preference(){playing=!reducedMotion.matches;last=0;if(!playing){elapsed=switchAt;show();}sync();}};
     if(keys.length>1){
       keys.forEach((key,i)=>{const button=document.createElement('button');button.type='button';button.textContent=mechanisms[key].title.split(' — ')[0];button.addEventListener('click',()=>{index=i;elapsed=playing?0:switchAt;last=0;render();});tabs.append(button);});
     }else tabs.hidden=true;
@@ -770,19 +931,7 @@ function atlas(){
   window.addEventListener('hashchange',focusIllustration);
 
 function gallery(){
-  const pages=[
-    ['renalStructure','Путь мочи','13','Строение и функция'],
-    ['akiPost','Обструкция','13'],
-    ['proteinuria','Белок в моче','11','Клубочек и осадок'],
-    ['crescent','Полулуние','10'],
-    ['hematuria','Гематурия','11'],
-    ['casts','Цилиндры','11'],
-    ['arb','Лозартан','9','Механизмы лечения'],
-    ['sglt','Глифлозины','9'],
-    ['loop','Фуросемид','acute-glomerulonephritis'],
-    ['thiazide','Тиазидные диуретики','chronic-glomerulonephritis'],
-    ['dialysis','Гемодиализ','9']
-  ];
+  const pages=[["renalStructure", "Путь мочи", "13", "Почка и фильтрация"], ["akiPre", "Кровоснабжение", "13"], ["akiIntrinsic", "Повреждение канальца", "13"], ["akiPost", "Обструкция", "13"], ["nephronLoss", "Потеря нефронов", "8"], ["dialysis", "Гемодиализ", "9"], ["proteinuria", "Белок в моче", "11", "Клубочек и осадок"], ["crescent", "Полулуние", "10"], ["hematuria", "Гематурия", "11"], ["casts", "Цилиндры", "11"], ["ifLinear", "Линейное свечение", "10"], ["ifGranular", "Гранулярное свечение", "10"], ["ifPauci", "Скудное свечение", "10"], ["amyloidAA", "Воспалительный", "7", "Амилоидоз"], ["amyloidAL", "Лёгкие цепи", "7"], ["colchicine", "Колхицин", "7"], ["daratumumab", "Даратумумаб", "7"], ["bortezomib", "Бортезомиб", "7"], ["edemaRenal", "Задержка натрия", "12", "Причины отёков"], ["edemaProtein", "Потеря белка", "12"], ["edemaHeart", "Венозный застой", "12"], ["edemaLiver", "Цирроз печени", "12"], ["albumin", "Альбумин", "nephrotic-syndrome"], ["renalAnemia", "Анемия", "9", "Осложнения"], ["mineralBone", "Минеральный обмен", "9"], ["hyperK", "Гиперкалиемия", "9"], ["enoxaparin", "Эноксапарин", "nephrotic-syndrome"], ["factorXa", "Ингибиторы фактора Xa", "nephrotic-syndrome"], ["arb", "Лозартан", "9", "Давление и диурез"], ["sglt", "Глифлозины", "9"], ["loop", "Фуросемид", "nephrotic-syndrome"], ["thiazide", "Тиазидные диуретики", "chronic-glomerulonephritis"], ["finerenone", "Финеренон", "9"], ["amlodipine", "Амлодипин", "9"], ["steroid", "Глюкокортикоиды", "7", "Иммунитет и инфекция"], ["calcineurin", "Кальциневрин", "nephrotic-syndrome"], ["cyclophosphamide", "Циклофосфамид", "7"], ["mmf", "Микофенолата мофетил", "nephrotic-syndrome"], ["azathioprine", "Азатиоприн", "nephrotic-syndrome"], ["plasmaExchange", "Плазмообмен", "10"], ["amoxicillin", "Амоксициллин", "acute-glomerulonephritis"], ["clavulanate", "Клавуланат", "acute-glomerulonephritis"]];
   const $=s=>document.querySelector(s),buttons=[],menu=$('#atlas select'),rail=$('.rail'),view=$('#viewer'),vers=[...document.querySelectorAll('.compare button')];
   let page=0,mode=1;
   pages.forEach(([key,name,num,section],i)=>{
@@ -792,17 +941,34 @@ function gallery(){
     btn.onclick=()=>go(i);buttons.push(btn);rail.append(btn);
     menu.add(new Option(`${i+1} · ${name}`,i));
   });
+  const filter=document.querySelector('#np-find');
+  const fit=()=>{
+    const match=buttons.filter((b,i)=>{
+      const [k,n]=pages[i];
+      b.hidden=menu.options[i].hidden=!(n+' '+mechanisms[k].title).toLowerCase().replaceAll('ё','е').includes(filter.value.trim().toLowerCase().replaceAll('ё','е'));
+      return !b.hidden;
+    });
+    rail.querySelectorAll('b').forEach(h=>{let b=h.nextElementSibling;while(b&&b.hidden)b=b.nextElementSibling;h.hidden=!b||b.tagName==='B'});
+    document.querySelector('#np-count').textContent=filter.value?'Найдено схем — '+match.length:'';
+    menu.disabled=!match.length;
+    return match;
+  };
+  filter.oninput=()=>{const found=fit();if(found.length&&buttons[page].hidden)found[0].click()};
+  filter.onkeydown=e=>{if(e.key==='Enter'){const [b]=fit();if(b)b.click()}};
   const go=i=>{location.hash=pages[(i+pages.length)%pages.length][0]};
   const show=()=>{
     page=Math.max(0,pages.findIndex(row=>row[0]===location.hash.slice(1)));
     const [key,name,id]=pages[page];
-    const num=id==='acute-glomerulonephritis'?'1–4.2':id==='chronic-glomerulonephritis'?'3–4.4':id;
+    const num=id==='acute-glomerulonephritis'?'1–4.2':id==='chronic-glomerulonephritis'?'3–4.4':id==='nephrotic-syndrome'?'5–4.6':id;
     menu.value=String(page);
     buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===page)));
     vers.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)));
     $('#counter').textContent=`${page+1} / ${pages.length}`;
     $('#lesson').textContent=`К теме 4.${num} ↗`;
     $('#lesson').href=(/^\d+$/.test(id)?'question-4-'+id:id)+'.html#az-'+key;
+    if(buttons[page].hidden){filter.value='';fit()}
+    const btn=buttons[page],shift=btn.getBoundingClientRect().top-rail.getBoundingClientRect().top;
+    if(shift<0||shift+btn.offsetHeight>rail.clientHeight)rail.scrollTop+=shift-rail.clientHeight/2;
     view.selectScene(mode?key:'old_'+key);
   };
   mount(view,['renalStructure']);
