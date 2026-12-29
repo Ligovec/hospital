@@ -7,3 +7,42 @@
 .atlas-controls .atlas-speed { min-width: 3.8rem }
 .atlas-controls button:hover { border-color: var(--accent) }
 @media print { .atlas-controls { display: none } }
+
+.hematology-deck:not(.original) .atlas-ready > svg {display:none!important}
+.hematology-deck.original .atlas-ready > svg {display:block}
+.hematology-deck.original :is(.atlas-canvas,.atlas-controls){display:none}
+.hematology-deck .view-mode[aria-pressed=true]{color:var(--accent);background:var(--accent-soft)}
+.hematology-deck .atlas-ready {background:#0b1528;border-radius:12px}
+.hematology-deck .atlas-controls {margin-block:.45rem}
+.hematology-deck .hm-stage {overflow-wrap:anywhere;white-space:normal}
+.hematology-deck .hm-tab {overflow-wrap:anywhere;min-width:0}
+.hematology-deck .rx-mechanism-actions {flex-wrap:wrap}
+.hematology-deck .hm-control button{min-height:38px}
+.hematology-deck .atlas-ready canvas {max-width:100%}
+.hm-dialog .atlas-ready canvas {max-width:none}
+@media(max-width:480px){
+ .hematology-deck .rx-mechanism-actions {margin-inline:0;width:100%;gap:.25rem}
+ .hematology-deck .rx-mechanism-actions button {flex:1 1 auto;padding:.4rem;font-size:.81rem}
+ .hematology-deck .rx-mechanism-head h4 {flex-basis:100%}
+ .hematology-deck .atlas-controls {gap:.4rem}
+ .hematology-deck .atlas-controls button {font-size:.8rem}
+ .hematology-deck .hm-stage {font-size:.82rem}
+}
+@media print{
+ .hematology-deck .atlas-ready canvas {display:none}
+ .hematology-deck:not(.original) .atlas-ready > svg {display:block!important}
+}
+
+.hm-reason {margin:1.55rem 0 1.3rem;padding-top:.9rem;border-top:1px solid var(--line)}
+.hm-reason h4 {color:var(--accent);font-size:1.12rem;margin:.25rem 0 .6rem;line-height:1.38}
+.hm-reason p.small {font-size:.85rem;color:var(--muted);line-height:1.55}
+
+.hematology-deck .hm-control {flex-wrap:wrap}
+.hematology-deck .rx-scenes > button.hm-tab,
+.hematology-deck .rx-stage-buttons > button.hm-stage {
+ flex:1 1 max-content; min-width:0; max-width:100%; text-wrap:balance; white-space:normal;
+}
+.hematology-deck .hm-control > button:is(.hm-tab,.hm-stage){min-height:44px}
+@media(min-width:55rem){
+ .hematology-deck .rx-scenes > button.hm-tab {flex-grow:0}
+}

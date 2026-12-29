@@ -40,6 +40,7 @@
       } else if (from) link(nav, '← К вопросу 3.' + from.slice(2), '#' + from);
       if (page.id !== 'review') link(nav, 'Перед экзаменом', '#review');
       if (page.id !== 'sources') link(nav, 'Источники и сокращения', '#sources');
+      link(nav, 'Атлас схем', 'atlas.html#all-plates');
       link(nav, 'Содержание главы', '#content');
     }
     for (const a of outline.querySelectorAll('a')) {

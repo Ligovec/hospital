@@ -347,6 +347,45 @@ body { background: linear-gradient(180deg,var(--accent-soft),var(--bg) 26rem) }
 .atlas-controls button:hover { border-color: var(--accent) }
 @media print { .atlas-controls { display: none } }
 
+.hematology-deck:not(.original) .atlas-ready > svg {display:none!important}
+.hematology-deck.original .atlas-ready > svg {display:block}
+.hematology-deck.original :is(.atlas-canvas,.atlas-controls){display:none}
+.hematology-deck .view-mode[aria-pressed=true]{color:var(--accent);background:var(--accent-soft)}
+.hematology-deck .atlas-ready {background:#0b1528;border-radius:12px}
+.hematology-deck .atlas-controls {margin-block:.45rem}
+.hematology-deck .hm-stage {overflow-wrap:anywhere;white-space:normal}
+.hematology-deck .hm-tab {overflow-wrap:anywhere;min-width:0}
+.hematology-deck .rx-mechanism-actions {flex-wrap:wrap}
+.hematology-deck .hm-control button{min-height:38px}
+.hematology-deck .atlas-ready canvas {max-width:100%}
+.hm-dialog .atlas-ready canvas {max-width:none}
+@media(max-width:480px){
+ .hematology-deck .rx-mechanism-actions {margin-inline:0;width:100%;gap:.25rem}
+ .hematology-deck .rx-mechanism-actions button {flex:1 1 auto;padding:.4rem;font-size:.81rem}
+ .hematology-deck .rx-mechanism-head h4 {flex-basis:100%}
+ .hematology-deck .atlas-controls {gap:.4rem}
+ .hematology-deck .atlas-controls button {font-size:.8rem}
+ .hematology-deck .hm-stage {font-size:.82rem}
+}
+@media print{
+ .hematology-deck .atlas-ready canvas {display:none}
+ .hematology-deck:not(.original) .atlas-ready > svg {display:block!important}
+}
+
+.hm-reason {margin:1.55rem 0 1.3rem;padding-top:.9rem;border-top:1px solid var(--line)}
+.hm-reason h4 {color:var(--accent);font-size:1.12rem;margin:.25rem 0 .6rem;line-height:1.38}
+.hm-reason p.small {font-size:.85rem;color:var(--muted);line-height:1.55}
+
+.hematology-deck .hm-control {flex-wrap:wrap}
+.hematology-deck .rx-scenes > button.hm-tab,
+.hematology-deck .rx-stage-buttons > button.hm-stage {
+ flex:1 1 max-content; min-width:0; max-width:100%; text-wrap:balance; white-space:normal;
+}
+.hematology-deck .hm-control > button:is(.hm-tab,.hm-stage){min-height:44px}
+@media(min-width:55rem){
+ .hematology-deck .rx-scenes > button.hm-tab {flex-grow:0}
+}
+
 
 body { margin: 0 }
 main#content { width: min(940px, 100%); margin: 0 auto; padding: clamp(12px, 3vw, 32px); }
@@ -370,11 +409,11 @@ h1 { font-size: clamp(1.65rem, 3.6vw, 2.45rem); margin: .25em 0; letter-spacing:
   .hematology-top {gap:4px}
   .hematology-top button {font-size:.75rem;padding:5px}
 }
-</style>
+.plate-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.45rem;margin-top:.7rem}.plate-list a{background:var(--paper);border:1px solid var(--line);border-radius:.5rem;padding:.65rem;text-decoration:none;font-size:.92rem}.plate-list a:hover{text-decoration:underline}#all-plates{margin-block:1.2rem}#all-plates summary{color:var(--accent);cursor:pointer} </style>
 </head><body>
 <main id="content">
 <header class="hematology-top"><h1>Гематология в движении</h1><button id="hematology-theme" type="button">Тема</button></header>
-<nav class="hero-menu" aria-label="Перейти к схеме"><a href="#hm-spherocyte">Селезёночный фильтр</a><a href="#hm-platelet-plug">Гемостаз</a><a href="#hm-white-cells">Лейкоциты</a><a href="#hm-myeloma-cast">Миелома</a><a href="#hm-dic-stages">Стадии ДВС</a><a href="#hm-cell-shape">Эритроциты</a></nav>
+<nav class="hero-menu" aria-label="Перейти к схеме"><a href="#hm-spherocyte">Селезёночный фильтр</a><a href="#hm-platelet-plug">Гемостаз</a><a href="#hm-white-cells">Лейкоциты</a><a href="#hm-myeloma-cast">Миелома</a><a href="#hm-dic-stages">Стадии ДВС</a><a href="#hm-cell-shape">Эритроциты</a></nav><section id="all-plates"><a class="section-back" href="index.html#section-3">← Вопросы гематологии</a><h2>Все 88 схем</h2><p>Выберите тему, чтобы открыть рисунок в тексте ответа. Кнопка «Схема» показывает исходную иллюстрацию. Размеры клеток, полосы хромосом и скорость процессов показаны условно.</p><details><summary>Норма и гемостаз · 16</summary><nav class="plate-list"><a href="hematology-basics.html#hm-scene-blood-components">Цельная кровь и её слои</a><a href="hematology-basics.html#hm-scene-cell-shape">Форма эритроцита и молодая клетка</a><a href="hematology-basics.html#hm-scene-white-cells">Пять типов лейкоцитов в мазке</a><a href="hematology-basics.html#hm-scene-platelet-production">Как мегакариоцит даёт начало тромбоцитам</a><a href="hematology-basics.html#hm-scene-fetal-sites">Как меняются места кроветворения до рождения</a><a href="hematology-basics.html#hm-scene-adult-marrow">Где расположен активный костный мозг у взрослого</a><a href="hematology-basics.html#hm-scene-marrow-niche">Красный костный мозг и его синусоиды</a><a href="hematology-basics.html#hm-scene-lymphoid-organs">Где лимфоциты созревают и встречают антиген</a><a href="hematology-basics.html#hm-scene-lineage-map">Стволовая клетка и направления дифференцировки</a><a href="hematology-basics.html#hm-scene-erythroid-stages">Созревание эритроидной клетки</a><a href="hematology-basics.html#hm-scene-epo-loop">Почка регулирует эритропоэз через эритропоэтин</a><a href="hematology-basics.html#hm-scene-platelet-plug">Как формируется и укрепляется тромбоцитарная пробка</a><a href="hematology-basics.html#hm-scene-cell-coagulation">Три фазы клеточной модели коагуляции</a><a href="hematology-basics.html#hm-scene-tube-tests">Как устроены скрининговые тесты коагуляции</a><a href="hematology-basics.html#hm-scene-local-brakes">Как эндотелий и антикоагулянты ограничивают сгусток</a><a href="hematology-basics.html#hm-scene-clot-removal">Фибринолиз: плазмин и продукты распада фибрина</a></nav></details><details><summary>Анемии · 42</summary><nav class="plate-list"><a href="hematology.html#hm-scene-hero">От костного мозга к крови</a><a href="hematology.html#hm-scene-balance">3.1 · Три пути к снижению гемоглобина</a><a href="hematology.html#hm-scene-bloodLoss">3.1 · Почему при острой кровопотере гемоглобин меняется не сразу</a><a href="hematology.html#hm-scene-indices">3.1 · Что видно по размеру эритроцитов</a><a href="hematology.html#hm-scene-iron">3.1 · Абсолютный дефицит железа и воспаление</a><a href="hematology.html#hm-scene-b12Route">3.2 · Путь витамина B12 от желудка до крови</a><a href="hematology.html#hm-scene-folateLoss">3.2 · Почему падает доступность фолатов</a><a href="hematology.html#hm-b12-path">3.2 · Как дефицит витамина B12 меняет кроветворение</a><a href="hematology.html#hm-scene-megaloblast">3.2 · От витаминного дефицита к мегалобласту</a><a href="hematology.html#hm-scene-b12Nerve">3.2 · Витамин B12 и поражение проводящих путей</a><a href="hematology.html#hm-scene-macrocytosis">3.3 · Мазок и ответ костного мозга при макроцитозе</a><a href="hematology.html#hm-scene-cyanocobalamin">3.3 · Цианокобаламин: восстановление реакций, зависящих от B12</a><a href="hematology.html#hm-scene-folicAcid">3.3 · Фолиевая кислота: восстановление синтеза тимидилата</a><a href="hematology.html#hm-scene-outside">3.4 · Внесосудистый гемолиз в селезёнке и печени</a><a href="hematology.html#hm-scene-inside">3.4 · Внутрисосудистый гемолиз и свободный гемоглобин</a><a href="hematology.html#hm-scene-warm">3.5 · Тепловая форма: антитело, сфероцит и макрофаг</a><a href="hematology.html#hm-scene-cold">3.5 · Холодовая форма: агглютинация и комплемент</a><a href="hematology.html#hm-scene-donath">3.5 · Пароксизмальная холодовая гемоглобинурия</a><a href="hematology.html#hm-scene-dat">3.5 · Прямая проба Кумбса: от покрытия клетки к агглютинации</a><a href="hematology.html#hm-scene-steroid">3.5 · Преднизолон и метилпреднизолон: ослабление иммунного гемолиза</a><a href="hematology.html#hm-scene-rituximab">3.5 · Ритуксимаб: мишень на B-лимфоците</a><a href="hematology.html#hm-scene-bendamustine">3.5 · Бендамустин: повреждение ДНК клеток клона</a><a href="hematology.html#hm-crisis-difference">3.6 · Почему при двух кризах ретикулоциты ведут себя по-разному</a><a href="hematology.html#hm-scene-transfusion">3.6 · Трансфузионная поддержка при гемолитическом кризе</a><a href="hematology.html#hm-scene-exchange">3.6 · Плазмаферез: временное уменьшение циркулирующих антител</a><a href="hematology.html#hm-scene-ivig">3.6 · Внутривенный иммуноглобулин: модуляция иммунного удаления</a><a href="hematology.html#hm-scene-spherocyte">3.7 · Наследственный сфероцитоз: мембрана и селезёночный фильтр</a><a href="hematology.html#hm-scene-bilirubin">3.7 · Как хронический гемолиз ведёт к пигментным камням</a><a href="hematology.html#hm-scene-b19">3.7 · Почему парвовирус B19 вызывает апластический криз</a><a href="hematology.html#hm-scene-ema">3.7 · Связывание эозин-5-малеимида при сфероцитозе</a><a href="hematology.html#hm-scene-splenectomy">3.7 · Спленэктомия: меньше удаления сфероцитов</a><a href="hematology.html#hm-scene-microangiopathy">3.8 · Шистоциты при механической фрагментации</a><a href="hematology.html#hm-scene-pnh">3.8 · Пароксизмальная ночная гемоглобинурия: уязвимость к комплементу</a><a href="hematology.html#hm-scene-g6pd">3.8 · Окислительный гемолиз при дефиците фермента</a><a href="hematology.html#hm-scene-marrow">3.9 · Аплазия: от повреждения стволовой клетки к панцитопении</a><a href="hematology.html#hm-scene-aplasiaCauses">3.9 · Причины приобретённой аплазии</a><a href="hematology.html#hm-scene-atg">3.9 · Лошадиный антитимоцитарный иммуноглобулин</a><a href="hematology.html#hm-scene-cyclosporine">3.9 · Циклоспорин: блок сигнала кальциневрина</a><a href="hematology.html#hm-scene-eltrombopag">3.9 · Элтромбопаг: стимуляция рецептора тромбопоэтина</a><a href="hematology.html#hm-marrow-loss">3.9 · Аплазия костного мозга и три цитопении</a><a href="hematology.html#hm-scene-compareMarrow">3.10 · Что показывает клеточность костного мозга</a><a href="hematology.html#hm-scene-transplant">3.10 · Аллогенная трансплантация и восстановление кроветворения</a></nav></details><details><summary>Гематология и нарушения гемостаза · 30</summary><nav class="plate-list"><a href="hematology-clinical.html#hm-scene-clone">3.11 · От нормальной линии к опухолевому клону</a><a href="hematology-clinical.html#hm-scene-acute-leukemia-chromosomes">3.12 · Острый миелоидный лейкоз: три хромосомные перестройки</a><a href="hematology-clinical.html#hm-scene-acute">3.12 · Почему бластная инфильтрация вызывает цитопении</a><a href="hematology-clinical.html#hm-scene-acute-therapy">3.13 · Этапы терапии и измеримая остаточная болезнь</a><a href="hematology-clinical.html#hm-scene-atra">3.13 · Третиноин при промиелоцитарном лейкозе</a><a href="hematology-clinical.html#hm-scene-bcr-abl1-chromosomes">3.14 · BCR::ABL1: образование филадельфийской хромосомы</a><a href="hematology-clinical.html#hm-scene-cml-kinase">3.14 · ХМЛ: постоянный сигнал киназы и её блокада</a><a href="hematology-clinical.html#hm-scene-cml-differential">3.15 · Лейкоцитоз: реакция или клон</a><a href="hematology-clinical.html#hm-scene-cll-path">3.16 · ХЛЛ: выживание зрелых B-лимфоцитов</a><a href="hematology-clinical.html#hm-cll-lysis">3.16 · Синдром лизиса опухоли: от разрушения клетки к лабораторным изменениям</a><a href="hematology-clinical.html#hm-scene-cll-diff">3.17 · Клональные B-клетки: кровь и ткань</a><a href="hematology-clinical.html#hm-scene-jak2-chromosome">3.18 · JAK2: от короткого плеча хромосомы 9 до V617F</a><a href="hematology-clinical.html#hm-scene-pv-marrow">3.18 · Истинная полицитемия: автономная пролиферация</a><a href="hematology-clinical.html#hm-scene-erythrocytosis">3.19 · Почему эритроцитоз бывает первичным и вторичным</a><a href="hematology-clinical.html#hm-myeloma-cast">3.20 · Как лёгкие цепи повреждают почечные канальцы</a><a href="hematology-clinical.html#hm-scene-myeloma-organ">3.20 · Миелома: от плазматического клона к повреждению органа</a><a href="hematology-clinical.html#hm-scene-myeloma-therapy">3.21 · Миелома: разные мишени терапии</a><a href="hematology-clinical.html#hm-scene-bleeding">3.22 · Где нарушен гемостаз и как выглядит кровотечение</a><a href="hematology-clinical.html#hm-scene-iga-vascular">3.23 · IgA-васкулит: кожа и почки</a><a href="hematology-clinical.html#hm-scene-itp-mechanism">3.24 · Иммунная тромбоцитопения: удаление и недопродукция</a><a href="hematology-clinical.html#hm-scene-hemophilia-x-chromosome">3.25 · Длинное плечо X-хромосомы: F8 и F9</a><a href="hematology-clinical.html#hm-scene-hemophilia">3.25 · Гемофилия: дефект теназы</a><a href="hematology-clinical.html#hm-scene-emicizumab">3.25 · Эмицизумаб имитирует кофакторную функцию VIIIa</a><a href="hematology-clinical.html#hm-scene-hht">3.26 · Рандю–Ослер: телеангиэктазии и сосудистый шунт</a><a href="hematology-clinical.html#hm-scene-purpura-diff">3.27 · Пурпура: структура сосудистой стенки и число тромбоцитов</a><a href="hematology-clinical.html#hm-scene-nodes">3.28 · Лимфаденопатия: местный ответ и системная картина</a><a href="hematology-clinical.html#hm-scene-spleen-route">3.29 · Спленомегалия: застой, инфильтрация и разрушение клеток</a><a href="hematology-clinical.html#hm-scene-dic-triggers">3.30 · Что запускает свёртывание при ДВС</a><a href="hematology-clinical.html#hm-scene-dic-mechanism">3.30 · Как образуются микротромбы и расходуются факторы</a><a href="hematology-clinical.html#hm-scene-dic-stages">3.30 · Стадии ДВС по Лычёву</a></nav></details></section>
 <div class="hematology-deck rx-mechanism" id="hm-spherocyte" aria-labelledby="hm-spherocyte-heading">
 <div class="rx-mechanism-head"><h4 id="hm-spherocyte-heading">Наследственный сфероцитоз: мембрана и селезёночный фильтр</h4><div class="rx-mechanism-actions hm-control"><button type="button" class="compare" aria-pressed="false">Сравнить</button><button type="button" class="rx-enlarge">Увеличить</button><button type="button" class="rx-play">Пауза</button></div></div>
 <figure class="hm-scene" id="hm-scene-spherocyte"><div class="rx-stage-buttons hm-control" role="group" aria-label="Фазы схемы"><button type="button" class="hm-stage" aria-controls="hm-plot-spherocyte">Деформируемая клетка</button><button type="button" class="hm-stage" aria-controls="hm-plot-spherocyte">Сфероцит</button></div><div class="rx-diagram" id="hm-plot-spherocyte" role="img" aria-label="Наследственный сфероцитоз: мембрана и селезёночный фильтр"><svg viewBox="0 0 600 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g class="hm-frame"><text x="300" fill="#bac8db" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="24">Межэндотелиальная щель селезёнки</tspan></text><rect x="16" y="38" width="274" height="150" rx="12" fill="#392b45" stroke="#7f547e"/><rect x="308" y="38" width="275" height="150" rx="12" fill="#582c43" stroke="#8e4866"/><path d="M299 42V96M299 121V183" fill="none" stroke="#f3a5bf" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><text x="131" fill="#f3a5bf" font-size="16" text-anchor="middle" font-weight="630"><tspan x="131" y="171">Селезёночный тяж</tspan></text><text x="452" fill="#ff879d" font-size="16" text-anchor="middle" font-weight="630"><tspan x="452" y="171">Венозный синус</tspan></text><path d="M182 136L422 136 M413.936 132.004L422 136L413.936 139.996" fill="none" stroke="#89e4ba" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(142 108) rotate(0) scale(1)"><g class="hm-filter-cell hm-filter-pass"><ellipse cx="0" cy="0" rx="30" ry="18" fill="#ab4461" stroke="#ff879d" stroke-width="3"/><ellipse cx="0" cy="-1" rx="14.399999999999999" ry="8.280000000000001" fill="#782f49" stroke="none" stroke-width="1.5"/><path d="M-22 -3Q0 -20 22 -3" fill="none" stroke="#e38a9c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></g><text x="300" fill="#89e4ba" font-size="17" text-anchor="middle" font-weight="630"><tspan x="300" y="209">Эритроцит деформируется и проходит в синус</tspan></text></g><g class="hm-frame" style="display:none"><text x="300" fill="#bac8db" font-size="16" text-anchor="middle" font-weight="630"><tspan x="300" y="24">Межэндотелиальная щель селезёнки</tspan></text><rect x="16" y="38" width="274" height="150" rx="12" fill="#392b45" stroke="#7f547e"/><rect x="308" y="38" width="275" height="150" rx="12" fill="#582c43" stroke="#8e4866"/><path d="M299 42V96M299 121V183" fill="none" stroke="#f3a5bf" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><text x="131" fill="#f3a5bf" font-size="16" text-anchor="middle" font-weight="630"><tspan x="131" y="171">Селезёночный тяж</tspan></text><text x="452" fill="#ff879d" font-size="16" text-anchor="middle" font-weight="630"><tspan x="452" y="171">Венозный синус</tspan></text><path d="M182 136L264 136 M255.936 132.004L264 136L255.936 139.996" fill="none" stroke="#ffd487" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(242 108) rotate(0) scale(1)"><g class="hm-filter-cell hm-filter-mac"><path d="M-31 -5Q-42 -24 -20 -19Q-20 -36 -2 -32Q7 -42 18 -25Q33 -32 36 -11Q52 -10 39 5Q42 22 23 25Q13 42 -3 29Q-23 40 -25 20Q-44 20 -31 -5Z" fill="#423c65" stroke="#c9aff9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-17 2Q-22 -15 -10 -17Q4 -21 10 -12Q-4 -1 11 8Q0 24 -14 14Z" fill="#6d588d" stroke="#c9aff9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="-7" r="7" fill="#253950" stroke="#c9aff9" stroke-width="1.5"/><circle cx="16" cy="16" r="5" fill="#253950" stroke="#c9aff9" stroke-width="1.5"/></g></g><g transform="translate(142 108) rotate(0) scale(1)"><g class="hm-filter-cell hm-filter-stop"><circle cx="0" cy="0" r="24" fill="#bf4d69" stroke="#ff879d" stroke-width="3"/><ellipse cx="-7" cy="-10" rx="9" ry="5" fill="#d76b81" stroke="none" stroke-width="1.5"/></g></g><text x="213" fill="#c9aff9" font-size="15" text-anchor="middle" font-weight="630"><tspan x="213" y="67">Задержка и захват</tspan></text><text x="300" fill="#ffd487" font-size="17" text-anchor="middle" font-weight="630"><tspan x="300" y="209">Сфероцит остаётся в тяже и удаляется макрофагом</tspan></text></g></svg></div><figcaption><p class="rx-caption hm-caption">У двояковогнутого эритроцита есть запас площади мембраны. Он вытягивается, проходит через межэндотелиальную щель и восстанавливает форму в венозном синусе.</p><p class="rx-caption hm-caption" hidden>При дефектах спектрина, анкирина, белка полосы 3 или белка 4.2 эритроцит теряет часть мембраны. Сфероцит хуже деформируется, задерживается перед щелью и удаляется макрофагом селезёнки.</p><p class="rx-mechanism-source"><a href="hematology.html#hs">Российские рекомендации 954_1</a> · <a href="hematology.html#manual">Сараева, 2015</a></p><a class="lesson" href="hematology.html#hm-spherocyte">В учебную тему ↗</a></figcaption></figure>
@@ -1266,7 +1305,777 @@ h1 { font-size: clamp(1.65rem, 3.6vw, 2.45rem); margin: .25em 0; letter-spacing:
     curve('M576 364 q10 -13 20 0 t20 0 t20 0 t20 0',null,ice,4);
   }
 
+  // Shared microscope optics. Only the current plate uses an animation clock.
+  const teal='#64efe0', violet='#dec2ff', mint='#b5fca9';
+  const loop=t=>t-Math.floor(t), wave=t=>Math.sin(t*tau);
+  function bead(x,y,r,color=gold){granule(x,y,r,'#fffbea',color);oval(x,y,r,r,null,color,1)}
+  function tracer(t,x,y,u,v,col=gold,n=4,r=5,bend=0){
+    for(let i=0;i<n;i++){
+      const a=loop(t+i/n);
+      fade(Math.min(a,1-a)*10,()=>bead(mix(x,u,a),mix(y,v,a)+bend*Math.sin(a*Math.PI),r,col));
+    }
+  }
+  function arrow(x,y,u,v,col=ice){
+    line(x,y,u,v,col,2.4);
+    local(u,v,Math.atan2(v-y,u-x),1,1,()=>curve('M-16 -7 L2 0 L-16 7 L-11 0Z',col));
+  }
+  function label(s,x,y,col=white,max=335,size=27){
+    ctx.save();ctx.font='600 '+size+'px system-ui,sans-serif';
+    const f=Math.min(size,size*max/ctx.measureText(s).width);
+    word(s,x,y,col,f);ctx.restore();
+  }
+  function caption(left,right,summary){
+    margins();
+    label(left,194,36,ice,356,28);label(right,606,36,gold,356,28);
+    line(400,23,400,49,'#98b2ca88',2);
+    label(summary,400,401,white,744,28);
+  }
+  function cell(type,x,y,r,angle=0){
+    if(typeof type==='number'){
+      local(x,y,angle,r/136,r/136,()=>ctx.drawImage(leukocyte(type),-160,-160,320,320));return;
+    }
+    if(type==='red'||type==='sphere')return red(x,y,r,angle,type==='red'?.82:1,type==='sphere');
+    if(type==='platelet')return platelet(x,y,r,angle,false);
+    const spr=texture('type:'+type,264,264,()=>{
+      ctx.translate(132,132);
+      const fat=type==='fat', ret=type==='ret', eryth=type==='ery', blast=type==='blast';
+      const colors=fat?['#fffae4','#fad78e','#af7544']:ret||eryth?['#fff2e5','#fc949f','#a84a76']:blast?['#fff8ff','#d0b1fd','#705fa6']:['#e1fffa','#7ed7de','#376d97'];
+      paint(outline(100,type==='mac'?18:3,11),radial(-35,-42,158,...colors),'#d0edff',2);
+      scatter(17,330,0,0,94,['#fceaff44','#4b387529'],2.5);
+      if(fat)nucleus(70,40,9,23,.5);
+      else if(ret){
+        for(let i=0;i<6;i++)local(0,0,i*1.04,1,1,()=>curve('M-24 13 Q-48 38 -18 50 T21 46 L5 31',null,'#64477a',4));
+      }else if(type==='mega'){
+        for(let i=0;i<6;i++)nucleus(36*Math.cos(i),34*Math.sin(i),33,27,i,4+i);
+        scatter(13,130,0,0,92,['#a465b477','#ffffff5e'],4);
+      }else if(type==='mac'){
+        nucleus(-28,-11,47,37,-.75);nucleus(-40,23,31,34);
+        for(let i=0;i<15;i++)granule(56*Math.cos(i*2),69*Math.sin(i*2),5+i%6,'#cbfff8','#478999');
+      }else if(type==='plasma'){
+        nucleus(-40,8,47,48);oval(23,0,21,32,'#d7fafd99');
+        for(let i=0;i<6;i++)curve('M18 '+(-84+i*5)+' Q'+(146-i*10)+' -3 25 '+(83-i*5),null,'#31598dba',3);
+      }else{
+        const radius=eryth?40:blast?81:69;
+        nucleus(-4,-2,radius,radius*.98,.2);
+        if(blast||type==='stem')for(let j of [-1,1])granule(j*30,j*18,11,'#edd3ff','#9566cf');
+        if(type==='promo')scatter(85,170,0,0,94,['#702064','#93377b'],5);
+      }
+      curve('M-80 -43 Q-42 -114 40 -85',null,'#ffffffaa',3);
+    });
+    local(x,y,angle,r/100,r/100,()=>ctx.drawImage(spr,-132,-132,264,264));
+  }
+  function antibody(x,y,a=0,k=1,c=gold){
+    local(x,y,a,k,k,()=>{
+      for(const [color,w] of [['#132138',10],[c,7],['#fff8db',1.8]]){
+        curve('M-15 -17 L0 0 L15 -17 M0 0 V23',null,color,w);
+      }
+      for(const side of [-1,1])line(12*side,-4,22*side,-16,c,4);
+    });
+  }
+  function coat(t,x,y,r,n,col=gold){
+    for(let i=0;i<n;i++){
+      const a=tau*i/n,d=r+18+14*(1-ease(t,0,.4))*(i%2);
+      antibody(x+d*Math.cos(a),y+d*Math.sin(a),a-Math.PI/2,.83,col);
+    }
+  }
+  function burst(t,x,y,r,col=rose){
+    const rng=random(129);
+    for(let i=0;i<36;i++){
+      const a=rng()*tau,d=r*(.4+rng()*.56)*t;
+      fade(1-ease(t,.78,1),()=>bead(x+Math.cos(a)*d,y+Math.sin(a)*d,2+rng()*5,col));
+    }
+  }
+  function flowing(t,n=9,speed=1,kind='red',lo=135,hi=285,start=35,end=765){
+    const rng=random(723);
+    for(let i=0;i<n;i++){
+      const a=loop(i/n+speed*t),y=mix(lo,hi,(i%3+.28+rng()*.4)/3);
+      fade(Math.min(a,1-a)*14,()=>cell(kind,mix(start,end,a),y+5*wave(a),kind==='platelet'?11:21+rng()*5,.55*wave(a+i*.11)));
+    }
+  }
+  function vessel(t,n=7,gap=false){vessels(gap,gap);plasma(t,120,294);flowing(t,n)}
+  function conduit(d,t,w=48){
+    for(const [c,k] of [['#70c6cb',1],['#265973',.91],['#17324a',.67]])curve(d,null,c,w*k);
+    ctx.save();ctx.setLineDash([6,24]);ctx.lineDashOffset=-t*180;curve(d,null,'#ff8387',w*.27);ctx.restore();
+  }
+  function organ(type,x,y,r){
+    const paths={
+      kidney:'M38 -89 C-38 -134 -95 -38 -81 33 C-68 108 22 119 48 73 C68 33 11 43 23 0 C36 -39 92 -44 38 -89Z',
+      spleen:'M-64 -70 C-15 -113 83 -98 83 -36 C83 16 24 12 13 61 C-1 116 -75 94 -83 33 Q-99 -23 -64 -70Z',
+      liver:'M-104 33 Q-109 -65 -12 -68 L106 -53 Q86 18 2 28 Q-28 37 -78 68 Q-104 76 -104 33Z',
+      stomach:'M-50 -98 L-14 -98 Q-15 -41 10 -53 C99 -99 117 45 30 63 C-29 77 -46 30 -70 79 L-105 70 Q-92 22 -41 27 C10 35 -47 -3 -50 -98Z',
+      node:'M-84 -12 C-62 -105 93 -111 91 -8 C89 39 39 17 14 55 C-16 102 -100 74 -84 -12Z',
+      bone:'M-72 -55 C-115 -60 -105 -98 -80 -99 C-55 -119 -28 -85 -38 -63 Q-32 -4 28 57 C66 40 95 78 71 94 C61 116 21 117 10 82 Q-32 31 -72 -55Z'
+    };
+    const blue=type==='node',bone=type==='bone';
+    local(x,y,0,r/100,r/100,()=>{
+      const p=new Path2D(paths[type]);
+      paint(p,radial(-52,-54,173,...(blue?['#9bf6e2','#3b989e','#164453']:bone?['#fff8da','#e1b987','#814f40']:['#ffbeb4','#bd4d65','#5d1f4a'])),blue?ice:bone?gold:rose,3);
+      ctx.save();ctx.clip(p);
+      scatter(56,460,0,0,112,['#fff4d625','#41194044'],2);
+      if(bone)curve('M-68 -72 Q-45 0 42 79',null,'#b64450',20);
+      else if(type==='stomach')for(let j=0;j<5;j++)curve('M'+(15+j*11)+' -32 Q'+(62+j*8)+' 16 -9 '+(24+j*6),null,'#8e365d',4);
+      else if(blue)for(let j=0;j<10;j++)oval(63*Math.cos(j*.63),51*Math.sin(j*.63)-6,14,13,'#13386766','#89e4d9',2);
+      else for(let j=0;j<9;j++){
+        const a=j*.69;curve('M15 7 Q-14 -3 '+(72*Math.cos(a))+' '+(77*Math.sin(a)),null,'#ffd9bc75',2);
+      }
+      ctx.restore();
+    });
+  }
+  function marrowBed(t,x,mode,r=122){
+    const fat=mode==='empty',rng=random(70);
+    oval(x,213,r,r,radial(x,203,r,'#754560','#592d4c','#2d263c'),'#ce8981',5);
+    for(let i=0;i<6;i++){
+      const a=i*tau/6;
+      cell('fat',x+Math.cos(a)*r*.69,213+Math.sin(a)*r*.69,r*(fat?.29:.16),a);
+    }
+    if(fat)cell('fat',x+4,209,r*.34);
+    for(let i=0;i<(fat?5:mode==='sparse'?9:30);i++){
+      const a=i*2.4,d=r*.78*Math.sqrt((i+.3)/(fat?5:mode==='sparse'?9:30));
+      let type=mode==='blasts'?'blast':mode==='mega'?'ery':mode==='cll'?3:mode==='poly'?['red','ery','red',0,'platelet'][i%5]:['ery',0,'stem','red','platelet'][i%5];
+      cell(type,x+d*Math.cos(a)+2*wave(t+i*.12),213+d*Math.sin(a),r*(mode==='mega'?.22:fat?.11:.14+rng()*.04),a);
+    }
+  }
+  function pile(t,x,k,n=8,r=35){
+    for(let i=n-1;i>=0;i--){
+      const a=i*2.4,d=Math.sqrt(i)*r*1.13;
+      cell(Array.isArray(k)?k[i%k.length]:k,x+d*Math.cos(a)+3*wave(t+i*.18),218+d*Math.sin(a),r,i);
+    }
+  }
+  function tube(x,t,levels,clot=0){
+    local(x,210,0,1,1,()=>{
+      curve('M-63 -117 V78 A63 52 0 0 0 63 78 V-117Z','#9ad9ef20','#c9edff',3);
+      ctx.save();ctx.clip(new Path2D('M-54 -74 V77 A54 44 0 0 0 54 77 V-74 Z'));
+      ctx.fillStyle=linear(-55,0,55,0,'#935428','#ffdf89','#cf8643');ctx.fillRect(-60,-74,120,210);
+      ctx.fillStyle=linear(-53,0,53,0,'#781b42','#ea5562','#841537');ctx.fillRect(-60,levels,120,210);
+      if(levels>-74)line(-56,levels,56,levels,'#fff3d4',6);
+      if(levels===-74)for(let i=0;i<18;i++)red(-36+i%3*36,-58+Math.floor(i/3)*31+4*wave(t+i*.12),14,i);
+      if(clot)mesh(0,22,82,123,clot);
+      ctx.restore();
+      oval(0,-117,64,10,'#b0e1ff44','#bfedff',3);line(-44,-95,-44,74,'#ffffff66',6);
+    });
+  }
+  function mapFlow(t,a,b,c,stop=-1){
+    const p=[138,400,662];
+    for(let i=0;i<2;i++){
+      const x=p[i]+88,u=p[i+1]-88;
+      arrow(x,213,u,213,stop===i?rose:teal);
+      if(stop===i)line(u-7,185,u-7,241,rose,6);
+      tracer(t,x,213,u-10,213,stop===i?rose:gold,3,5);
+    }
+    [a,b,c].forEach(([k,name],i)=>{
+      const x=p[i];
+      if(k in {kidney:1,liver:1,stomach:1,node:1,spleen:1,bone:1})organ(k,x,210,70);
+      else if(k==='marrow')marrowBed(t,x,'normal',76);
+      else if(k==='net')mesh(x,208,88,87,.66+.26*wave(t));
+      else if(k==='dna')helix(t,x,210,false);
+      else if(k[0]===':')molecule(x,210,k.slice(1),i===stop?rose:teal,54,t);
+      else cell(k,x,210+4*wave(t+i*.3),64);
+      label(name,x,332,white,245,24);
+    });
+  }
+  function molecule(x,y,name,c,r,t){
+    for(let j=0;j<6;j++){
+      const a=j*tau/6+.08*wave(t);
+      granule(x+.72*r*Math.cos(a),y+.69*r*Math.sin(a),r*.42,c,'#274263');
+    }
+    oval(x,y,r*.92,r*.92,radial(x-r*.35,y-r*.5,r*1.5,'#405579','#101e3b'),c,2);
+    label(name,x,y,c,r*1.78,27);
+  }
+  function helix(t,x,y,block){
+    for(let i=-6;i<=6;i++){
+      const j=i*11,u=wave(t+i/12)*32;
+      line(x+j,y-u,x+j,y+u,block&&Math.abs(i)===3?rose:'#9cc9df',block&&Math.abs(i)===3?10:4);
+      bead(x+j,y-u,6,teal);bead(x+j,y+u,6,gold);
+    }
+  }
+  const newPlates={};
+  function plate(id,titles,draw){
+    newPlates[id]=[(t,p)=>{
+      field(41);
+      draw(t,p);
+      caption(...titles[p].split('|'));
+    },5.5,titles.map(()=>.62)];
+  }
+  function pathPlate(id,frames){
+    plate(id,frames.map(f=>f[0]),(t,p)=>mapFlow(t,...frames[p].slice(1)));
+  }
+
+  plate('blood-components',['Цельная кровь|Перемешанные клетки|Эритроциты, лейкоциты и тромбоциты в плазме','Разделение по плотности|Слои в пробирке|Лейкоциты и тромбоциты образуют тонкий слой'],(t,p)=>{
+    if(!p){vessel(t,11);cell(0,395+55*wave(t),219,60);flowing(t,8,1,'platelet')}
+    else {tube(229,t,28);for(const [y,s,c] of [[169,'Плазма',gold],[238,'Светлый слой',ice],[289,'Эритроциты',rose]]){
+      line(284,y,411,y,c,2);bead(295+100*loop(t),y,5,c);label(s,560,y,c,285);
+    }}
+  });
+  function megakaryocyte(t,release){
+    for(let i=0;i<5;i++)tissueCell(447,93+i*65,81,39,1.58,i);
+    plasma(t,85,337,29,483,775);
+    cell('mega',212,215,119,.04*wave(t));
+    for(let i=0;i<3;i++){
+      const y=159+i*55,tip=(release?528:392)+13*wave(t+i*.28);
+      const d='M295 '+y+' Q385 '+(y+i*19-17)+' '+tip+' '+(y+6*wave(t));
+      curve(d,null,'#6555ab',16);curve(d,null,'#c7bbea',9);
+      platelet(tip,y+6*wave(t),15,i,false);
+    }
+    if(release)flowing(t,10,1,'platelet',114,312,553,775);
+    else tracer(t,70,95,146,153,gold,4,8);
+  }
+  plate('platelet-production',['Мегакариоцит|Синусоид|Выросты цитоплазмы вытягиваются к сосуду','Отростки клетки|Тромбоциты|Фрагменты цитоплазмы отделяются в кровоток'],(t,p)=>megakaryocyte(t,p));
+  plate('fetal-sites',['Желточный мешок|Ранний зародыш|Первые клетки крови образуют кровяные островки','Заселение печени|Печень плода|Здесь расширяется популяция предшественников','Печень плода|Костный мозг|Участки кроветворения меняются постепенно'],(t,p)=>{
+    if(p===0){
+      oval(197,218,122,116,radial(172,175,155,'#d7a665','#875038','#58394c'),gold,4);
+      for(let j=0;j<20;j++)cell('ery',197+87*Math.cos(j*.314),218+83*Math.sin(j*.314),12+2*wave(t+j/20));
+      curve('M545 109 C433 197 484 356 618 312 Q560 283 589 211 C673 194 654 70 545 109Z',linear(485,135,617,326,'#ffb098','#b14a6e'),'#ffdfae',3);
+      curve('M546 147 C493 202 526 278 546 282',null,ice,9);tracer(t,520,184,539,269,rose,4,7,-14);label('Область аорты',602,353,ice,344,23);
+    }else{
+      if(p===1)pile(t,182,'stem',7,32);else organ('liver',183,208,120);
+      if(p===1)organ('liver',607,214,124);else marrowBed(t,610,'normal');
+      arrow(316,211,466,211);tracer(t,319,211,465,211,teal,4,9,-30);
+    }
+  });
+  plate('adult-marrow',['Позвоночник и рёбра|Тазовые кости|Красный мозг сохраняется в плоских костях и позвонках','Проксимальный отдел|Диафиз|В диафизе у взрослого преобладает жировая ткань'],(t,p)=>{
+    if(!p){
+      for(let i=0;i<10;i++){
+        const y=94+24*i;
+        oval(190,y,29,12,'#e1ba95',gold,2);oval(190,y,17,7,'#c34256');
+        if(i<8)for(const d of [-1,1])local(190,y,0,d,1,()=>{curve('M21 0 Q133 -32 123 7 Q114 35 45 43',null,'#f2cd9e',10);curve('M21 0 Q133 -32 123 7 Q114 35 45 43',null,'#ba5557',4)});
+      }
+      for(const d of [-1,1])local(585,194,0,d,1,()=>{
+        curve('M0 39 C48 31 16 -89 126 -89 Q184 -54 115 10 Q79 35 98 82 Q48 166 4 111 L0 82 Q54 120 62 70 Q37 42 0 64Z','#c55a68','#eec39b',12);
+        scatter(51,120,88,-35,41,['#ffbd95aa','#91374daa'],2);tracer(t,84,-34,71,22,rose);
+      });
+    }else{
+      curve('M257 152 Q465 177 675 161 Q738 219 675 272 Q426 238 257 271 C115 398 42 247 80 202 C41 104 193 48 257 152Z','#deaf83','#ffe7ca',7);
+      curve('M224 176 L662 187 L662 239 L224 244Z','#a26a43');for(let i=0;i<16;i++)cell('fat',293+(i%8)*51,192+43*(i%2),21);
+      marrowBed(t,173,'normal',88);
+    }
+  });
+  for(const key of ['hero','marrow-niche'])plate(key,['Костный мозг|Сосудистая стенка|Предшественники созревают в окружении стромы','Эритроидный островок|Синусоид|Молодые безъядерные клетки выходят в кровь'],(t,p)=>{
+    for(let j=0;j<4;j++)tissueCell(424,93+j*76+(j>=2?28:0),82,41,1.56,14+j);
+    cell('mac',190,212,69);for(let i=0;i<9;i++)cell(i%3?'ery':'stem',190+101*Math.cos(i*tau/9),212+100*Math.sin(i*tau/9),28+3*wave(t+i/9));
+    if(p){cell('ret',319+385*t,220,25,0);flowing(t,5,1,'red',109,322,478,763)}
+    else {tracer(t,240,187,309,134,teal);cell('ery',343,209,29);cell('ret',355,281,24);plasma(t,113,308,34,467,759)}
+  });
+  plate('lymphoid-organs',['Костный мозг|Тимус|Созревание B- и T-лимфоцитов','Лимфатический узел|Селезёнка|Антигены поступают с лимфой или кровью'],(t,p)=>{
+    if(p){organ('node',196,208,122);organ('spleen',599,211,117);tracer(t,42,156,147,198,teal,5,7);flowing(t,4,1,'red',135,294,635,759)}
+    else {marrowBed(t,196,'normal',110);for(let j of [-1,1]){oval(596+j*44,208,56,110,radial(590+j*42,190,113,'#f2c5bd','#a6537e'),rose,2,j*.17);for(let i=0;i<7;i++)cell(3,595+j*(42+i%2*18),125+i*26,13,i)}}
+    for(let i=0;i<2;i++){let x=200+i*400;cell(3,x+12*wave(t),274,40);label(p?['Лимфа','Кровь'][i]:['B-клетки','T-клетки'][i],x,346,ice)}
+  });
+  plate('lineage-map',['Стволовая клетка|Две основные ветви|Самообновление сохраняет пул стволовых клеток','Миелоидная ветвь|Разные потомки|Эритроциты, гранулоциты, моноциты и тромбоциты','Лимфоидная ветвь|Лимфоциты|B-клетки, T-клетки и естественные киллеры'],(t,p)=>{
+    cell('stem',123,219,65);arrow(202,219,316,219);tracer(t,209,219,303,219);
+    cell(p===2?3:'stem',387,219,55);const types=[['ery',3],['red',0,4,'platelet'],[3,3,3]][p];
+    types.forEach((type,i)=>{
+      const y=217+(i-(types.length-1)/2)*(p===1?73:110);
+      arrow(453,218,580,y);tracer(t,453,218,580,y,teal,3,5);cell(type,625,y,32);
+      label([['Миелоидная','Лимфоидная'],['Эритроцит','Нейтрофил','Моноцит','Тромбоцит'],['B','T','Киллер']][p][i],723,y,white,120,22);
+    });
+  });
+  plate('erythroid-stages',['Эритробласт|Созревание|Клетка накапливает гемоглобин, хроматин уплотняется','Вытеснение ядра|Ретикулоцит|Ядро с ободком цитоплазмы отделяется','Ретикулоцит|Эритроцит|Остатки клеточных структур постепенно исчезают'],(t,p)=>{
+    if(p===0){cell('stem',178,210,113);cell('ery',615,210,89);helix(t,397,210,false)}
+    if(p===1){
+      const a=ease(t,0,.98);
+      cell("ret",298+100*a,217,110,.12*wave(t));
+      oval(277-112*a,216,49,47,'#eb899b');nucleus(277-112*a,216,39,39);
+      cell('mac',78,216,50);cell('ret',647,216,73);arrow(522,216,555,216);
+    }
+    if(p===2){cell('ret',185,218,100,.1*wave(t));arrow(327,218,469,218);tracer(t,340,218,462,218);red(607,218,94,.14*wave(t))}
+  });
+  for(const key of ['epo-loop','erythrocytosis'])plate(key,key==='epo-loop'?['Гипоксия|Эритропоэтин|Почка усиливает секрецию эритропоэтина','Почка|Костный мозг|Сигнал поддерживает эритроидных предшественников','Доставка кислорода ↑|Эритропоэтин ↓|Восстановление оксигенации ослабляет стимул']:['Автономный клон|Эритропоэтин ↓|Клон продолжает расти при слабом стимуле','Гипоксия|Эритропоэтин ↑|Костный мозг отвечает на внешний сигнал'],(t,p)=>{
+    const primary=key==='erythrocytosis'&&!p, low=primary||p===2;
+    organ('kidney',152,216,119);marrowBed(t,622,primary?'poly':'normal',106);
+    arrow(248,176,488,176);tracer(t,247,176,490,176,gold,low?1:7,8,-14);label('Эритропоэтин',370,121,gold,231,24);
+    flowing(t,low?7:2,-1,'red',244,309,244,506);
+    if(primary)label('Клон',614,345,rose);
+  });
+  plate('tube-tests',['Тканевой фактор|Фактор VII','Контактный активатор|Факторы XII, XI, IX, VIII','Добавленный тромбин|Фибриноген → фибрин'].map(x=>x+'|Регистрируют время до образования сгустка'),(t,p)=>{
+    tube(562,t,125,ease(t,.35,.85));molecule(219,192,['ТФ','Контакт','IIa'][p],teal,65,t);tracer(t,302,194,541,109,gold,4,7,-53);
+    oval(675,234,52,52,'#17213b',ice,3);line(675,234,675+37*Math.sin(t*tau),234-37*Math.cos(t*tau),gold,5);
+    label(['Тканевой фактор','Активация контактом','Тромбин'][p],220,304,ice);
+  });
+  pathPlate('local-brakes',[
+    ['Связывание Xa|Блок комплекса|Ингибитор ограничивает запуск свёртывания',[':Xa','Фактор Xa'],[':TFPI','Ингибитор'],[':VIIa','Тканевой фактор + VIIa'],1],
+    ['Антитромбин|Связанный фермент|Антитромбин нейтрализует тромбин и Xa',[':IIa','Тромбин'],[':АТ','Антитромбин'],[':IIa','Нет активности'],1],
+    ['Протеин C|Протеин S|Инактивация кофакторов Va и VIIIa',[':IIa','Тромбин на стенке'],[':C + S','Активный C и S'],[':Va','Расщепление Va'],1]
+  ]);
+  plate('clot-removal',['Сшитый фибрин|Устойчивый сгусток|Сеть удерживает клетки в зоне повреждения','Плазминоген|Плазмин|На фибрине образуется активный фермент','Распад волокон|Фрагменты фибрина|Среди продуктов распада появляются D-димеры'],(t,p)=>{
+    vessel(t,3);const a=p===2?ease(t,.1,.9):0;
+    fade(1-a*.92,()=>mesh(378,218,242,127,1));
+    for(let i=0;i<7;i++)platelet(206+51*i,200+40*Math.sin(i),14,i,true);
+    if(p)for(let i=0;i<7;i++)bead(178+i*55,212+54*wave(t+i*.1),11,teal);
+    if(p===2)for(let i=0;i<7;i++)local(390+t*295,140+i*24,i+t*4,1,1,()=>{line(-9,0,9,0,gold,6);bead(-10,0,6);bead(10,0,6)});
+  });
+  for(const id of ['hemophilia','emicizumab','cell-coagulation'])plate(id,{
+    'cell-coagulation':['Инициация|Первые порции тромбина|Тканевой фактор и VIIa запускают активацию X','Амплификация|Активация тромбоцитов|Тромбин активирует тромбоциты и кофакторы','Распространение|Фибрин|Комплексы на мембране усиливают образование тромбина'],
+    hemophilia:['Комплекс IXa и VIIIa|Активация X|Образуется достаточно тромбина и фибрина','Недостаточность теназы|Мало тромбина|Сгусток хуже укрепляется фибрином'],
+    emicizumab:['Фактор VIIIa|Сближение IXa и X|Кофактор усиливает активацию фактора X','Эмицизумаб|Связывание IXa и X|Два разных участка антитела связывают два фактора']
+  }[id],(t,p)=>{
+    const init=id==='cell-coagulation'&&!p,weak=id==='hemophilia'&&p,ab=id==='emicizumab'&&p;
+    const amp=id==='cell-coagulation'&&p===1;
+    for(let i=0;i<32;i++){
+      const x=52+i*14,y=292+9*Math.cos(i*.21);
+      line(x,y,x+2,y+26,'#7fa4d1',6);bead(x,y,6,teal);bead(x+1,y+26,6,violet);
+    }
+    label(init?'Клетка с тканевым фактором':'Поверхность тромбоцита',272,349,ice,445,23);
+    molecule(158,225,init?'VIIa':amp?'IIa':'IXa',teal,44,t);
+    molecule(385,221,amp?'V':'X',gold,41,t);
+    if(ab)antibody(271,151,Math.PI,3.8,rose);
+    else fade(weak?.18:1,()=>molecule(270,212,init?'ТФ':amp?'VIII':'VIIIa',violet,51,t));
+    if(weak)line(233,175,302,250,rose,7);
+    arrow(449,212,555,212);tracer(t,451,212,558,212,gold,weak?1:5);
+    if(amp)platelet(650,213,78,t*.65,true);
+    else if(id==='hemophilia'||(id==='cell-coagulation'&&p===2)){mesh(656,219,127,140,(weak?.19:.85)+.13*wave(t));platelet(650,210,21,t,true)}
+    else molecule(656,210,'Xa',teal,61,t);
+  });
+
+  plate('balance',['Потеря крови|Выход из сосуда|Теряются и плазма, и эритроциты','Мало предшественников|Мало новых клеток|Снижено образование эритроцитов','Разрушение клеток|Компенсация|Срок жизни эритроцита сокращён'],(t,p)=>{
+    if(!p){
+      vessel(t,6,true);for(let i=0;i<3;i++){let u=loop(t+i/3);fade(1-ease(u,.77,1),()=>red(384+43*i,216+166*u,24,u))}return;
+    }
+    marrowBed(t,175,p===1?'sparse':'normal');
+    flowing(t,p===1?2:8,1,'red',120,297,330,681);
+    if(p===2){cell('mac',699,210,69);burst(t,643,219,76)}
+    else arrow(335,322,718,322,ice);
+  });
+  plate('bloodLoss',['До кровопотери|Сразу после потери','Исходная проба|После притока жидкости'].map((s,i)=>s+'|'+(i?'После разведения доля эритроцитов снижается':'В равных пробах доля клеток ещё сходна')),(t,p)=>{
+    tube(162,t,19);tube(630,t,p?62:19);
+    if(p){tracer(t,394,89,394,178,teal,4,8);label('Жидкость',394,226,ice,240)}
+    else {red(398,153+130*t,32,t);tracer(t,367,110,367,320,rose,6,6);tracer(t,430,110,430,320,gold,5,7)}
+    label('Равные объёмы проб',400,344,ice,415,22);
+  });
+  plate('indices',['Обычный размер|Микроциты|Уменьшенный диаметр и широкое просветление','Обычный размер|Макроовалоциты|Крупные овальные клетки в мазке'],(t,p)=>{
+    for(let i=0;i<2;i++)for(let j=0;j<6;j++){
+      const x=89+i*397+(j%3)*110,y=147+Math.floor(j/3)*130;
+      red(x,y,i?(p?60:34):48,.6*wave(t+j/6),i&&p?.71:.95);
+      if(i&&!p)oval(x,y,21,19,'#ffded3a6');
+    }
+    line(396,91,396,339,'#8dcad966',2);line(42,336,742,336,'#cbf0fc66',1);
+  });
+  plate('iron',['Истощённое депо|Мало железа в плазме|Потери превышают поступление','Ферропортин закрыт|Мало доступного железа|Гепсидин препятствует выходу железа из макрофага'],(t,p)=>{
+    cell('mac',210,214,119);for(let i=0;i<(p?24:3);i++)bead(232+48*Math.cos(i*2.39)*Math.sqrt(i/24),222+73*Math.sin(i*2.39)*Math.sqrt(i/24),6,gold);
+    for(let j of [-1,1])line(309,216+j*15,360,216+j*15,teal,13);
+    if(p){molecule(377,213,'',rose,21,t);tracer(t,362,97,375,183,rose,3,7)}
+    else tracer(t,362,217,538,217,gold,1,7);
+    flowProtein(t,557,235);red(666,210,67,.16*wave(t));label('Макрофаг',215,359,ice,260,23);label('Эритроцит',654,335,rose);
+  });
+  function flowProtein(t,x,y){for(let j=0;j<3;j++)protein(x+12*wave(t+j/3),y-70+j*61,t+j)}
+  function intestinal(t,step,b12){
+    if(b12)organ('stomach',136,201,97);else for(let j=0;j<(step===1?2:5);j++)bead(100+27*j,204+10*wave(t+j/4),11,teal);
+    for(let i=0;i<5;i++){
+      const x=316+i*41,h=step===2?48:138+13*Math.cos(i);
+      curve('M'+x+' 286 v-'+h+' q16 -42 32 0 V286Z',linear(x,120,x+28,230,'#f9b9a2','#9d526f'),'#ffcbba',2);
+      nucleus(x+15,260,8,16);
+      for(let j=0;j<6;j++)line(x+4+j*5,286-h-11,x+4+j*5,286-h-27,rose,2);
+    }
+    line(313,288,518,288,teal,8);cell('ery',672,213,74);
+    const limited=step===1||step===2;
+    tracer(t,172,111,404,103,gold,step===1?1:6,7,-11);
+    if(!limited)tracer(t,405,105,407,281,gold,4,7);
+    tracer(t,505,289,635,264,gold,limited?1:5,6);
+    label(b12?'Желудок':'Пища',131,337,ice,213,24);label(b12?'Подвздошная кишка':'Тонкая кишка',404,337,white,261,23);label('Эритробласт',668,337,rose,230,24);
+  }
+  plate('b12Route',['Внутренний фактор|Всасывание B12|Рецепторы кишки захватывают комплекс','Атрофия слизистой|Дефицит фактора|Образуется мало комплексов с витамином','Поражение кишки|Захват нарушен|Внутренний фактор есть, но B12 усваивается хуже'],(t,p)=>intestinal(t,p,true));
+  plate('folateLoss',['Мало фолатов в пище|Недостаток субстрата|Запасы постепенно истощаются','Поражение ворсинок|Мальабсорбция|Уменьшается всасывание фолатов','Высокая потребность|Ускоренный расход|Делящимся клеткам требуется больше фолатов'],(t,p)=>{
+    intestinal(t,[1,2,0][p],false);
+    if(p===2)for(let j of [-1,1])cell('ery',688,203+j*86,25);
+  });
+  plate('b12-path',['Кобаламин|Всасывание|Внутренний фактор обеспечивает захват витамина','Фолатный цикл|Деление нарушено|Дефицит тимидилата замедляет удвоение ДНК','Костный мозг|Периферическая кровь|Предшественники гибнут, выход ретикулоцитов мал'],(t,p)=>{
+    if(!p)intestinal(t,0,true);
+    if(p===1)mapFlow(t,[':B12','Дефицит'],['dna','Синтез ДНК ↓'],['ery','Мегалобласт'],0);
+    if(p===2){marrowBed(t,185,'mega');burst(t,258,210,120);pile(t,590,'red',4,50)}
+  });
+  plate('megaloblast',['Удвоение ДНК|Деление|Созревание ядра и цитоплазмы согласовано','Синтез ДНК замедлен|Мегалобласт|Ядро отстаёт в созревании от цитоплазмы','Гибель в костном мозге|Мало ретикулоцитов|Эритропоэз становится неэффективным'],(t,p)=>{
+    cell('ery',168,213,91);helix(t,379,214,p>0);
+    if(!p)for(let j of [-1,1])cell('ery',618,213+j*(44+29*ease(t,.1,.84)),57);
+    else {fade(p===2?1-ease(t,.25,.72):1,()=>{cell('ery',613,214,124);nucleus(613,215,73,71)});if(p===2)burst(t,610,213,142)}
+  });
+  plate('b12Nerve',['Кобаламин|Миелиновая оболочка|По миелинизированному волокну проходит импульс','Дефицит B12|Повреждение миелина|Нарушение проводимости может проявляться парестезиями'],(t,p)=>{
+    line(64,213,737,213,'#d58c59',33);
+    for(let i=0;i<7;i++){
+      const x=102+98*i;
+      if(p&&(i===3||i===4)){for(let j=0;j<4;j++)oval(x+j*8,210+(j%2?54:-54)+j*6,17,9,'#94bfdd',ice,2,j);continue}
+      for(let j=0;j<7;j++){
+        oval(x-31+j*10,213,15,51+4*Math.sin(j/2),linear(0,160,0,265,'#fffada','#9fe8ea','#366e96','#193953'),ice,1.4);
+      }
+    }
+    const x=61+(p?345:675)*t;oval(x,212,68,70,radial(x,212,67,'#fff785df','#ffef8200'));bead(x,212,9);
+    label(p?'Участок демиелинизации':'Перехваты Ранвье',423,325,ice);
+  });
+  plate('macrocytosis',['Макроовалоциты|Ядро с 6 долями|Мегалобластное созревание','Зрелые эритроциты|Ретикулоциты|Молодые клетки увеличивают средний объём'],(t,p)=>{
+    pile(t,187,'red',5,p?39:51);
+    if(p)pile(t,594,'ret',5,46);
+    else {oval(594,215,126,126,radial(553,158,174,'#effeff','#acbedd'),'#e8fbff',3);scatter(17,250,594,215,116,['#925d9c99'],2);
+      for(let j=0;j<6;j++){const a=j*.97+.12*wave(t);nucleus(594+65*Math.cos(a),215+65*Math.sin(a),35,32,a)}}
+  });
+  pathPlate('cyanocobalamin',[
+    ['Недостаток B12|Мегалобластоз|Дефицит кофермента задерживает деление',[':B12','Мало витамина'],['dna','Синтез ДНК ↓'],['ery','Созревание нарушено'],0],
+    ['Замещение B12|Восстановление|Сначала усиливается выход ретикулоцитов',[':B12','Кобаламин'],['dna','Синтез ДНК'],['ret','Ретикулоцит']]
+  ]);
+  pathPlate('folicAcid',[
+    ['Дефицит фолатов|Замещение|Восстанавливается синтез нуклеотидов',[':B9','Фолаты'],['dna','Синтез ДНК'],['ret','Созревание']],
+    ['Фолаты восполнены|Дефицит B12 остаётся|Улучшение гемограммы не исключает поражения нервов',['ret','Ответ крови'],[':B12','Сохраняется дефицит'],[':↓','Миелин уязвим'],1]
+  ]);
+  function destruction(t,mode){
+    const lysis=mode==='lyse',tag=mode==='marked',oxid=mode==='oxid';
+    const a=lysis?ease(t,.18,.7):0;
+    plasma(t,100,330);
+    const x=355+30*wave(t);fade(1-a,()=>red(x,209,127,.05*wave(t),.95));
+    if(lysis){burst(t,x,207,157);for(let j=0;j<5;j++)tracer(t,x+50,138+j*39,720,153+j*39,rose,4,6);flowProtein(t,667,215)}
+    if(tag)coat(t,x,209,117,10);
+    if(oxid)for(let j=0;j<8;j++)granule(x+93*Math.cos(j*.8),209+89*Math.sin(j*.8),13,violet,'#482756');
+    if(mode==='pnh')for(let j=-2;j<3;j++){line(x+114,213+j*31,x+163,214+j*34,teal,6);bead(x+167,214+j*34,10,teal)}
+    if(!lysis)tracer(t,736,200,x+177,213,oxid?rose:gold,5,9,-35);
+  }
+  function capture(t,k,mode){
+    const a=ease(t,.07,.85),stop=(mode==='protected'||mode==='suppressed'),bite=mode==='bite';
+    const x=188+(stop?83:bite?198:352)*a;
+    const r=k==='platelet'?45:76;
+    cell('mac',589,215,125,.09*wave(t));
+    for(let j of [-1,1]){
+      const e=(stop?455:437-66*a);
+      curve('M531 '+(213+j*83)+' Q461 '+(212+j*137)+' '+e+' '+(213+j*(86-38*a)),null,'#76bfca',25);
+    }
+    fade(stop||bite?1:1-ease(t,.69,.97),()=>{
+      if(bite)red(x,216,r-14*a,0,.98,a>.5);else cell(k,x,215,r);
+      if(mode!=='bare')coat(t,x,215,r,6);
+    });
+    if(stop&&mode!=='suppressed')for(let i=-2;i<=2;i++)antibody(424,218+i*41,-Math.PI/2,.84,teal);
+    if(bite)fade(a,()=>red(455+36*a,198,15,a,1,true));
+  }
+  function bile(t,over){
+    red(109,186,55,.3);organ('liver',416,219,119);
+    tracer(t,159,187,317,211,gold,over?9:3,7,-32);
+    curve('M472 229 Q583 193 655 240',null,'#83ba75',14);
+    oval(665,245,48,74,radial(644,221,94,'#d3df81','#426951'),mint,3,-.4);
+    tracer(t,487,229,644,227,gold,over?7:2,6,-17);
+    if(over)for(let i=0;i<7;i++)granule(645+15*(i%4),262+Math.floor(i/4)*24,13,'#c28733','#362130');
+    label('Гем',109,304,rose);label('Печень',413,327,ice);label('Жёлчный пузырь',658,353,mint,251,22);
+  }
+  plate('outside',['Эритроцит|Макрофаг|Фагоцитоз вне сосудистого русла','Распад гема|Выведение с желчью|Печень связывает билирубин с глюкуроновой кислотой'],(t,p)=>p?bile(t,false):capture(t,'red','bare'));
+  plate('bilirubin',['Обмен билирубина|Выведение|Пигмент поступает в желчь','Усиленный гемолиз|Пигментные камни|Длительная нагрузка повышает риск камнеобразования'],bile);
+  for(const [id,titles,normal,damaged] of [
+    ['inside',['Мембрана цела|Гемоглобин в клетке|Эритроцит сохраняет содержимое','Внутрисосудистый лизис|Гемоглобин в плазме|Свободный гемоглобин связывается с гаптоглобином'],'intact','lyse'],
+    ['donath',['Охлаждение|Фиксация антитела|Двухфазное антитело связывается с клеткой','Согревание|Активация комплемента|Разрушение мембраны освобождает гемоглобин'],'marked','lyse'],
+    ['pnh',['Защитные белки|CD55 и CD59|Регуляторы ограничивают повреждение комплементом','Защита утрачена|Комплемент|Мембрана становится уязвимой для лизиса'],'pnh','lyse'],
+    ['g6pd',['Восстановленный глутатион|Защита клетки|Обезвреживание окислителей','Окислительный стресс|Тельца Гейнца|Повреждённый гемоглобин образует включения'],'intact','oxid']
+  ])plate(id,titles,(t,p)=>destruction(t,p?damaged:normal));
+  plate('warm',['Иммуноглобулин G|Мембрана эритроцита|Антитела метят клетку для удаления','Потеря мембраны|Макрофаг селезёнки|При уменьшении площади поверхности возникает сфероцит'],(t,p)=>p?capture(t,'red','bite'):destruction(t,'marked'));
+  for(const id of ['cold','dat'])plate(id,id==='cold'?['Охлаждение|Агглютинация|Иммуноглобулин M соединяет соседние клетки','Согревание|Фрагменты комплемента|Антитело может отделиться, метки комплемента остаются']:['После отмывания|Антитела на мембране|Свободные антитела удалены из образца','Антиглобулиновый реагент|Агглютинация|Реагент связывает антитела соседних клеток'],(t,p)=>{
+    const cold=id==='cold',join=cold?!p:p, a=join?ease(t,.05,.53):0;
+    for(let j of [-1,1]){
+      const x=400+j*(202-90*a+6*wave(t));red(x,214,85,.12*wave(t),.98);
+      if(!cold)coat(t,x,214,82,8);
+      if(cold&&p)for(let i=0;i<7;i++)bead(x+83*Math.cos(i*.9),214+83*Math.sin(i*.9),8,teal);
+    }
+    if(cold)fade(join?a:1-ease(t,.03,.7),()=>{for(let i=0;i<5;i++)local(400,214,i*tau/5,1,1,()=>antibody(0,-29,0,.93))});
+    else if(p)fade(a,()=>antibody(400,215,0,1.14,teal));
+  });
+  for(const id of ['steroid','ivig'])plate(id,['Антитела на эритроците|Распознавание|Макрофаг связывает меченую клетку',id==='steroid'?'Глюкокортикостероид|Фагоцитоз ослабевает|После изменения экспрессии генов захват снижается':'Иммуноглобулин|Рецепторы макрофага|Один из механизмов уменьшения захвата клеток'],(t,p)=>{
+    capture(t,'red',p?(id==='steroid'?'suppressed':'protected'):'tag');
+    if(p&&id==='steroid'){tracer(t,738,98,574,206,mint,5,7);helix(t,575,210,false)}
+  });
+  function targetCell(t,p,k,tag){
+    const x=325,y=217;
+    cell(k,x,y,112,.04*wave(t));
+    for(let i=0;i<8;i++){
+      const a=i*tau/8,u=Math.cos(a),v=Math.sin(a);
+      line(x+u*100,y+v*100,x+u*122,y+v*122,teal,8);bead(x+u*122,y+v*122,8,teal);
+      if(p){const d=144+15*(1-ease(t,.04,.48));antibody(x+u*d,y+v*d,a-Math.PI/2,.97)}
+    }
+    line(457,218,588,160,ice,2);label(tag,655,147,teal,220);
+    if(p)fade(ease(t,.33,.7),()=>cell('mac',673,258,73));
+    else tracer(t,712,268,517,268,teal,4,7);
+  }
+  plate('rituximab',['B-лимфоцит|Антиген CD20|Мишень на поверхности клетки','Ритуксимаб|Иммунное удаление|Антитело связывает CD20 на B-клетках'],(t,p)=>targetCell(t,p,3,'CD20'));
+  plate('bendamustine',['B-клеточный клон|Деление|Для деления клетки требуется удвоение ДНК','Бендамустин|Межцепочечные сшивки|Повреждение ДНК препятствует делению'],(t,p)=>{
+    pile(t,187,3,6,46);local(580,214,0,2.1,2.1,()=>helix(t,0,0,p));if(p)tracer(t,575,86,578,184,rose,4,7);
+  });
+  for(const key of ['b19','crisis-difference'])plate(key,['Эритропоэз усилен|Ретикулоциты ↑|Костный мозг отвечает на укорочение жизни клеток','Парвовирус B19|Ретикулоциты ↓|Поражение предшественников временно снижает продукцию'],(t,p)=>{
+    marrowBed(t,186,'normal',122);
+    if(p){for(let i=0;i<8;i++)local(185+76*Math.cos(i*.8),215+76*Math.sin(i*.8),t*tau,1,1,()=>{paint(outline(14,3,1),rose,gold,2);line(-8,0,8,0,'#a23868',3)})}
+    arrow(330,214,454,214);if(p)line(431,177,431,249,rose,8);
+    flowing(t,p?1:7,1,'ret',106,308,470,764);
+    flowing(t,3,-1,'sphere',291,349,472,754);
+  });
+  plate('transfusion',['Гемолиз|Потеря клеток|Кислородная ёмкость крови падает','Донорские эритроциты|Кровоток|Переливание восполняет часть эритроцитов'],(t,p)=>{
+    vessel(t,p?8:3);
+    if(!p)burst(t,459,218,110);
+    else {conduit('M174 70 Q204 190 358 203',t,45);red(183+t*163,85+119*Math.sin(t*1.57),17,t)}
+  });
+  plate('exchange',['Плазма|Циркулирующие антитела|Клетки находятся во взвеси в плазме','Отделение плазмы|Возврат клеток|Часть антител удаляется вместе с плазмой'],(t,p)=>{
+    flowing(t,7,1,'red',183,315);
+    for(let i=0;i<7;i++)antibody(73+i*104,147+23*wave(t+i*.12)-(p?65*t:0),i+t,.8);
+    if(p){line(66,184,730,184,teal,6);for(let i=0;i<20;i++)line(75+i*34,171,75+i*34,196,ice,2)}
+  });
+  plate('ema',['Контроль|Связанный краситель|Свечение мембраны в контрольном образце','Сфероцитоз|Снижение сигнала|Связывание красителя часто уменьшено'],(t,p)=>{
+    red(223,214,110,0,.96,p);for(let i=0;i<(p?13:43);i++){
+      const a=tau*i/(p?13:43);bead(223+111*Math.cos(a),214+107*Math.sin(a),5+2*wave(t+i*.04),mint);
+    }
+    line(431,310,734,310,ice,2);line(431,310,431,106,ice,2);
+    for(let i=0;i<48;i++){let x=i*6;line(436+x,306,436+x,305-(155+5*wave(t))*Math.exp(-Math.pow((x-(p?88:194))/39,2)),mint,4)}
+    label('Свечение →',586,343,ice,282,23);
+  });
+  plate('splenectomy',['Сфероциты|Селезёнка|Плохо деформируемые клетки задерживаются','После спленэктомии|Дольше в кровотоке|Сферическая форма клеток сохраняется'],(t,p)=>{
+    if(!p){organ('spleen',587,214,133);flowing(t,6,1,'sphere',157,268,42,588)}
+    else {vessels();flowing(t,11,1,'sphere')}
+  });
+  plate('microangiopathy',['Свободный просвет|Целые эритроциты|Клетки проходят через микрососуд','Фибрин в сосуде|Шистоциты|При прохождении через препятствие клетка фрагментируется'],(t,p)=>{
+    vessel(t,p?0:8);if(p){mesh(396,211,91,130,1);flowing(t,4,1,'red',149,267,36,396);
+      for(let i=0;i<7;i++){const u=loop(t+i/7);fade(Math.min(u,1-u)*7,()=>local(397+357*u,212+56*Math.sin(i*5),u*5,1,1,()=>curve('M-16 -21 Q-22 8 21 9 L-14 21 Q-4 0 -16 -21','#e84b5f',rose,2)))}
+    }
+  });
+
+  for(const [id,titles,modes] of [
+    ['marrow',['Костный мозг|Продукция сохранена|Разные ростки дают зрелые клетки','Жировая ткань|Панцитопения|При аплазии кроветворных клеток мало'],['normal','empty']],
+    ['compareMarrow',['Мегалобластоз|Выход клеток мал|Много предшественников с нарушенным созреванием','Аплазия|Дефицит клеток|Преобладает жировая ткань'],['mega','empty']],
+    ['acute',['Костный мозг|Разные ростки|Сохранено нормальное созревание','Преобладают бласты|Цитопении|Опухолевые клетки вытесняют нормальные ростки'],['normal','blasts']],
+    ['pv-marrow',['Панмиелоз|Эритроцитоз|Увеличена продукция нескольких ростков','Гематокрит снижен|Меньше эритроцитов|После кровопускания клон сохраняется'],['poly','poly']],
+    ['clone',['Дифференцировка|Разные потомки|Созревание обеспечивает разнообразие клеток','Рост клона|Похожие потомки|Опухолевый клон получает преимущество в росте'],['normal','clone']]
+  ])plate(id,titles,(t,p)=>{
+    const m=modes[p],low=['mega','empty','blasts'].includes(m);
+    marrowBed(t,180,m==='clone'?'blasts':m);
+    arrow(326,215,437,215);tracer(t,334,215,426,215,low?rose:gold,low?1:4);
+    if(m==='poly'){flowing(t,p?6:15,1,'red',107,328,460,770);return}
+    pile(t,600,m==='clone'?'blast':low?['red','platelet']:['red',0,'platelet',3],low?2:9,34);
+    if(m==='blasts')cell('blast',690,172,46);
+  });
+  for(const id of ['aplasiaCauses','marrow-loss','atg'])plate(id,{
+    aplasiaCauses:['T-лимфоцит|Утрата предшественников|Иммунная атака угнетает кроветворение','Внешнее воздействие|Повреждение клеток|Возможны токсический и лучевой механизмы'],
+    'marrow-loss':['Иммунная атака|Стволовая клетка|Цитотоксический лимфоцит повреждает предшественник','Гипоплазия|Три цитопении|Снижается выход клеток всех трёх ростков'],
+    atg:['Активный T-лимфоцит|Повреждение|Сигналы подавляют клетки-предшественники','Связывание антител|Защита кроветворения|Антитимоцитарный глобулин действует на T-клетки']
+  }[id],(t,p)=>{
+    if(p&&id==='marrow-loss'){marrowBed(t,200,'empty');flowing(t,2,1,'red',127,302,466,762);cell(0,572,299,32);platelet(657,130,16,t,false);return}
+    const protectedCell=p&&id==='atg';
+    if(p&&id==='aplasiaCauses'){molecule(190,205,'Токсин',rose,74,t);helix(t,404,217,true)}
+    else {cell(3,194,204,92);if(protectedCell)coat(t,194,206,93,9);else tracer(t,306,213,538,213,rose,6,9,-30)}
+    fade(protectedCell?1:1-.77*ease(t,.35,.88),()=>cell('stem',617,211,91));
+    if(!protectedCell)burst(t,617,218,122);
+  });
+  pathPlate('cyclosporine',[
+    ['Кальциневрин|Сигнал в ядро|Активируется транскрипция интерлейкина-2',[':Ca²⁺','Кальций'],[':NFAT','Фактор транскрипции'],['dna','Ядро T-клетки']],
+    ['Циклоспорин|Блок кальциневрина|Синтез интерлейкина-2 снижается',[':ЦсА','Циклоспорин'],[':NFAT','Не активирован'],['dna','Ядро T-клетки'],1]
+  ]);
+  plate('eltrombopag',['Тромбопоэтин|Внешняя часть рецептора|Сигнал от рецептора передаётся в ядро','Элтромбопаг|Участок в мембране|Иная точка связывания с тем же рецептором'],(t,p)=>{
+    for(let i=0;i<14;i++){const y=87+i*20;line(271,y,326,y,'#6598b5',12);bead(272,y,8,teal);bead(326,y,8,teal)}
+    for(let j of [-1,1])curve('M175 '+(218+j*68)+' Q185 '+(218+j*25)+' 247 '+(218+j*23)+' H360 L407 '+(218+j*61),null,violet,17);
+    if(p){bead(303,219,17,gold);tracer(t,157,219,289,219,gold,2,9)}
+    else molecule(167,217,'ТПО',gold,49,t);
+    nucleus(630,210,113,102);tracer(t,391,218,562,218,teal,6,8);helix(t,632,218,false);label('Ядро',626,350,ice);
+  });
+  plate('transplant',['Донорские клетки|Костный мозг|После инфузии клетки заселяют кроветворные ниши','Приживление|Восстановление ростков|Донорские предшественники образуют зрелые клетки'],(t,p)=>{
+    if(!p){marrowBed(t,606,'empty');flowing(t,6,1,'stem',121,313,39,605)}
+    else{marrowBed(t,180,'normal');flowing(t,7,1,'red',128,305,328,766);cell(0,590,160,52);flowing(t,4,1,'platelet',252,333,321,756)}
+  });
+  plate('acute-therapy',['Индукция|Снижение массы клона|Число бластов уменьшается','После ремиссии|Остаточная болезнь|Малый клон может сохраняться даже при ремиссии'],(t,p)=>{
+    marrowBed(t,173,p?'normal':'blasts');
+    for(let j=0;j<10;j++){
+      const a=j*2.4,r=Math.sqrt(j)*34;
+      fade(p?(j===0?1:0):1-ease(t,j*.045,.52+j*.045),()=>cell('blast',591+r*Math.cos(a),217+r*Math.sin(a),31));
+    }
+    if(p)for(let i=0;i<6;i++)cell(['red',0,'platelet'][i%3],595+99*Math.cos(i),217+99*Math.sin(i),29,i);
+    tracer(t,308,216,482,216,violet,5,8);if(!p)burst(t,593,215,112,violet);
+  });
+  plate('atra',['Промиелоцит|Блок созревания|Слияние PML::RARA нарушает дифференцировку','Третиноин|Зрелый гранулоцит|Снимается блок созревания промиелоцитов'],(t,p)=>{
+    cell('promo',185,211,107);arrow(321,209,480,209);tracer(t,324,209,465,209,p?teal:rose,4,8);
+    if(!p)line(446,172,446,247,rose,8);
+    if(p)molecule(388,119,'АТРА',gold,36,t);
+    cell(p?0:'promo',621,213,106,.08*wave(t));
+  });
+  plate('cml-differential',['Воспаление|Нейтрофильный ответ|Зрелые нейтрофилы и сдвиг влево','Миелоидный клон|Разные стадии созревания|Базофилия усиливает подозрение на хронический миелолейкоз'],(t,p)=>{
+    vessel(t,3);const types=p?['blast','promo',0,2,0]:[0,0,'promo',0,0];
+    types.forEach((v,i)=>cell(v,103+i*148+14*wave(t),211+20*Math.sin(i),57,.18*wave(t+i*.2)));
+  });
+  plate('cml-kinase',['BCR::ABL1|Сигнал роста|Киназа активна без обычного внешнего стимула','Ингибитор|Сигнал ослабевает|Связывание препарата препятствует работе киназы'],(t,p)=>{
+    molecule(206,225,'BCR::ABL1',teal,99,t);molecule(406,211,p?'Блок':'P',p?rose:gold,46,t);
+    if(p)tracer(t,406,80,406,166,rose,4,7);
+    else {tracer(t,302,214,348,214);tracer(t,458,214,542,214)}
+    pile(t,636,'promo',p?2:7,39);
+  });
+  plate('cll-path',['Микроокружение|Накопление B-клеток|Рост клона поддерживают сигналы выживания','Киназа Брутона|Белок BCL-2|Мишени сигнального пути и защиты от апоптоза'],(t,p)=>{
+    if(!p){organ('node',180,220,117);tracer(t,267,215,474,215,teal,8,7);pile(t,592,3,10,37)}
+    else {for(let j of [0,1]){const x=206+j*388;cell(3,x,211,108);molecule(x,217,j?'BCL-2':'BTK',teal,45,t);tracer(t,x-154,161,x-40,208,rose,4,7);line(x-48,173,x-48,245,rose,7)}}
+  });
+  plate('cll-lysis',['Распад клеток|Выход содержимого|Высокая масса клона увеличивает метаболическую нагрузку','Калий и фосфат ↑|Нагрузка на почки|Растёт мочевая кислота, кальций может снижаться'],(t,p)=>{
+    fade(1-ease(t,.17,.76),()=>pile(t,196,3,6,40));burst(t,198,215,148,violet);
+    if(p)organ('kidney',650,218,115);
+    for(let i=0;i<3;i++){const y=127+i*90;tracer(t,265,y,540,y,[gold,teal,violet][i],7,7);label(['Калий','Фосфат','Пурины'][i],p?399:639,y-27,white,196,23)}
+  });
+  plate('cll-diff',['Мало клеток клона|Нет поражения узлов|Оценивают число клональных B-клеток','Клетки крови|Поражённый узел|Для тканевой формы важна архитектура узла'],(t,p)=>{
+    flowing(t,5,1,'red',130,284,39,413);cell(3,224+70*wave(t),218,43);organ('node',610,218,p?145:69);if(p)pile(t,607,3,11,26);
+  });
+  plate('myeloma-organ',['Плазматические клетки|Резорбция кости|Активация остеокластов усиливает разрушение кости','Лёгкие цепи|Почечный каналец|Цепи могут образовать внутриканальцевый цилиндр'],(t,p)=>{
+    if(p){
+      cell('plasma',142,207,96,.07*wave(t));organ('kidney',620,206,132);
+      for(let j=0;j<14;j++){const u=loop(t+j/14);protein(236+315*u,215+46*Math.sin(u*5+j),u*6)}
+      label('Секреция',144,342,ice,240,24);label('Фильтрация',619,349,gold,250,24);return
+    }
+    pile(t,165,'plasma',5,46);tracer(t,275,193,453,193,gold,5,7);
+    curve('M413 259 Q490 219 537 251 Q594 325 665 235 L751 218 V336 H413Z',linear(0,225,0,335,'#ffe7bb','#a56850'),gold,4);
+    for(let i=0;i<8;i++)oval(445+40*i,313,13,9,'#784345');
+    oval(585,208,95,58,radial(552,175,140,'#ffc794','#b44c69'),rose,3);
+    for(let i=0;i<4;i++)nucleus(530+i*35,197,17,21);tracer(t,578,248,606,280,gold);
+  });
+  plate('myeloma-therapy',['Аномальные белки|Блок протеасомы|Накопление белков усиливает клеточный стресс','Даратумумаб|Антиген CD38|Антитело связывается с плазматической клеткой'],(t,p)=>{
+    if(p){targetCell(t,1,'plasma','CD38');return}
+    cell('plasma',173,214,106);
+    for(let i=0;i<13;i++)protein(324+((i*39+125*t)%161),167+45*Math.sin(i*3.1),i+t);
+    for(let i=0;i<5;i++)oval(541+i*31,213,24,76,linear(0,127,0,291,'#a5e8ff','#684d92'),ice,3);
+    line(509,136,509,292,rose,9);label('Протеасома',608,331,ice);
+  });
+
+  function skin(t,kind){
+    const raised=kind==='raised',deep=kind==='deep';
+    curve('M40 118 Q204 108 403 119 T760 118 V335 H40Z',linear(0,115,0,335,'#e1a58e','#ab676b','#673858'),'#ffd7bc',2);
+    for(let i=0;i<17;i++)oval(60+i*42,310,21,24,'#df9f78','#ffe2a9',1.5);
+    for(let i=0;i<12;i++){
+      const x=75+i*58;
+      curve('M'+x+' 225 q-17 -86 9 -78 q22 0 15 79',null,'#943355',8);
+      red(x+2,199+29*wave(t+i/12),5,1.3);
+    }
+    conduit('M53 230 Q369 202 745 242',t,27);
+    if(deep){
+      oval(458,264,139+14*wave(t),54,radial(451,248,150,'#d34350','#5d1d42'),rose,2);
+      for(let j=0;j<16;j++)red(361+13*j,265+25*Math.sin(j),11,j);
+    }else for(let i of [1,3,4,8,10]){
+      const x=78+58*i;
+      if(raised){oval(x,123,36,29,'#c66777','#ffa69a',2);cell(0,x+18,158,18,.5)}
+      for(let j=0;j<7;j++)red(x+12*Math.sin(j),127+9*Math.cos(j)+3*wave(t),raised?10:6,j);
+    }
+  }
+  plate('bleeding',['Кожа|Петехии|Мелкие кровоизлияния при дефекте первичного гемостаза','Глубокие ткани|Гематома|Кровь накапливается в глубине тканей'],(t,p)=>skin(t,p?'deep':'flat'));
+  plate('purpura-diff',['Мало тромбоцитов|Плоские петехии|Не хватает клеток для образования первичной пробки','Воспаление стенки|Пальпируемая пурпура|Воспалительный отёк приподнимает элементы сыпи'],(t,p)=>skin(t,p?'raised':'flat'));
+  plate('iga-vascular',['Мелкие сосуды кожи|Воспалительная реакция|Эритроциты выходят в ткань','Клубочек|Иммунные отложения|При повреждении барьера в мочу попадают белок и клетки'],(t,p)=>{
+    if(!p){skin(t,'raised');for(let i=0;i<5;i++)antibody(317+i*28,172,i,.66);return}
+    oval(290,212,159,137,'#244761',ice,6);
+    for(let i=0;i<5;i++)local(290,212,i*1.25,1,1,()=>{conduit('M0 0 C-140 -136 132 -127 0 0',t,23);bead(11,-23,10,gold)});
+    tracer(t,420,223,686,256,gold,6,6,-36);red(452+227*t,198,21,t);
+    label('Мочевое пространство',617,324,ice,313,22);
+  });
+  plate('itp-mechanism',['Меченый тромбоцит|Макрофаг|Ускорено удаление тромбоцитов','Мегакариоцит|Выход снижен|Иммунное повреждение мешает образованию тромбоцитов'],(t,p)=>{
+    if(!p)capture(t,'platelet','tag');
+    else{megakaryocyte(t,false);coat(t,212,215,119,8);platelet(612+t*87,217,14,t,false)}
+  });
+  plate('hht',['Артериола|Венула|Кровь проходит через капиллярную сеть','Артериовенозный шунт|Венозный отток|Часть крови минует капилляры'],(t,p)=>{
+    for(let i=-2;i<=2;i++)conduit('M178 219 C284 '+(217+i*85)+' 486 '+(217+i*85)+' 622 219',t,17);
+    if(p)conduit('M176 218 Q253 113 380 211 T631 215',t*2,64);
+    conduit('M45 218 H190',t,79);conduit('M618 216 H754',t,84);
+    if(p)red(202+394*t,218-53*wave(t),18,t);
+  });
+  plate('nodes',['Область оттока|Регионарный узел|Увеличены узлы одной области','Несмежные зоны|Системный процесс|Ищут причину генерализованной лимфаденопатии'],(t,p)=>{
+    for(let j of [0,1]){
+      const x=214+j*377;
+      conduit('M'+(x-122)+' 331 q65 -122 122 -117 t122 -115',t,12);
+      organ('node',x,213,!j||p?122:55);
+      if(!j||p)pile(t,x,3,8,24);
+      label(j?'Паховая область':'Шейная область',x,349,white,300,23);
+    }
+  });
+  plate('spleen-route',['Венозный застой|Увеличенная селезёнка|Затруднён отток крови','Накопление клеток|Селезёнка|Инфильтрация и усиленная фильтрация различаются'],(t,p)=>{
+    organ('spleen',560,209,148);if(!p){
+      conduit('M557 223 C310 321 279 119 78 190',t,59);line(198,107,198,206,rose,9);for(let i=0;i<6;i++){const u=loop(t+i/6);red(548-u*306,226+31*Math.sin(u*4.8),15,u)}
+    }else{cell('mac',541,208,74);pile(t,187,3,7,30);tracer(t,294,212,427,212,teal);cell('sphere',351+90*t,144,36)}
+  });
+  plate('dic-triggers',['Моноцит|Тканевой фактор|При сепсисе воспаление активирует свёртывание','Повреждение тканей|Контакт с кровью|Тканевой фактор становится доступен факторам плазмы','Промиелоцит|Фибринолиз|Свёртывание сочетается с усиленным распадом фибрина'],(t,p)=>{
+    if(p===1){vessels(true,false);flowing(t,6);tracer(t,396,308,397,198,rose);molecule(398,163,'ТФ',gold,49,t);return}
+    cell(p? 'promo':4,176,207,111);tracer(t,287,215,495,215,gold,6,8);
+    if(p===2)mesh(629,216,123,131,1-t);
+    else {molecule(378,146,'ТФ',gold,43,t);molecule(620,218,'VIIa',teal,66,t)}
+  });
+  plate('dic-mechanism',['Тканевой фактор|Тромбин|Каскад приводит к превращению фибриногена в фибрин','Снижение защиты|Избыток тромбина|Контроль свёртывания ослабевает','Распад подавлен|Распад усилен|Сепсис и выраженный гиперфибринолиз','Микротромбы|Кровоток замедлен|Фибрин и тромбоциты перекрывают просвет','Нарушение перфузии|Повреждение органов|Одновременно растёт риск кровотечения'],(t,p)=>{
+    if(p<2)mapFlow(t,p?[':АТ ↓','Антитромбин']:[':ТФ','Тканевой фактор'],[':IIa','Тромбин'],['net','Фибрин'],p===1?0:-1);
+    else if(p===2){mesh(198,212,158,144,1);mesh(608,212,158,144,1-.94*t);tracer(t,501,216,710,216,teal,6,7)}
+    else {vessels(p===4,p===4);flowing(t,6,1,'red',144,271,47,359);for(const x of [387,619]){mesh(x,208,94,124,.95);for(let i=0;i<5;i++)platelet(x+30*Math.sin(i),149+i*27,12,t+i,true)}
+      if(p===4)red(480,240+t*118,23,t);
+    }
+  });
+  // Cytogenetic landmarks are schematic, not genomic distances.
+  function chromosome(x,centromere,cut,t,c=teal,swap=null){
+    const y=85+centromere*248;
+    for(const dir of [-1,1]){
+      const start=dir===-1?85:y+4,end=dir===-1?y-4:333;
+      const arm=new Path2D();
+      arm.roundRect(x-25,start,50,end-start,Math.min(18,(end-start)/2));
+      paint(arm,linear(x-26,0,x+24,0,'#2d5477',c,'#40698c'),ice,2);
+      ctx.save();ctx.clip(arm);
+      if(swap){ctx.fillStyle=swap;ctx.fillRect(x-25,cut,50,335-cut)}
+      for(let j=0;j<29;j++)if(j%3!==0)line(x-26,91+j*9,x+27,91+j*9,'#17243c77',j%4===0?8:4);
+      ctx.restore();
+    }
+    label('p',x-51,104,white,36,21);label('q',x-51,304,white,36,21);
+    line(x-27,cut,x+27,cut,gold,6);arrow(x+105+10*wave(t),cut,x+32,cut,gold);
+  }
+  for(const key of ['acute-leukemia-chromosomes','bcr-abl1-chromosomes','jak2-chromosome','hemophilia-x-chromosome']){
+    const titles={
+      'acute-leukemia-chromosomes':['PML · 15q24.1|RARA · 17q21.2|Обмен участками 15 и 17 → PML::RARA','RUNX1T1 · 8q21.3|RUNX1 · 21q22.12|Обмен участками 8 и 21 → RUNX1::RUNX1T1','MYH11 · 16p13.11|CBFB · 16q22.1|Инверсия участка хромосомы 16 → CBFB::MYH11'],
+      'bcr-abl1-chromosomes':['ABL1 · 9q34.12|BCR · 22q11.23|Точки разрыва на длинных плечах','Производная 9|Производная 22|Филадельфийская хромосома несёт BCR::ABL1'],
+      'jak2-chromosome':['Хромосома 9|Короткое плечо|JAK2 находится в полосе 9p24.1','Транскрипт JAK2|Экзон 14|Здесь расположена замена c.1849G>T','Кодирующая цепь|Положение 617|Валин замещается фенилаланином','Транскрипт JAK2|Экзон 12|Другие активирующие варианты JAK2'],
+      'hemophilia-x-chromosome':['X-хромосома|F8 · Xq28|Гемофилия A связана с дефицитом фактора VIII','X-хромосома|F9 · Xq27.1|Гемофилия B связана с дефицитом фактора IX']
+    }[key];
+    plate(key,titles,(t,p)=>{
+      if(key.startsWith('jak')&&p){
+        if(p===2){helix(t,186,202,false);label('G → T',185,307,gold);arrow(303,207,460,207);molecule(542,211,'Вал',teal,52,t);arrow(603,211,631,211);molecule(697,211,'Фен',gold,52,t);label('Валин',542,308,ice,112,23);label('Фенилаланин',700,308,gold,165,23)}
+        else{
+          line(66,219,733,219,teal,4);
+          for(let j=0;j<5;j++){const hit=j===(p===1?3:1),x=136+j*132;
+            ctx.fillStyle=hit?'#ab5837':'#24577b';ctx.fillRect(x-46,181,92,76);label(String(j+11),x,218,hit?gold:white);if(hit)arrow(x,96+9*wave(t),x,172,gold)}
+          label('5′',63,188);label('3′',741,188);
+        }return;
+      }
+      const inv=key.startsWith('acute')&&p===2,bcr=key.startsWith('bcr');
+      if(inv){chromosome(382,.43,128,t);tracer(t,286,126,286,265,ice,4,6,-5);line(355,261,409,261,gold,6);arrow(486,261,415,261,gold);curve('M300 125 C170 131 170 260 296 263',null,ice,3);arrow(272,260,307,263);label('16p',541,127);label('16q',541,263);return}
+      if(bcr){
+        const arm=(x,y,h,c,cap=0)=>{
+          const s=new Path2D();
+          s.roundRect(x-25,y,50,h,cap<0?[14,14,0,0]:cap>0?[0,0,12,12]:Math.min(h/2,16));
+          paint(s,linear(x-26,0,x+24,0,'#2d5477',c,'#40698c'),ice,2);
+          ctx.save();ctx.clip(s);
+          for(let j=6;j<h;j+=9)line(x-26,y+j,x+26,y+j,'#17243c77',j%3===0?5:3);
+          ctx.restore();
+        };
+        arm(166,84,65,teal);arm(166,156,111,teal,-1);
+        arm(607,84,17,violet);arm(607,108,32,violet,-1);
+        const a=p?ease(t,.045,.58):0, b=Math.sin(Math.PI*a);
+        arm(mix(166,607,a),mix(267,140,a)-68*b,19,teal,1);
+        arm(mix(607,166,a),mix(140,267,a)+61*b,66,violet,1);
+        for(const [x,y] of [[166,267],[607,140]]){
+          line(x-26,y,x+26,y,gold,5);
+          arrow(x+91+12*wave(t),y,x+32,y,gold);
+        }
+        label('№ 9',166,357,white,120,23);label('№ 22',607,233,white,120,23);
+        if(p)fade(ease(t,.4,.59),()=>{
+           label('BCR::ABL1',410,118,gold,188,28);
+           arrow(424,140,572,140,gold);
+           label('Укороченная',609,297,ice,231,25);label('хромосома 22',609,329,ice,242,25);
+        });
+        else{label('ABL1',324,267,ice,125,24);label('BCR',489,140,gold,123,24)}
+        return;
+      }
+      if(key.startsWith('acute')){
+        const pair=bcr?[9,22]:p?[8,21]:[15,17];
+        [164,572].forEach((x,j)=>{chromosome(x,j?(pair[1]===17?.32:.18):(pair[0]===15?.19:.36),bcr?[298,167][j]:p?[217,285][j]:[259,208][j],t,j?violet:teal,bcr&&p?(j?teal:violet):null);label('№ '+pair[j],x,357,white,146,23)});
+        if(!bcr||p){
+          const a=ease(t,.08,.84), l=bcr?298:p?217:259, r=bcr?167:p?285:208;
+          const tail=(x,y,c,h)=>{
+            ctx.save();ctx.translate(x,y);
+            ctx.fillStyle=c;ctx.fillRect(-13,0,26,h);
+            for(let i=5;i<h;i+=9)line(-12,i,12,i,'#223b62aa',3);
+            ctx.restore();
+          };
+          fade(.9,()=>{
+            tail(mix(238,500,a),mix(l,r,a)-80*Math.sin(a*Math.PI),teal,Math.min(49,333-l));
+            tail(mix(500,238,a),mix(r,l,a)+21*Math.sin(a*Math.PI),violet,Math.min(43,333-r));
+          });
+          if(bcr&&p)label('BCR::ABL1',422,116,gold,191,25);
+        }
+      }else{
+        const jak=key.startsWith('jak');
+        chromosome(215,.38,jak?106:p?293:317,t);
+        helix(t,565,209,false);label(jak?'JAK2 · 9p24.1':p?'F9 · Xq27.1':'F8 · Xq28',565,299,gold);
+      }
+    });
+  }
+
+
   const plates = {
+    ...newPlates,
     'cell-shape': [cellShape, 6, [.46,.14]],
     'white-cells': [smear, 5, [0,0,0,0,0]],
     'platelet-plug': [plug, 6, [.35,.71,.83,.82]],
@@ -1274,9 +2083,9 @@ h1 { font-size: clamp(1.65rem, 3.6vw, 2.45rem); margin: .25em 0; letter-spacing:
     'myeloma-cast': [myeloma, 7, [.42,.8]],
     'dic-stages': [stages, 7, [.66,.45,.54,.79]]
   };
-  function mount(deck, [draw, duration, keyframes]) {
-    const plot=deck.querySelector('.rx-diagram');
-    const scene=deck.querySelector('.hm-scene');
+  function mount(deck, scene, [draw, duration, keyframes]) {
+    const plot=scene.querySelector('.rx-diagram');
+    let nearby=false;
     const canvas=document.createElement('canvas');
     const context=canvas.getContext('2d',{alpha:false});
     if(!context)return;
@@ -1288,13 +2097,16 @@ h1 { font-size: clamp(1.65rem, 3.6vw, 2.45rem); margin: .25em 0; letter-spacing:
     const track=controls.querySelector('input');
     const speed=controls.querySelector('.atlas-speed');
     const play=deck.querySelector('.rx-play');
-    let index=Number(scene.dataset.phase), time=keyframes[index], rate=1;
+    let index=Number(scene.dataset.phase||0), time=keyframes[index], rate=1;
     let last=0,frameId=0;
     function render() {
+      if(!nearby || scene.hidden || deck.classList.contains("original"))return;
       ctx=context;
       ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
       ctx.lineCap=ctx.lineJoin='round';
+      context.save();
       draw(time,index);
+      context.restore();
       track.value=Math.round(time*1000);
       const value=Math.round(time*100)+' %';
       if(track.getAttribute('aria-valuetext')!==value)track.setAttribute('aria-valuetext',value);
@@ -1306,13 +2118,13 @@ h1 { font-size: clamp(1.65rem, 3.6vw, 2.45rem); margin: .25em 0; letter-spacing:
       frameId=requestAnimationFrame(tick);
     }
     function sync() {
-      const next=Number(scene.dataset.phase);
+      const next=Number(scene.dataset.phase||0);
       if(next!==index) {
         index=next;
         time=deck.dataset.playing==='true' ? 0 : keyframes[index];
         render();
       }
-      if(deck.dataset.playing==='true' && !deck.classList.contains('original')) {
+      if(nearby && !scene.hidden && deck.dataset.playing==='true' && !deck.classList.contains('original')) {
         if(!frameId)frameId=requestAnimationFrame(tick);
       } else {
         cancelAnimationFrame(frameId);
@@ -1321,7 +2133,8 @@ h1 { font-size: clamp(1.65rem, 3.6vw, 2.45rem); margin: .25em 0; letter-spacing:
       }
     }
     function resize() {
-      const w=Math.min(2400,Math.round(Math.max(canvas.clientWidth,plot.clientWidth)*Math.max(1.6,devicePixelRatio)));
+      if(!nearby || scene.hidden || deck.classList.contains("original"))return;
+      const w=Math.min(2000,Math.round(Math.max(canvas.clientWidth,plot.clientWidth)*Math.max(1.6,devicePixelRatio)));
       if(w>0 && w!==canvas.width) {
         canvas.width=w;
         canvas.height=Math.round(w*H/W);
@@ -1344,20 +2157,52 @@ h1 { font-size: clamp(1.65rem, 3.6vw, 2.45rem); margin: .25em 0; letter-spacing:
     });
     canvas.className='atlas-canvas';
     canvas.setAttribute('aria-hidden','true');
-    resize();
+    canvas.width=8;canvas.height=4;
     plot.append(canvas);
     plot.classList.add('atlas-ready');
     plot.after(controls);
     new ResizeObserver(resize).observe(plot);
     const observer=new MutationObserver(sync);
     observer.observe(deck,{attributes:true,attributeFilter:['data-playing','class']});
-    observer.observe(scene,{attributes:true,attributeFilter:['data-phase']});
+    observer.observe(scene,{attributes:true,attributeFilter:['data-phase','hidden']});
+
+    const visibility=new IntersectionObserver(entries=>{
+      const entry=entries[entries.length-1];
+      nearby=entry.isIntersecting;
+      if(nearby)resize();
+      else if(canvas.width>8){canvas.width=8;canvas.height=4}
+      sync();
+    },{rootMargin:'380px'});
+    visibility.observe(scene);
     sync();
   }
-  for(const [key,plate] of Object.entries(plates)){
-    const deck=document.getElementById('hm-'+key);
-    if(deck && deck.hasAttribute('data-enhanced'))mount(deck,plate);
+  for(const deck of document.querySelectorAll('.hematology-deck[data-enhanced]')){
+    const scenes=[...deck.querySelectorAll('.hm-scene')];
+    for(const scene of scenes){
+      const key=scene.id ? scene.id.slice(9) : deck.id.slice(3);
+      if(plates[key])mount(deck,scene,plates[key]);
+    }
+    const compare=document.createElement('button');
+    compare.type='button';compare.className='view-mode';compare.textContent='Схема';
+    compare.setAttribute('aria-label','Переключить между рисунком и исходной схемой');
+    compare.setAttribute('aria-pressed','false');
+    compare.addEventListener('click',()=>{
+      const active=deck.classList.toggle('original');
+      compare.setAttribute('aria-pressed',String(active));compare.textContent=active?'Рисунок':'Схема';
+    });
+    deck.querySelector('.rx-mechanism-actions').prepend(compare);
   }
+  function showLinkedScene(){
+    const el=document.getElementById(location.hash.slice(1));
+    if(!el?.matches('.hm-scene'))return;
+    const deck=el.closest('.hematology-deck');
+    const idx=[...deck.querySelectorAll('.hm-scene')].indexOf(el);
+    if(el.hidden)deck.querySelectorAll('.hm-tab')[idx]?.click();
+    requestAnimationFrame(()=>deck.scrollIntoView({block:'start',behavior:'instant'}));
+  }
+  addEventListener('hashchange',showLinkedScene);
+  addEventListener('load',showLinkedScene,{once:true});
+  showLinkedScene();
 })();
 </script>
 <script>
