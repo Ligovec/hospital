@@ -1,0 +1,85 @@
+.cardio-guide, .cardio-current {
+  margin: 0.8rem 0 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.cardio-current {
+  border-inline-start: 3px solid var(--accent, #bb607c);
+  padding: 0.55rem 0.8rem;
+  background: var(--paper);
+  border-radius: 0.35rem;
+}
+.cardio-current[hidden] { display: none; }
+.cardio-current p { flex: 1 0 100%; margin: 0; overflow-wrap: anywhere; }
+.cardio-guide a, .cardio-current a {
+  display: inline-block;
+  max-width: 100%;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  border: 1px solid var(--line);
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.65rem;
+}
+.cardio-reading-tip { max-width: 67ch; }
+.cardio-extension, .cardio-plan, .cardio-exam {
+  min-width: 0;
+  margin: 1rem 0 1.4rem;
+  padding: clamp(0.75rem, 2.4vw, 1.25rem);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.cardio-extension > h3, .cardio-plan > h4, .cardio-exam > h2 {
+  margin: 0 0 0.7rem;
+  scroll-margin-top: 6rem;
+}
+.cardio-facts, .cardio-plan dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 0.55rem;
+}
+.cardio-facts > div, .cardio-plan dl > div {
+  padding: 0.65rem 0.75rem;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+}
+.cardio-plan dt, .cardio-facts h4 {
+  font: inherit;
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+}
+.cardio-facts p, .cardio-plan dd { margin: 0; }
+.cardio-cite { font-size: 0.9rem; color: var(--ink-2); margin: 0.7rem 0 0; }
+.cardio-exam > ul { padding-inline-start: 1.2rem; }
+.cardio-exam li { margin-block: 0.25rem; }
+.cardio-answer { margin: 0.65rem 0; scroll-margin-top: 6rem; }
+.cardio-answer summary { cursor: pointer; font-weight: 700; }
+.cardio-answer p { margin: 0.35rem 0; }
+.cardio-plan { scroll-margin-top: 6rem; }
+.cardio-reference {
+  margin: 0.8rem 0;
+  border: 1px solid var(--line);
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.6rem;
+}
+.cardio-reference summary { font-weight: 700; cursor: pointer; overflow-wrap: anywhere; }
+.cardio-reference[open] > summary { margin-bottom: 0.6rem; }
+.cardio-ecg { margin: 0.9rem 0 0; }
+.cardio-ecg-control { display: flex; align-items: center; gap: 0.55rem; margin-bottom: 0.6rem; }
+.cardio-ecg-control input { flex: 0 0 auto; margin: 0; }
+.cardio-ecg figcaption { display: block; width: auto; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.cardio-ecg .cardio-facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.cardio-ecg svg { display: block; width: 100%; height: auto; margin: 0.3rem 0; }
+.cardio-ecg svg text { fill: var(--ink); font: 600 14px system-ui, sans-serif; }
+.cardio-grid { stroke: var(--line); stroke-dasharray: 4 3; fill: none; }
+.cardio-trace { stroke: var(--accent, #b45b79); stroke-width: 2.5; fill: none; stroke-linejoin: round; }
+.cardio-sweep { stroke: var(--ink); opacity: 0.54; animation: cardio-sweep 4s linear infinite; }
+.cardio-ecg:has(#cardio-ecg-pause:checked) .cardio-sweep { animation-play-state: paused; }
+@keyframes cardio-sweep { to { transform: translateX(220px); } }
+@media (prefers-reduced-motion: reduce) { .cardio-sweep { display: none; } }
