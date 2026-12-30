@@ -1,0 +1,58 @@
+.dd-compare {
+  margin-block: .8rem 1.65rem;
+}
+.dd-compare .dd-list {
+  list-style: none;
+  padding: 0;
+  margin: .85rem 0;
+  display: grid;
+  gap: .55rem;
+}
+.dd-compare .dd-list > li {
+  list-style: none;
+  margin: 0;
+  padding: .8rem 1rem;
+  color: inherit;
+  background: var(--soft, var(--panel, transparent));
+  border: 1px solid var(--line, currentColor);
+  border-radius: .55rem;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.dd-compare .dd-condition {
+  margin: 0 0 .45rem;
+  color: var(--accent, inherit);
+}
+.dd-list dl {
+  margin: 0;
+  display: grid;
+  gap: .6rem 1.1rem;
+}
+.dd-list dt {
+  margin: 0 0 .16rem;
+  font-weight: 650;
+}
+.dd-list dd {
+  margin: 0;
+}
+.dd-list dl > div {
+  padding: 0;
+  min-width: 0;
+}
+.dd-sources {
+  font-size: .85em;
+}
+@media (min-width: 58rem) {
+  .dd-list dl {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1.1fr);
+  }
+  .dd-list dl > div + div {
+    border-inline-start: 1px solid var(--line, currentColor);
+    padding-inline-start: .85rem;
+  }
+}
+@media print {
+  .dd-compare .dd-list > li {
+    break-inside: avoid;
+  }
+}
