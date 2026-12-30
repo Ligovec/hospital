@@ -77,3 +77,49 @@ main .np-refs{padding:.64rem .8rem;background:transparent;font-size:.82rem;color
 .np-doses>*:nth-child(-n+3){color:var(--accent);background:var(--accent-soft);font-weight:620;border:none}
 .np-refs summary{line-height:1.55}.np-case summary::marker{content:""}
 @media(max-width:410px){.np-doses{font-size:.77rem}.np-ix{display:none}.lesson-hero h1,.lesson-toc a{hyphens:auto}}
+
+.np-info .rx-mechanism{margin:1rem auto .3rem;max-width:44rem}
+.np-info .rx-mechanism :is(h5,.rx-caption,.rx-legend,.rx-scenes,.rx-stage-buttons){text-align:left;overflow-wrap:anywhere;min-width:0}
+.np-info .rx-mechanism h5{font-size:1.04rem;line-height:1.36}
+.np-info .rx-mechanism .rx-caption{font-size:.94rem;line-height:1.54}
+.np-info .rx-mechanism .rx-mechanism-source{line-height:1.38;margin:.45rem 0 0}
+.np-info .rx-mechanism-actions{gap:.35rem}
+.np-info .np-to{margin-top:.65rem}
+.rx-mechanism :is(.rx-scenes,.rx-stage-buttons,.rx-mechanism-actions) button{line-height:1.35;white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:100%}
+.rx-mechanism .rx-diagram svg{min-width:0}
+#atlas .compare[hidden]{display:none!important}
+#atlas .rail button{overflow-wrap:anywhere}
+#atlas .rail b{line-height:1.55}
+#atlas .rail button span{flex-shrink:0}
+#atlas .rx-caption{line-height:1.5}
+#atlas .rx-mechanism-head h5{overflow-wrap:anywhere;line-height:1.3}
+#atlas .top span{font-size:.81rem}
+#atlas .np-findbar input{width:100%}
+main .np-refs.drug-ref{background:var(--paper);border:1px solid var(--line);margin:1.2rem 0}
+main .np-refs a{overflow-wrap:anywhere}
+.np-nav{top:0}
+main .lesson-body .np-block .np-case summary:focus-visible{outline-offset:-3px}
+main :is(h1,h2,h3,h4,h5,li,th,td,dd,dt,p,strong,summary){overflow-wrap:anywhere}
+@media(max-width:640px){
+ .np-info .rx-mechanism{margin-inline:0;padding:.6rem}
+ .np-block .np-case .np-info{padding:.75rem}
+ .np-info .rx-mechanism-head h5{flex-basis:100%}
+ .np-info .rx-mechanism-actions{width:100%;display:flex;justify-content:space-between}
+ .rx-mechanism button{min-height:42px}
+ .np-info .rx-stage-buttons button{flex:1 1 6rem}
+ .np-info .rx-mechanism .rx-scenes button{flex:1 1 8rem}
+ .np-info .rx-mechanism .rx-legend{gap:.35rem .65rem}
+ .np-info .rx-legend span{font-size:.82rem}
+ .np-info .rx-mechanism-actions button{font-size:.79rem;padding:.32rem .48rem}
+ .np-nav{padding-inline:.38rem}
+ .np-block .np-row button{min-height:42px}
+ .np-block .np-case .np-info .rx-caption{font-size:.9rem}
+}
+
+.np-info .np-explain{line-height:1.55;border-inline-start:3px solid var(--accent,currentColor);padding-inline-start:.85rem;margin:.9rem 0}
+@media(max-width:480px){
+ .np-block .np-case .np-info>.rx-mechanism{margin-inline:-.65rem;width:calc(100% + 1.3rem);max-width:none;border-inline:none;border-radius:0}
+ main .rx-mechanism .rx-stage-buttons,#atlas .rx-stage-buttons,.rx-mechanism .rx-stage-buttons{display:grid;grid-template-columns:minmax(0,1fr);gap:.32rem}
+ .rx-mechanism .rx-stage-buttons button,#atlas .rx-stage-buttons button{width:100%;min-width:0;word-break:normal;overflow-wrap:normal;hyphens:auto}
+ .rx-mechanism .rx-scenes button{flex:1 1 100%!important}
+}
