@@ -21,7 +21,7 @@
   );
   defs.append(beamGradient);
   landscape.prepend(defs);
-  house.prepend(shape('path', {
+  house.append(shape('path', {
     class: 'clinic-beam',
     d: 'M894 318H906L884 357Q853 378 792 383Q871 340 894 318Z',
     fill: 'url(#clinic-beam)'
@@ -70,36 +70,10 @@
     'Дежурный кот назначил тебе пять минут отдыха и кружку чая.'
   );
   const enter = entrance(landscape, dialog, 'Зайти в домик', 'clinic', {
-    x: '826', y: '220', width: '140', height: '104'
+    x: '802', y: '180', width: '230', height: '144'
   });
   scene.removeAttribute('aria-hidden');
   landscape.removeAttribute('aria-hidden');
-
-  function enrichTree(crown) {
-    const bark = shape('g', {class: 'sakura-bark-detail', 'aria-hidden': 'true'});
-    bark.append(
-      shape('path', {d: 'M100 443C105 397 96 352 115 320 M110 427C112 396 106 375 109 357 M115 399Q114 372 122 343 M95 425Q88 438 81 442 M123 403Q133 432 145 442'}),
-      shape('path', {d: 'M127 301Q232 226 342 169 M133 281Q153 222 174 180 M105 299Q75 250 58 211 M369 157Q417 138 471 128'}),
-      shape('ellipse', {cx: '108', cy: '382', rx: '3', ry: '8', transform: 'rotate(-8 108 382)'})
-    );
-    crown.querySelector('.shade').before(bark);
-
-    const shoots = shape('g', {class: 'sakura-shoots', 'aria-hidden': 'true'});
-    shoots.append(shape('path', {d: 'M150 274Q183 245 206 244T245 218 M194 237Q208 229 214 210 M257 216Q298 200 326 171 M302 192Q318 174 320 157 M146 232Q157 206 174 193 M96 288Q78 273 59 272 M406 146Q429 161 455 147 M209 189Q234 161 249 156'}));
-    for (const [x, y] of [[245,218],[214,210],[326,171],[320,157],[174,193],[59,272],[455,147],[249,156]]) {
-      shoots.append(shape('ellipse', {class: 'sakura-bud', cx: x, cy: y, rx: '3.2', ry: '2', transform: `rotate(-28 ${x} ${y})`}));
-    }
-    crown.querySelector('.fws').before(shoots);
-
-    const pattern = shape('g', {id: 'sakura-stamens'});
-    pattern.append(shape('path', {d: 'M0 0L0 -2.6M0 0L2.5 -.8M0 0L1.5 2.1M0 0L-1.5 2.1M0 0L-2.5 -.8'}));
-    const flowerDefs = shape('defs', {});
-    flowerDefs.append(pattern);
-    crown.prepend(flowerDefs);
-    crown.querySelectorAll('.fw').forEach(flower => {
-      flower.append(shape('use', {class: 'sakura-stamens', href: '#sakura-stamens', 'aria-hidden': 'true'}));
-    });
-  }
 
   function fallingPetals(crown, taps, still) {
     const box = scene.getBoundingClientRect();
@@ -160,7 +134,7 @@
   if (crown) {
     tree.removeAttribute('aria-hidden');
     tree.classList.add('sakura-interactive');
-    enrichTree(crown);
+
 
     const owl = animalDialog(
       'sakura-easter-egg', 'sakura-owl-dialog', '🦉', 'Сова с сакуры',
@@ -220,7 +194,7 @@
   const car = landscape.querySelector('.car');
   if (car) {
     car.classList.add('winter-ambulance');
-    sceneEgg(car, {x: '-12', y: '277', width: '64', height: '48'}, 'ambulance',
+    sceneEgg(car, {x: '-58', y: '276', width: '116', height: '71'}, 'ambulance',
       'Заглянуть в скорую', ['🚑', 'Новогоднее дежурство',
         'Скорая на связи. В термосе ещё горячий чай, а на панели привязана маленькая ёлка.',
         'Пусть в новом году будет больше спокойных смен и людей, с которыми дежурить в радость.']);
@@ -254,7 +228,7 @@
     <use href="#winter-deer-shape" x="48" y="2"/>
     <use href="#winter-deer-shape" x="90" y="-3"/>
   `));
-  landscape.insertBefore(flight, car);
+  landscape.insertBefore(flight, house);
   sceneEgg(flight, {x: '-32', y: '-12', width: '170', height: '53'}, 'sleigh',
     'Поймать сани Деда Мороза', ['❄️', 'Письмо с зимнего неба',
       'С Новым годом! Пусть на экзамене попадётся вопрос, который ты успел объяснить своими словами.',
@@ -263,7 +237,7 @@
   const burrowClip = shape('clipPath', {id: 'winter-burrow-clip'});
   burrowClip.append(shape('rect', {x: '-40', y: '-75', width: '80', height: '76'}));
   defs.append(burrowClip);
-  const burrow = shape('g', {class: 'winter-burrow', transform: 'translate(1012 389)'});
+  const burrow = shape('g', {class: 'winter-burrow', transform: 'translate(1046 393)'});
   burrow.append(drawingGroup('winter-burrow-ground', `
     <ellipse rx="23" ry="7" fill="#584638"/>
     <ellipse rx="19" ry="4.8" fill="#241f23"/>
@@ -295,8 +269,8 @@
     <path d="M-24 0Q-14 5 0 5t24-5" fill="none" stroke="#735945" stroke-width="2" stroke-linecap="round"/>
     <path d="M-21 2l-5-5m10 6-2-6m35 6 4-6" fill="none" stroke="#86936b" stroke-width="1.6" stroke-linecap="round"/>
   `));
-  landscape.insertBefore(burrow, walker);
-  const marmot = sceneEgg(burrow, {x: '-33', y: '-51', width: '66', height: '60'}, 'marmot',
+  landscape.append(burrow);
+  const marmot = sceneEgg(burrow, {x: '-33', y: '-45', width: '66', height: '54'}, 'marmot',
     'Заглянуть в траву', ['', 'Байбак проснулся',
       'Байбак вылез, помахал лапой и отправился досыпать до весны.',
       'Его пожелание на Новый год — иногда разрешать себе поспать подольше.'], popup => {
@@ -352,4 +326,18 @@
   dialog.addEventListener('close', () => {
     scene.classList.remove('clinic-opening');
   });
+})();
+
+(() => {
+ const header=document.querySelector('#masthead');
+ const mode=matchMedia('(prefers-color-scheme:dark)');
+ const color=()=>header.toggleAttribute('data-dusk',document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&mode.matches));
+ color();
+ mode.addEventListener('change',color);
+ new MutationObserver(color).observe(document.documentElement,{attributeFilter:['data-theme']});
+ const icons=['M4 3h16v18H4zM8 8h8M8 12h8M8 16h4','M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14','M19 11V5H4v15h15v-4M9 10l4 4 9-10'];
+ document.querySelectorAll('#home .sp-links a').forEach((a,i)=>a.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[i]+'"/></svg>'));
+ const panels=document.querySelectorAll('[data-organ-motion]');
+ const observe=new IntersectionObserver(events=>events.forEach(e=>e.target.classList.toggle('sc-rest',!e.isIntersecting)),{rootMargin:'60px'});
+ panels.forEach(e=>observe.observe(e.id==='home'?e.querySelector('.sp-grid'):e));
 })();

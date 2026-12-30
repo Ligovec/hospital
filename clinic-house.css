@@ -258,9 +258,9 @@ html:has(.clinic-dialog[open]) .land :is(.winter-ambulance, .winter-walk, .winte
 .masthead.paused .winter-marmot { transition: none; }
 .masthead.paused .winter-marmot-paw { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  .land .winter-flight { animation: none; transform: translate(var(--flight-start), var(--flight-start-y)); opacity: .9; }
-  .land .car.winter-ambulance { animation: none; transform: translateX(740px); }
-  .land .walker.winter-walk { animation: none; transform: translateX(930px); }
+  #masthead:not(.manual-play) .land .winter-flight { animation: none; transform: translate(var(--flight-start), var(--flight-start-y)); opacity: .9; }
+  #masthead:not(.manual-play) .land .car.winter-ambulance { animation: none; transform: translateX(740px); }
+  #masthead:not(.manual-play) .land .walker.winter-walk { animation: none; transform: translateX(930px); }
   .land .winter-marmot { transition: none; }
   .land .winter-marmot-paw { animation: none; }
 }
@@ -278,3 +278,163 @@ html:has(.clinic-dialog[open]) .land :is(.winter-ambulance, .winter-walk, .winte
 }
 
 .marmot-portrait { display: block; width: min(8.5rem, 55%); height: auto; margin: 0 auto; }
+
+/* Evening on the lake */
+.masthead#masthead{
+ --land-width:max(100vw,1080px); --sh:max(30vw,324px);
+ --eaves:#996150;--brick:#8b5141;--clap:#fed9a0;--roof-hi:#db8364;--roof-mid:#b34f42;--roof-low:#642c35;--fascia:#ffe5ac;--pane-hi:#547789;--pane-mid:#95c4ce;--pane-end:#ffeaa4;--lit:.18;
+ --scenery:url("valley-day.webp");--blossom:url("cherry-day.webp");--scene-ink:#23334a;
+ --text-glow:0 1px 14px #f4f3da60;
+}
+#masthead[data-dusk] {
+ --eaves:#442d3d;--brick:#4b3040;--clap:#b26656;--roof-hi:#a15e63;--roof-mid:#783142;--roof-low:#341d37;--fascia:#db9770;--pane-hi:#ffaf58;--pane-mid:#ffec96;--pane-end:#ffbf5d;--lit:.88;
+ --scenery:url("valley-night.webp");--blossom:url("cherry-night.webp");--scene-ink:#fff5e7;
+ --text-glow:0 2px 12px #11193280;
+}
+#masthead .scene{height:var(--sh);transition:none;overflow:hidden}
+#masthead .land{width:var(--land-width);height:100%;background:var(--scenery) 50% 100%/100% 100% no-repeat}
+#masthead .porchlight{opacity:var(--lit);pointer-events:none}
+#masthead .tree{height:100%;width:auto;left:-3.6vw;background:var(--blossom) left bottom/100% 100% no-repeat;transform-origin:20% 99%;animation:tree-wind 10s ease-in-out infinite alternate}
+#masthead .tree .crown{animation:none}
+#masthead .scene::before{display:none}
+#masthead .scene-title{position:absolute;inset:auto 3.5% calc(var(--sh) * .626) auto;width:46%;text-align:center;pointer-events:none;padding:0;background:none;color:var(--scene-ink)}
+#masthead .scene-title :is(.eyebrow,h1,.motto){color:inherit;text-shadow:var(--text-glow)}
+#masthead .scene-title h1{font-size:clamp(35px,3.8vw,95px);font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.043em;line-height:1.04;margin:.18em 0;white-space:nowrap}
+#masthead .scene-title .eyebrow{font-size:clamp(10px,.8vw,16px);letter-spacing:.13em;opacity:.92}
+#masthead .motto{font:italic clamp(18px,1.52vw,34px)/1.28 Georgia,serif}
+#masthead .motto::before,#masthead .motto::after{color:inherit;opacity:.76}
+#masthead .winter-flight{--flight-start:542px;--flight-end:786px;--flight-start-y:92px;--flight-end-y:19px;color:#363450;animation-duration:33s;animation-delay:-12s}
+#masthead[data-dusk] .winter-flight{color:#16203a}
+#masthead .land .winter-ambulance{--car-start:1660px;--car-end:-70px;animation-duration:36s;animation-delay:-20.6s}
+#masthead .land .winter-walk{--walker-start:309px;--walker-end:1480px;animation-duration:71s;animation-delay:-29s}
+#masthead .land .winter-walk .leg{stroke:#25213a;stroke-width:3.9}
+#masthead .land .winter-walk .coat{fill:#4c7299}
+#masthead .land .winter-walk .dog-b{fill:#d28d59}
+#masthead .land .winter-walk .scarf{fill:#eb535b}
+#masthead .land .winter-walk .leash{stroke:#f5ae81}
+#masthead .siren{animation:blue-pulse 2.45s ease-in-out infinite}
+#masthead .land .smoke {opacity:.68}
+#masthead .clinic-enter{clip-path:polygon(5% 56%,40% 4%,71% 4%,99% 44%,92% 91%,73% 99%,12% 99%,12% 55%)}
+#masthead .clinic-hit-area{pointer-events:none}
+#masthead .clinic-enter{pointer-events:auto}
+#masthead .scene-pause{bottom:12px;top:auto;border-color:#fff6;background:#14203988;color:white}
+#masthead.is-inner :is(.scene,.scene-title,.scene-pause){display:none}
+#masthead.is-inner .bar{background:var(--paper)}
+#masthead.offscreen .scene *,#masthead.paused .scene *,#masthead.offscreen .tree,html:has(.clinic-dialog[open]) #masthead .scene *{animation-play-state:paused!important}
+@keyframes tree-wind{from{transform:skewX(-.32deg) translateX(-1px)}to{transform:skewX(.55deg) translateX(2px)}}
+@keyframes blue-pulse{0%,32%,100%{opacity:.13}14%,25%{opacity:.96}20%{opacity:.34}}
+#home.section-proto{padding-top:0}
+#home .sp-hero{padding:0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
+#home .sp-links{display:flex;justify-content:center;align-items:center;margin:0;padding:1.05rem 0;gap:1.3rem 3rem}
+#home .sp-links a{font-size:.96rem;text-decoration:none;display:inline-flex;align-items:center;gap:.45rem;color:var(--ink);font-weight:550}
+#home .sp-links svg{width:19px;height:19px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#home .sp-links a:hover{color:var(--accent)}
+#home .organ-catalog-tools{margin:1.35rem 0 1rem}
+#home .organ-catalog-tools h2{font-size:clamp(1.42rem,2.1vw,1.86rem);letter-spacing:-.03em}
+#home .sp-card{border-radius:17px;border-block-start-width:2px;box-shadow:0 5px 16px #0e0b2406}
+#home .sp-grid{gap:1rem}
+#home .sp-card .sp-name{font-size:clamp(17px,1.4vw,20px)}
+#home .sp-card .sp-progress{height:3px}
+#home .sp-card .sp-count{font-variant-numeric:tabular-nums}
+#home .organ-control{border-color:var(--line-2);border-radius:30px;color:var(--ink)}
+@media(max-width:1090px){
+ #masthead .tree{left:-9vw}
+ #masthead .scene-title{width:52%;right:1.5%}
+ #masthead .scene-title h1{font-size:4.15vw}
+ #masthead .scene-title .eyebrow{letter-spacing:.05em}
+ #masthead .winter-flight{--flight-start:536px;--flight-end:689px;--flight-start-y:99px;--flight-end-y:47px}
+}
+@media(max-width:760px){
+ .masthead#masthead{--land-width:max(100vw,796px);--sh:238.8px}
+ #masthead .scene-title{position:relative;inset:auto;width:auto;background:var(--bg);color:var(--ink);padding:17px 6px 12px}
+ #masthead .scene-title :is(.eyebrow,h1,.motto){text-shadow:none}
+ #masthead .scene-title h1{font-size:clamp(26px,8.35vw,41px)}
+ #masthead .motto{font-size:16px}
+ #masthead .scene-pause{top:calc(var(--bar) + var(--sh) - 46px);bottom:auto;right:9px}
+ #masthead .tree{left:-91px}
+ #masthead .land .winter-ambulance{--car-start:1310px;--car-end:245px;animation-duration:30s;animation-delay:-18s}
+ #masthead .land .winter-walk{--walker-start:331px;--walker-end:1245px;animation-duration:57s;animation-delay:-24s}
+ #masthead .winter-flight{--flight-start:776px;--flight-end:1000px;--flight-start-y:47px;--flight-end-y:-14px}
+ #home .sp-links{gap:.65rem;justify-content:space-around;align-items:flex-start;padding:.6rem 0 .95rem}
+ #home .sp-links a{font-size:.79rem;line-height:1.28;flex-direction:column;text-align:center;max-width:13ch;flex:1}
+ #home .organ-state{display:none}
+ #home .organ-catalog-tools{gap:12px;margin:1.1rem 0}
+ #home .organ-control{font-size:.78rem}
+}
+@media(max-width:520px){
+ #masthead .tree{left:calc(30vw - 245px);width:300px;height:100%}
+ #masthead .tree .sakura-hit-area{transform:translate(170px,0)}
+ #masthead .land{left:47%}
+ #masthead .winter-flight{--flight-start:720px;--flight-end:942px;--flight-start-y:71px;--flight-end-y:15px}
+ #masthead .scene-pause{width:29px;height:29px;top:calc(var(--bar) + 10px)}
+ #home .organ-catalog-tools h2{font-size:1.17rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ #home .sp-card,.bar-nav a,#home .sp-links a{transition:transform .24s ease,box-shadow .24s ease,border-color .24s,color .2s}
+ @media(hover:hover){#home .sp-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #100f2517}}
+ .view.section-proto:not([hidden])>.wrap>:is(.study-hero,.organ-catalog-tools,.sp-hero),.clinic-dialog[open]{animation:clinic-reveal .29s cubic-bezier(.22,.62,.34,1)}
+ @keyframes clinic-reveal{from{opacity:.3;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(prefers-reduced-motion:reduce){
+ #masthead.paused .tree,#masthead.paused .scene *{animation-play-state:paused!important}
+ #masthead .winter-flight{transform:translate(713px,63px)}
+ #masthead .land .car.winter-ambulance{transform:translateX(656px)}
+ #masthead .land .walker.winter-walk{transform:translateX(815px)}
+}
+.sc-rest .organ-move{animation-play-state:paused!important}
+#home>.wrap{padding-top:0}
+#masthead .scene-pause {position:absolute;inset:auto 12px 12px auto}
+#masthead .scene-title h1{font-size:min(3.66vw,90px)}
+#masthead .scene-title .eyebrow{font-family:var(--f-body,system-ui),sans-serif;letter-spacing:.11em}
+#masthead .bar-in{max-width:1100px}
+#masthead .land .house{pointer-events:none}
+#masthead .land .house .door {fill:transparent}
+#masthead .scene .winter-flight {--flight-end:701px;--flight-start:540px;--flight-start-y:94px;--flight-end-y:19px}
+#masthead .tree{left:-3.7vw}
+@media(min-width:761px) and (max-width:1090px){
+ #masthead .bar-in{gap:10px}
+ #masthead .bar-nav a{padding:5px 6px}
+ #masthead .brand{font-size:14px}
+ #masthead .search{flex:1 1 124px}
+ #masthead .scene-title h1{font-size:4vw}
+ #masthead .tree{left:calc(34vw - 379px)}
+ #masthead .scene .winter-flight{--flight-start:595px;--flight-end:711px;--flight-start-y:96px;--flight-end-y:55px}
+}
+@media(max-width:760px){
+ #masthead .bar-in{padding:8px 14px;gap:6px}
+ #masthead .bar-nav{width:100%;margin:0;justify-content:space-between;font-size:clamp(12px,2.4vw,14px)}
+ #masthead .bar-nav a{padding:6px 5px}
+ #masthead .brand{display:none}
+ #masthead .scene-title h1{font-size:clamp(24px,8.05vw,43px)}
+ #masthead .scene-title .eyebrow{font-size:clamp(8px,2.3vw,11px);letter-spacing:.06em}
+ #masthead .scene .winter-flight{--flight-start:700px;--flight-end:922px;--flight-start-y:64px;--flight-end-y:4px}
+ #masthead .tree{left:-42px}
+ #masthead .scene-pause{inset:10px 10px auto auto;width:34px;height:34px}
+ #masthead .scene-title{padding-bottom:10px}
+ #masthead .motto{font-size:clamp(14px,4vw,18px)}
+ #masthead .land .winter-ambulance{--car-start:1240px;--car-end:270px;animation-delay:-16.5s}
+ #home .sp-links a{font-size:.8rem}
+ #home .sp-links{gap:.22rem}
+ #home .organ-catalog-tools{gap:6px}
+}
+@media(max-width:520px){
+ #masthead .tree{left:-18px;width:210px}
+ #masthead .tree .sakura-hit-area{transform:none}
+ #masthead .land .winter-ambulance{--car-start:1130px;--car-end:409px;animation-duration:24s;animation-delay:-14s}
+ #masthead .land .winter-walk{--walker-start:510px;--walker-end:1100px;animation-duration:46s;animation-delay:-20s}
+ #masthead .scene .winter-flight{--flight-start:788px;--flight-end:974px;--flight-start-y:89px;--flight-end-y:14px}
+}
+@media(max-width:365px){
+ #masthead .tree{left:-23px;width:185px}
+ #masthead .bar-nav a{padding:5px 4px;font-size:12px}
+ #masthead .scene-title .eyebrow{letter-spacing:.02em}
+ #home .organ-control{font-size:12px;padding:6px 8px}
+ #home .organ-catalog-tools h2{font-size:17px}
+}
+#masthead .scene .tree .crown{transform-box:view-box}
+#masthead .land :is(.winter-walk,.winter-flight,.winter-ambulance):focus-within{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+ #masthead .scene .winter-flight{transform:translate(785px,76px)}
+ #masthead .land .walker.winter-walk{transform:translateX(826px)}
+}
+
