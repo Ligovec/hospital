@@ -18,3 +18,21 @@ body { background:linear-gradient(180deg,var(--accent-soft),var(--bg) 26rem); }
 @media(max-width:48rem){.lesson-hero{grid-template-columns:1fr;gap:.8rem}.hero-image{max-height:225px;object-fit:contain;background:#121b2c}.rx-mechanism .rx-caption{min-height:8.5em}.lesson-toc a.sub{display:block;font-size:.78rem;padding:.4rem}.lesson-toc{gap:.15rem}.lesson-toc p{display:none}.lesson-toc a{padding:.4rem}.lesson-body>section{padding:clamp(.85rem,3vw,1.3rem)}}
 @media(max-width:380px){.rheuma-top{align-items:flex-start}.rx-mechanism button{font-size:.77rem}.rx-stage-buttons button{flex:1 1 5rem}}
 @media print{.rheuma-top,.hero-menu,.theme-toggle{display:none}.lesson-hero{display:block}.hero-image{max-width:50%}.rx-mechanism{break-inside:avoid}.rx-mechanism .rx-caption{min-height:0}}
+
+#figures{border-block:1px solid var(--line);margin:1rem 0 1.6rem;padding:.9rem 0;scroll-margin-top:1rem}
+#figures summary{font-weight:700;color:var(--accent);cursor:pointer}
+.rx-index{columns:3 18rem;column-gap:2rem;padding:.5rem .3rem}
+.rx-index div{display:inline-block;width:100%;margin-bottom:1rem}
+.rx-index h3{margin:.5rem 0;font-size:1.04rem}
+.rx-index a{display:block;line-height:1.35;padding:.35rem 0;font-size:.92rem}
+.rx-progress{display:block;width:100%;margin:.3rem 0;accent-color:var(--accent);cursor:pointer}
+.extended .audit-table td:last-child{white-space:normal!important;font-weight:400!important}
+.extended .audit-table table{min-width:31rem}
+.lesson-body .extended .source-note{font-size:.84em;border-left:3px solid var(--line);padding-left:.8rem;margin:.9rem 0 1.5rem;line-height:1.65}
+.rx-mechanism .rx-caption{display:grid}
+.rx-mechanism button{overflow-wrap:anywhere;white-space:normal}
+.rx-mechanism .rx-mechanism-actions{flex-wrap:wrap}
+@media(min-width:961px){.lesson-toc{max-height:calc(100vh - 2.4rem);overflow:auto}}
+@media(max-width:640px){.rx-index{columns:1}.lesson-body h2{overflow-wrap:anywhere}.rx-mechanism .rx-diagram{margin-inline:-.35rem}.rx-mechanism .rx-legend{font-size:.82rem}}
+
+.rg-more{display:inline-block;margin-top:.5rem;font-size:.86rem;color:var(--accent);font-weight:600}.rx-mechanism .rg-more{color:var(--accent)}.rx-mechanism[data-atlas=true] .rx-progress{accent-color:#bca2ff}
