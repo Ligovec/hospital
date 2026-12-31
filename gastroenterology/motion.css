@@ -1,0 +1,31 @@
+.motion-options{display:flex;align-items:center;gap:.8rem;margin:.5rem 0 0;font-size:.81rem;color:var(--muted)}
+.atlas .motion-options{margin:.5rem .85rem .75rem}
+.motion-options label{display:inline-flex;align-items:center;gap:.35rem;cursor:pointer;min-height:36px;font-weight:600;line-height:1.2}
+.motion-options input{width:17px;height:17px;margin:0;accent-color:var(--leaf)}
+.motion-speed{min-width:3.3rem;min-height:36px;padding:4px 8px;background:var(--bg);color:var(--leaf);border:1px solid var(--line);border-radius:9px;font-weight:650}
+.motion-speed:hover{border-color:var(--leaf)}
+.motion-clock{min-width:18px;flex:1;background:var(--line);height:4px;border-radius:4px;overflow:hidden}
+.motion-clock i{display:block;width:100%;height:100%;background:var(--leaf);transform-origin:left center}
+.motion-options.held .motion-clock{visibility:hidden}
+.atlas .motion-caption,.explain .motion-caption{display:grid;grid-template-columns:100%;align-items:start;min-height:0}
+.motion-caption>div{grid-area:1/1}
+.motion-caption>div[aria-hidden=true]{visibility:hidden;pointer-events:none;user-select:none}
+.tools .go{min-width:6.25rem}.tools span{white-space:nowrap}.atlas .player .play{min-width:6.25rem}.tools{gap:.42rem}
+.explain .stream{animation:travel calc(1.55s * var(--tempo,1)) linear infinite paused}
+.explain .wave{animation:moveWave calc(2.4s * var(--tempo,1)) ease-in-out infinite paused}
+.explain .fall{animation:falling calc(2.8s * var(--tempo,1)) ease-in-out infinite paused}
+.explain .frame[hidden] *{animation:none}
+.explain.running .frame:not([hidden]) :is(.stream,.wave,.fall){animation-play-state:running}
+.frame .wave:nth-child(odd),.frame .fall:nth-child(2n){animation-delay:-.68s}
+.frame .fall:nth-child(3n){animation-delay:-1.55s}
+.roadmap .traced{position:relative}
+.roadmap .traced::after{position:absolute;content:'';inset:auto 15% 0;height:3px;border-radius:5px;background:var(--leaf)}
+@media(max-width:540px){.motion-options{gap:.5rem}.atlas .motion-options{margin-inline:.55rem}.atlas .player .range{flex-basis:100%}.atlas .player .play{flex:1}.tools .go{min-width:5.7rem}.tools span{font-size:.84rem;margin-left:auto}}
+@media print{.motion-options,.tools,.player{display:none!important}.frame *{animation:none!important}}
+
+.cover .toc8{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem .85rem}
+.cover .toc8 a{display:grid;grid-template-columns:2.45rem 1fr;gap:.45rem;align-items:start;line-height:1.45;font-weight:500;letter-spacing:normal;padding:.85rem .95rem;font-size:.92rem}
+.cover .toc8 a b{font-size:.92rem;margin:0;font-variant-numeric:tabular-nums}
+.cover .toc8 a b:after{content:none}
+.book .lesson>h2{font-size:clamp(1.32rem,2.4vw,1.88rem);font-weight:680;line-height:1.26;letter-spacing:-.018em;max-width:60ch}
+@media(max-width:740px){.cover .toc8{grid-template-columns:1fr}.cover .toc8 a{padding:.75rem;grid-template-columns:2rem 1fr;gap:.36rem}}

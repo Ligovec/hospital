@@ -32,7 +32,7 @@
 .matrix{margin:1rem 0;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper)}table{width:100%;border-collapse:collapse;line-height:1.45;font-size:.9rem;min-width:650px}caption{text-align:left;padding:.75rem 1rem;font-weight:720}th,td{text-align:left;vertical-align:top;padding:.65rem .75rem;border-block-start:1px solid var(--line)}thead{background:var(--cream)}th[scope=row]{width:14%}.steps{padding-left:1.55em}.steps li{padding-left:.2em;margin:.55em 0}.steps li::marker{font-weight:750;color:var(--leaf)}details{border:1px solid var(--line);border-radius:10px;background:var(--paper);margin:.58rem 0}summary{padding:.75rem .95rem;font-weight:680;cursor:pointer}details p{padding:0 .95rem .85rem}footer{background:var(--paper);border-top:1px solid var(--line);color:var(--muted);font-size:.81rem;padding:1rem 0}
 @media(max-width:750px){.hero-grid{gap:1.3rem;grid-template-columns:1fr;padding:2.2rem 0 2.45rem}.prose-grid{grid-template-columns:1fr}.route-art{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.wrap{width:calc(100% - 1.65rem)}.figure{padding:.72rem}.figure .art{padding:.3rem}.fig-compare{grid-template-columns:1fr;gap:0}.status{min-height:0}table{min-width:0}table tbody tr{display:grid;grid-template-columns:1fr}table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}th[scope=row]{width:auto;background:var(--cream)}td::before{display:block;font-weight:750;color:var(--leaf)}td:nth-child(2)::before{content:"СРК"}td:nth-child(3)::before{content:"Язвенный колит"}td:nth-child(4)::before{content:"Болезнь Крона"}.bar .wrap{font-size:.77rem}.bar button{font-size:.76rem}.art .small{font-size:14px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}.drift{animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.001ms!important}.drift{animation:none!important}}
 
 :root{--stage:#f1eee5;--stage-line:#dedbce;--art-text:#304139;--uc:#a82e54;--uc-tip:#ffd4d7;--cd:#743a91;--cd-tip:#f5dcff;--road-warm:#f9eee2;--road-blue:#e9f2f4;--road-lilac:#f2ecf6}
 [data-theme=dark]{--stage:#24362d;--stage-line:#486052;--art-text:#ecf0e5;--uc:#ff80a6;--uc-tip:#ffd2df;--cd:#dfa3fa;--cd-tip:#46274f;--road-warm:#3e332a;--road-blue:#273d42;--road-lilac:#3a3042}
@@ -168,6 +168,7 @@ body{font-family:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;font
 <link rel="stylesheet" href="../back-to-top.css">
 <script src="../back-to-top.js" defer></script>
 <link rel="stylesheet" href="../differential.css">
+<link rel="stylesheet" href="motion.css">
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
@@ -177,7 +178,7 @@ body{font-family:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;font
 <select id="theme"><option value="dark" selected>Тёмная</option><option value="light">Светлая</option><option value="system">Как в системе</option></select>
 </div></div></header>
 <main id="main">
-<section class="hero"><div class="wrap hero-grid"><div><p class="kicker">Экзаменационные вопросы 5.7 и 5.8</p><h1>Кишечная диспепсия</h1><p class="lead">Как понять, что стоит за болью, вздутием и диареей, и выбрать исследование, которое изменит тактику.</p></div><div class="hero-menu"><a href="#q57"><span>5.7</span> Синдром раздражённого кишечника, язвенный колит, болезнь Крона <b aria-hidden="true">↓</b></a><a href="#q58"><span>5.8</span> Диарея после антибиотиков и целиакия <b aria-hidden="true">↓</b></a><a href="#practice">Клинические задачи <b aria-hidden="true">↓</b></a></div></div></section>
+<section class="hero"><div class="wrap hero-grid"><div><p class="kicker">Экзаменационные вопросы 5.7 и 5.8</p><h1>Кишечная диспепсия</h1><p class="lead">Как понять, что стоит за болью, вздутием и диареей, и выбрать исследование, которое изменит тактику.</p></div><div class="hero-menu"><a href="./">Все восемь вопросов раздела →</a><a href="#q57"><span>5.7</span> Дифференциальная диагностика при синдроме кишечной диспепсии. Синдром раздраженного кишечника, язвенный колит, болезнь Крона.</a><a href="#q58"><span>5.8</span> Дифференциальная диагностика при синдроме кишечной диспепсии. Антибиотикоассоциированная диарея и псевдомембранозный колит. Целиакия.</a><a href="#practice">Краткие ответы <b aria-hidden="true">↓</b></a></div></div></section>
 <div class="wrap content">
 <section id="start"><p class="kicker">Диагностический маршрут</p><h2>Начни с характера симптомов</h2>
 <p>Кишечная диспепсия — учебное обозначение сочетания боли, вздутия и нарушения стула. При хронической диарее, обычно от четырёх недель, выясни, есть ли кровь, ночные симптомы, похудение или дефициты. Спроси про антибиотики и госпитализацию, лекарства со слабительным эффектом, путешествия, еду и семейный анамнез. Связь с дефекацией важна, но сама по себе не устанавливает причину.</p>
@@ -190,7 +191,7 @@ body{font-family:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;font
 <div class="route-bus" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="route-options">
  <div class="route-node route-inflammatory"><strong>Кровь или ночная диарея</strong><small>Поиск воспаления</small></div>
- <div class="route-node route-antibiotics"><strong>Диарея после антибиотика</strong><small>Оценка на <i>C. difficile</i></small></div>
+ <div class="route-node route-antibiotics"><strong>Диарея после антибиотика</strong><small>Оценка на <i>Clostridioides difficile</i></small></div>
  <div class="route-node route-absorption"><strong>Железодефицит или похудение</strong><small>Поиск мальабсорбции</small></div>
 </div></div></div>
 <div class="tab-buttons phases" role="group" aria-label="Выбрать этап"><button type="button" class="control phase" data-step="0" aria-pressed="true"><span aria-hidden="true">1</span>Первичная оценка</button><button type="button" class="control phase" data-step="1" aria-pressed="false"><span aria-hidden="true">2</span>Воспаление</button><button type="button" class="control phase" data-step="2" aria-pressed="false"><span aria-hidden="true">3</span>Недавний антибиотик</button><button type="button" class="control phase" data-step="3" aria-pressed="false"><span aria-hidden="true">4</span>Мальабсорбция</button></div>
@@ -201,7 +202,7 @@ body{font-family:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;font
 <button type="button" class="control" data-next aria-label="Следующий этап">›</button>
 <label class="range"><span data-counter>1 из 4</span><input type="range" min="0" max="3" value="0" step="1" aria-label="Этап анимации"></label>
 </div><section class="figure-explanation" aria-labelledby="route-explanation"><h4 id="route-explanation">Как читать схему</h4><div class="explanation-grid"><p><strong>Читай сверху вниз</strong>Сначала оцени, стабилен ли пациент. Три нижние ветви показывают, какие признаки задают направление поиска. Они могут сочетаться у одного пациента.</p><p><strong>Почему важен тип жалоб</strong>Кровь или ночная диарея повышают вероятность органической причины. Недавние антибиотики заставляют подумать об инфекции <i>Clostridioides difficile</i>. Железодефицит без явной кровопотери может быть следствием нарушения всасывания.</p><p><strong>Как выбрать исследование</strong>Кровь и ночная диарея ведут к оценке воспаления и решению вопроса об эндоскопии. При новой необъяснимой диарее после антибиотика исследуют неоформленный стул на <i>C. difficile</i>. При подозрении на целиакию начинают с серологии на фоне употребления глютена.</p></div><p class="source"><a href="https://academic.oup.com/ecco-jcc/article/19/7/jjaf106/8219802">Европейские рекомендации по диагностике воспалительных заболеваний кишечника, 2025</a> · <a href="https://base.garant.ru/411204693/">Минздрав России, энтероколит, вызванный Clostridioides difficile, 2024</a> · <a href="https://doi.org/10.1002/ueg2.70119">Европейские рекомендации по диагностике целиакии, 2025</a></p></section>
-<figcaption>Ветви могут пересекаться. Очерёдность обследования зависит от состояния пациента.</figcaption></figure>
+<figcaption>Ветви могут пересекаться. Очерёдность обследования зависит от состояния пациента.<br>Источники · <a href="https://base.garant.ru/411220057/">Синдром раздражённого кишечника, 2024</a> · <a href="https://base.garant.ru/411204693/">Клостридиозный энтероколит, 2024</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40999951/">Целиакия, 2025</a></figcaption></figure>
 <p class="source"><a href="https://base.garant.ru/411220057/">Минздрав России, синдром раздражённого кишечника, 2024, раздел 2</a> · <a href="https://academic.oup.com/ecco-jcc/article/19/7/jjaf106/8219802">Европейские рекомендации по диагностике воспалительных заболеваний кишечника, 2025</a></p>
 </section>
 <section id="q57"><p class="kicker">Вопрос 5.7</p><h2>5.7. Дифференциальная диагностика при синдроме кишечной диспепсии. Синдром раздраженного кишечника, язвенный колит, болезнь Крона.</h2>
@@ -272,7 +273,7 @@ body{font-family:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;font
 <button type="button" class="control" data-next aria-label="Следующий этап">›</button>
 <label class="range"><span data-counter>1 из 3</span><input type="range" min="0" max="2" value="0" step="1" aria-label="Этап анимации"></label>
 </div><section class="figure-explanation" aria-labelledby="bowel-explanation"><h4 id="bowel-explanation">Как читать схему</h4><div class="explanation-grid"><p><strong>Сравни две части рисунка</strong>На плане кишки цвет показывает, <em>где</em> находится воспаление. На срезе стенки видно, <em>как глубоко</em> оно может распространяться. При синдроме раздражённого кишечника (СРК) типичного воспалительного очага нет.</p><p><strong>Откуда берутся симптомы</strong>При язвенном колите повреждение слизистой прямой кишки объясняет кровь и болезненные ложные позывы. При болезни Крона глубокие язвы могут перейти в свищ или абсцесс, а заживление с фиброзом может сузить просвет и вызвать непроходимость.</p><p><strong>Что искать при обследовании</strong>Протяжённость и состояние слизистой оценивают при илеоколоноскопии с биопсиями. Чтобы оценить тонкую кишку, глубину поражения или осложнения болезни Крона за пределами стенки, добавляют ультразвуковое исследование кишечника или магнитно-резонансную визуализацию по показаниям.</p></div><p class="source"><a href="https://base.garant.ru/409097264/">Минздрав России, язвенный колит, 2024</a> · <a href="https://base.garant.ru/409455267/">Минздрав России, болезнь Крона, 2024</a> · <a href="https://academic.oup.com/ecco-jcc/article/19/7/jjaf106/8219802">Европейские рекомендации по диагностике воспалительных заболеваний кишечника, 2025</a></p></section>
-<figcaption>Вид спереди. Выделены типичные варианты поражения. Схема слоёв условна и не передаёт их толщину в масштабе.</figcaption></figure>
+<figcaption>Вид спереди. Выделены типичные варианты поражения. Схема слоёв условна и не передаёт их толщину в масштабе.<br>Источники · <a href="https://base.garant.ru/409097264/">Язвенный колит, 2024</a> · <a href="https://base.garant.ru/409455267/">Болезнь Крона, 2024</a></figcaption></figure>
 <div class="matrix"><table><caption>Какие признаки меняют вероятность диагноза</caption><thead><tr><th scope="col">Признак</th><th scope="col">СРК</th><th scope="col">Язвенный колит</th><th scope="col">Болезнь Крона</th></tr></thead><tbody>
 <tr><th scope="row">Жалобы</th><td>Боль связана с дефекацией или изменением стула. Вздутие, диарея или запор.</td><td>Кровь в стуле, срочные позывы, тенезмы. При проктите частота стула может быть обычной.</td><td>Диарея, боль, похудение. Кровь возможна, особенно при колите. Спроси о перианальных свищах.</td></tr>
 <tr><th scope="row">Эндоскопия</th><td>Если выполнена, типичных воспалительных изменений нет.</td><td>Непрерывное воспаление, исчезновение сосудистого рисунка, контактная кровоточивость, эрозии или язвы.</td><td>Афты, глубокие продольные язвы, участки неизменённой слизистой. При выраженном поражении возможна «булыжная мостовая».</td></tr>
@@ -286,7 +287,7 @@ body{font-family:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;font
 <li><strong>Подозрение на воспалительное заболевание кишечника (ВЗК).</strong> Исключи инфекцию кала по анамнезу и клинической картине, включая <i>C. difficile</i> при колите и соответствующем контексте. Основное исследование — илеоколоноскопия с биопсиями из нескольких сегментов, в том числе из видимо неизменённых участков. При остром тяжёлом колите объём эндоскопии ограничивают по решению стационара. При подозрении на БК дополнительно оценивают тонкую кишку и стенку методом магнитно-резонансной энтерографии или экспертного ультразвукового исследования кишечника. При перианальных свищах информативна магнитно-резонансная томография малого таза.</li>
 <li><strong>Картина соответствует СРК.</strong> По российским рекомендациям и Римским критериям IV нужна рецидивирующая боль в животе в среднем не реже одного дня в неделю за последние три месяца, с началом симптомов не менее чем за шесть месяцев до диагноза. Нужны хотя бы два признака: связь с дефекацией, изменение частоты стула или его формы. При диарее учитывают целиакию и воспаление. Российские клинические рекомендации 2024 года рекомендуют взрослым с СРК колоноскопию с биопсиями терминального отдела подвздошной и ободочной кишки для исключения органических заболеваний (с. 14–15, убедительность B, достоверность 3). Американская коллегия гастроэнтерологов рекомендует не выполнять колоноскопию рутинно пациентам младше 45 лет с симптомами СРК без тревожных признаков (условная рекомендация, низкое качество доказательств).</li>
 </ol>
-<div class="callout"><strong>Что изменилось в 2026 году.</strong> В международных Римских критериях V для СРК вернули дискомфорт и снизили порог боли или дискомфорта до трёх дней в месяц. В российской редакции рекомендаций 2024 года приведены Римские критерии IV. Для экзамена их лучше озвучивать с названием редакции.</div>
+<div class="callout"><strong>Что изменилось в 2026 году.</strong> В международных Римских критериях V для СРК вернули дискомфорт и снизили порог боли или дискомфорта до трёх дней в месяц. В российской редакции рекомендаций 2024 года приведены Римские критерии IV. </div>
 <p><strong>Ориентир по лечению.</strong> При СРК подход зависит от ведущего симптома и подтипа. При лёгком или умеренном ЯК месалазин применяют с учётом протяжённости и локализации. При ВЗК глюкокортикостероиды могут использоваться для индукции ремиссии, поддерживающее лечение подбирают отдельно. При БК выбор терапии и вмешательства определяется локализацией, активностью, риском прогрессирования и наличием свища, абсцесса или стеноза.</p>
 <p class="source"><a href="https://base.garant.ru/411220057/">СРК, Минздрав России, редакция 2024</a> · <a href="https://base.garant.ru/409097264/">Язвенный колит у взрослых, Минздрав России, 2024</a> · <a href="https://base.garant.ru/409455267/">Болезнь Крона у взрослых, Минздрав России, 2024</a> · <a href="https://academic.oup.com/ecco-jcc/article/19/7/jjaf106/8219802">Европейские рекомендации, 2025, рекомендация 1 (уровень доказательств 5, согласие 94%)</a> · <a href="https://theromefoundation.org/rome-v-criteria/">Римские критерии V, 2026</a> · <a href="https://doi.org/10.14309/AJG.0000000000001036">Американская коллегия гастроэнтерологов, 2021</a></p>
 </section>
@@ -333,7 +334,7 @@ body{font-family:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;font
 <button type="button" class="control" data-next aria-label="Следующий этап">›</button>
 <label class="range"><span data-counter>1 из 4</span><input type="range" min="0" max="3" value="0" step="1" aria-label="Этап анимации"></label>
 </div><section class="figure-explanation" aria-labelledby="colitis-explanation"><h4 id="colitis-explanation">Как читать схему</h4><div class="explanation-grid"><p><strong>Читай от просвета к стенке</strong>Зелёные палочки обозначают представителей обычной микробиоты, фиолетовые — <i>C. difficile</i>. На третьем кадре движение точек показывает действие токсинов на эпителий. На четвёртом жёлтое наложение лежит на поверхности повреждённой слизистой.</p><p><strong>Почему возникает диарея</strong>После антибиотика микробиота может хуже сдерживать размножение возбудителя. Токсины нарушают связи между клетками и вызывают воспаление. Вода и электролиты теряются со стулом. При выраженном повреждении из фибрина, слизи, нейтрофилов и клеточного детрита могут образоваться псевдомембраны.</p><p><strong>Что подтверждает диагноз</strong>Псевдомембраны есть у части пациентов. В типичном случае исследуют неоформленный стул и сопоставляют результат с клиникой. Положительная полимеразная цепная реакция (ПЦР) на ген токсина сама по себе может отражать носительство.</p></div><p class="source"><a href="https://base.garant.ru/411204693/">Минздрав России, энтероколит, вызванный Clostridioides difficile, 2024</a> · <a href="https://www.cdc.gov/c-diff/hcp/diagnosis-testing/">Центры по контролю и профилактике заболеваний США, клиническая диагностика, 2024</a></p></section>
-<figcaption>Детали увеличены. Цвета и размеры условны.</figcaption></figure>
+<figcaption>Детали увеличены. Цвета и размеры условны.<br>Источники · Харрисон, с. 1000–1001 · <a href="https://base.garant.ru/411204693/">Клостридиозный энтероколит, 2024</a></figcaption></figure>
 <ol class="steps">
 <li><strong>Кого тестировать.</strong> Пациента с впервые возникшими необъяснимыми эпизодами неоформленного стула, обычно ≥3 за 24 часа. Перед тестом уточни слабительные, энтеральное питание, антибиотики и другие причины. При тяжёлом течении с кишечной непроходимостью или парезом диарея может отсутствовать.</li>
 <li><strong>Что значит результат.</strong> Многоэтапный алгоритм лаборатории может сочетать глутаматдегидрогеназу (маркер присутствия бактерии), свободные токсины А и B и тест амплификации нуклеиновых кислот, например полимеразную цепную реакцию (ПЦР). Положительная ПЦР выявляет ген токсина. При отрицательном анализе токсинов результат сопоставляют с симптомами, так как возможна колонизация. Оформленный стул и бессимптомных пациентов обычно не исследуют. Тест излеченности после исчезновения симптомов не проводят.</li>
@@ -369,7 +370,7 @@ body{font-family:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;font
 <button type="button" class="control" data-next aria-label="Следующий этап">›</button>
 <label class="range"><span data-counter>1 из 4</span><input type="range" min="0" max="3" value="0" step="1" aria-label="Этап анимации"></label>
 </div><section class="figure-explanation" aria-labelledby="villi-explanation"><h4 id="villi-explanation">Как читать схему</h4><div class="explanation-grid"><p><strong>Различай ворсинку и крипту</strong>Ворсинка выступает в просвет и увеличивает площадь всасывания. Крипта уходит вглубь между ворсинками, в ней обновляется эпителий. Фиолетовые точки отмечают лимфоциты в эпителии.</p><p><strong>Почему появляются дефициты</strong>При целиакии реакция на глютен повреждает слизистую. На кадре атрофии ворсинки становятся ниже, а крипты глубже. Поверхность всасывания уменьшается, поэтому возможны диарея, похудение и дефицит железа. Иногда железодефицит выявляют раньше кишечных жалоб.</p><p><strong>Как использовать эту схему</strong>Пока пациент ест глютен, определяют антитела класса иммуноглобулина A к тканевой трансглутаминазе и общий иммуноглобулин A. У большинства взрослых диагноз подтверждают биопсиями двенадцатиперстной кишки. Последний кадр показывает возможное восстановление на диете. Скорость восстановления индивидуальна.</p></div><p class="source"><a href="https://doi.org/10.1002/ueg2.70119">Европейское общество по изучению целиакии, 2025</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36602836/">Американская коллегия гастроэнтерологов, 2023</a></p></section>
-<figcaption>Учебное сопоставление. Изображённые этапы не заменяют гистологическую классификацию.</figcaption></figure>
+<figcaption>Учебное сопоставление. Изображённые этапы не заменяют гистологическую классификацию.<br>Источники · <a href="https://pubmed.ncbi.nlm.nih.gov/40999951/">Целиакия у взрослых, диагностика, 2025</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41831197/">Наблюдение и лечение, 2026</a></figcaption></figure>
 <ol class="steps">
 <li><strong>Первый шаг на фоне употребления глютена.</strong> Антитела класса иммуноглобулина A (IgA) к тканевой трансглутаминазе 2-го типа и общий IgA. При дефиците IgA используют тесты класса иммуноглобулина G (IgG), например антитела к трансглутаминазе или деамидированным пептидам глиадина. При высокой клинической вероятности отрицательная серология требует дополнительной оценки.</li>
 <li><strong>Подтверждение.</strong> В типовом ответе для взрослого назови эзофагогастродуоденоскопию с несколькими биопсиями из луковицы и дистальных отделов двенадцатиперстной кишки. Ищут повышенное число внутриэпителиальных лимфоцитов, гиперплазию крипт и атрофию ворсинок. Изолированное увеличение лимфоцитов неспецифично. При уже начатой диете или противоречивых результатах уместна оценка вариантов комплекса антигенов лейкоцитов человека (HLA-DQ2/DQ8). Их отсутствие делает целиакию маловероятной, наличие само по себе диагноз не подтверждает.</li>
@@ -378,13 +379,13 @@ body{font-family:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;font
 <div class="callout"><strong>Когда обсуждают диагноз без биопсии.</strong> Европейские рекомендации 2025 года условно допускают этот путь для отобранных взрослых младше 45 лет с исходным титром антител IgA к трансглутаминазе ≥10 верхних границ нормы и подтверждением на втором образце крови. Решение принимают в специализированном звене. Российская редакция Минздрава 2026 года, которую удалось подтвердить, относится к детям. Для взрослых в разборе использованы российские рекомендации профессионального общества и взрослые зарубежные руководства.</div>
 <p class="source"><a href="https://medj.rucml.ru/journal/4e432d4e4f47522d41525449434c452d323032352d302d342d302d35342d3830">Научное общество гастроэнтерологов России, практические рекомендации для взрослых, 2025</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36602836/">Американская коллегия гастроэнтерологов, 2023</a> · <a href="https://doi.org/10.1002/ueg2.70119">Европейское общество по изучению целиакии, 2025</a> · <a href="https://base.garant.ru/414460159/">Минздрав России, целиакия у детей, 2026</a></p>
 </section>
-<section id="practice"><p class="kicker">Самопроверка</p><h2>Клинические задачи</h2>
-<details><summary>1. Боль связана с дефекацией, стул то твёрдый, то жидкий. Крови, ночных симптомов и потери веса нет. Что уточнить?</summary><p>Длительность и частоту боли, изменения частоты и формы стула. Если выполнены Римские критерии IV и целевой поиск органических причин не дал оснований для другой гипотезы, вероятен СРК. Если появляется кровь или железодефицитная анемия, маршрут обследования меняется.</p></details>
-<details><summary>2. Кровь и тенезмы. У другого пациента — похудение, боль справа и перианальный свищ. Чем начинаются два маршрута?</summary><p>Первое сочетание типично для дистального ЯК, второе повышает вероятность БК. В обоих случаях оценивают инфекционные причины и проводят эндоскопию с сегментарными биопсиями по состоянию. Во втором случае добавляют визуализацию тонкой кишки и оценку тазовых свищей.</p></details>
-<details><summary>3. После антибиотика четыре эпизода жидкого стула за сутки. ПЦР на ген токсина положительная, токсины отрицательны. Как интерпретировать?</summary><p>ПЦР выявила потенциально токсигенный штамм. Уточни слабительные и другие причины диареи, признаки колита и тяжесть состояния. Возможны и инфекция, и колонизация. Трактовка зависит от клинической вероятности и алгоритма лаборатории.</p></details>
-<details><summary>4. У взрослого железодефицит и вздутие. Общий IgA снижен. Можно ли исключить целиакию по отрицательному тесту класса IgA?</summary><p>Нет. При выраженном дефиците IgA используй серологию класса IgG и решай вопрос о дуоденальных биопсиях, пока пациент продолжает употреблять глютен.</p></details>
-<details><summary>Короткий ответ к вопросу 5.7</summary><p>Сначала различаю функциональный, воспалительный и другие варианты кишечных симптомов. При СРК боль связана с дефекацией или изменением стула и соответствует временным критериям. При ЯК типично непрерывное воспаление толстой кишки от прямой с кровью и тенезмами. При БК характерны сегментарность, возможность трансмурального поражения и осложнения. При подозрении на ВЗК исключаю инфекцию, направляю на илеоколоноскопию с биопсиями, при подозрении на БК оцениваю тонкую кишку.</p></details>
-<details><summary>Короткий ответ к вопросу 5.8</summary><p>Диарея после антибиотика имеет несколько причин. При новой необъяснимой диарее ищу <i>C. difficile</i>, интерпретирую токсины и молекулярный тест вместе с симптомами. Шок, парез и мегаколон требуют срочной госпитализации. При диарее или дефиците железа с подозрением на целиакию исследую антитела к трансглутаминазе и общий IgA на фоне глютена. У большинства взрослых диагноз подтверждаю биопсиями двенадцатиперстной кишки.</p></details>
+<section id="practice"><p class="kicker">Повторение</p><h2>Краткие ответы</h2>
+
+
+
+
+<details><summary>Краткий ответ к вопросу 5.7</summary><p>Сначала различаю функциональный, воспалительный и другие варианты кишечных симптомов. При СРК боль связана с дефекацией или изменением стула и соответствует временным критериям. При ЯК типично непрерывное воспаление толстой кишки от прямой с кровью и тенезмами. При БК характерны сегментарность, возможность трансмурального поражения и осложнения. При подозрении на ВЗК исключаю инфекцию, направляю на илеоколоноскопию с биопсиями, при подозрении на БК оцениваю тонкую кишку.</p></details>
+<details><summary>Краткий ответ к вопросу 5.8</summary><p>Диарея после антибиотика имеет несколько причин. При новой необъяснимой диарее ищу <i>C. difficile</i>, интерпретирую токсины и молекулярный тест вместе с симптомами. Шок, парез и мегаколон требуют срочной госпитализации. При диарее или дефиците железа с подозрением на целиакию исследую антитела к трансглутаминазе и общий IgA на фоне глютена. У большинства взрослых диагноз подтверждаю биопсиями двенадцатиперстной кишки.</p></details>
 </section>
 <section id="terms"><h2>Сокращения</h2><p>ААД — антибиотик-ассоциированная диарея. БК — болезнь Крона. ВЗК — воспалительные заболевания кишечника. ПЦР — полимеразная цепная реакция. СРК — синдром раздражённого кишечника. ЯК — язвенный колит. IgA и IgG — иммуноглобулины A и G. HLA — Human Leukocyte Antigen, антиген лейкоцитов человека.</p></section>
 </div>
@@ -408,115 +409,6 @@ systemTheme.addEventListener('change', () => {
 });
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const motionFrames = {
-  trace: [{strokeDasharray: '1', strokeDashoffset: '1'}, {strokeDasharray: '1', strokeDashoffset: '0'}],
-  emerge: [{opacity: .04}, {opacity: 1}],
-  drop: [{translate: '0 -35px', opacity:.05}, {translate: '0 0', opacity:1}]
-};
-const stageTime = 3250;
-const players = [];
-
-for (const figure of document.querySelectorAll('[data-scenes]')) {
-  const range = figure.querySelector('input[type="range"]');
-  const status = figure.querySelector('.status');
-  const play = figure.querySelector('[data-play]');
-  const choices = [...figure.querySelectorAll('[data-step]')];
-  let step = 0;
-  let delay;
-  let started;
-  let remaining = stageTime;
-  let playing = false;
-  let effects = [];
-
-  function stopEffects() {
-    effects.forEach(effect => effect.cancel());
-    effects = [];
-  }
-
-  function show(next, animate = true) {
-    stopEffects();
-    step = next;
-    figure.dataset.state = String(next);
-    for (const [index, choice] of choices.entries()) {
-      choice.setAttribute('aria-pressed', String(index === step));
-    }
-    range.value = String(step);
-    range.setAttribute('aria-valuetext', choices[step].textContent.trim());
-    figure.querySelector('[data-counter]').textContent = (step + 1) + ' из ' + choices.length;
-    const detail = figure.querySelector('template[data-note="' + step + '"]');
-    status.replaceChildren(detail.content.cloneNode(true));
-
-    const morph = figure.querySelector('[data-morph]');
-    if (morph) {
-      const current = morph.getAttribute('d');
-      const target = morph.getAttribute('data-shape-' + step);
-      morph.setAttribute('d', target);
-      if (animate && !reducedMotion.matches && current !== target && CSS.supports('d', 'path("M0 0L1 1")')) {
-        effects.push(morph.animate([{d:'path("' + current + '")'}, {d:'path("' + target + '")'}],
-                                   {duration:1050,easing:'ease-in-out'}));
-      }
-    }
-    if (!animate || reducedMotion.matches) return;
-    const active = figure.querySelectorAll('[data-when~="' + step + '"] [data-anim], [data-when~="' + step + '"][data-anim]');
-    for (const [index, mark] of [...active].entries()) {
-      const duration = mark.dataset.anim === 'drop' ? 800 : 1100;
-      effects.push(mark.animate(motionFrames[mark.dataset.anim],
-        {duration,delay: Math.min(index * 125,375),easing:'ease-out',fill:'backwards'}));
-    }
-  }
-
-  function setPlaying(on) {
-    playing = on;
-    play.textContent = on ? 'Ⅱ Пауза' : '▶ Воспроизвести';
-    play.setAttribute('aria-pressed', String(on));
-    status.setAttribute('aria-live', on ? 'off' : 'polite');
-  }
-
-  function pause() {
-    if (!playing) return;
-    window.clearTimeout(delay);
-    remaining = Math.max(0, remaining - (performance.now() - started));
-    effects.forEach(effect => { if (effect.playState === 'running') effect.pause(); });
-    setPlaying(false);
-  }
-
-  function schedule() {
-    started = performance.now();
-    delay = window.setTimeout(() => {
-      if (step === choices.length - 1) {
-        remaining = stageTime;
-        setPlaying(false);
-        return;
-      }
-      show(step + 1);
-      remaining = stageTime;
-      schedule();
-    }, remaining);
-  }
-
-  function select(index) {
-    pause();
-    remaining = stageTime;
-    show(index);
-  }
-
-  players.push(pause);
-  play.addEventListener('click', () => {
-    if (playing) { pause(); return; }
-    players.forEach(pauseOther => { if (pauseOther !== pause) pauseOther(); });
-    if (step === choices.length - 1 && remaining === stageTime) show(0);
-    effects.forEach(effect => { if (effect.playState === 'paused') effect.play(); });
-    setPlaying(true);
-    schedule();
-  });
-  figure.querySelector('[data-next]').addEventListener('click', () => select((step + 1) % choices.length));
-  figure.querySelector('[data-back]').addEventListener('click', () => select((step + choices.length - 1) % choices.length));
-  choices.forEach((choice, index) => choice.addEventListener('click', () => select(index)));
-  range.addEventListener('input', () => select(Number(range.value)));
-  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
-  reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) stopEffects(); });
-  show(0, false);
-}
-
 </script>
+<script src="motion.js"></script>
 </body></html>
