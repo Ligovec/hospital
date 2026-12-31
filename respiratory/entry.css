@@ -1,0 +1,47 @@
+.entry {
+  --study-accent:var(--accent);--study-tint:var(--soft);
+  display:grid;grid-template-columns: minmax(0,1fr) clamp(10rem,21vw,15rem);
+  gap:1.2rem;align-items:center;padding:1.35rem 0 1.15rem;
+}
+.entry h1{max-width:22ch;font-size:clamp(2rem,4.35vw,3.55rem);line-height:1.06}
+.entry .eyebrow{margin:0 0 .45rem}
+.entry .lead{margin:.52rem 0 0;font-size:1rem}
+.entry figure{margin:0;position:relative}
+.entry .organ-stage {background:none;border:none}
+.entry .organ-control {align-items:center;justify-content:center;position:absolute;bottom:0;right:0;border-radius:50%;height:2.1rem;width:2.1rem;border:1px solid var(--line);padding:.45rem}
+.entry .organ-control svg {width:100%;height:auto}
+.entry .organ-control span,.entry .organ-state {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.entry .organ-control:hover{background:var(--soft)}
+.entry .organ-control:focus-visible {outline-color:var(--focus)}
+.finder{display:flex;align-items:center;gap:.8rem;margin-bottom:1.25rem}
+.finder label{font-weight:650}
+.finder input{margin:0;flex:1}
+.finder p{margin:0}
+.index-section{padding:1.2rem clamp(1rem,3vw,2rem)}
+.index-section h2{margin-bottom:.4rem}
+.index-section ul{margin-top:.4rem}
+.index-section[data-section="7"]{--accent:var(--allergy)}
+@media(max-width:46rem){
+ .entry{grid-template-columns:minmax(0,1fr) 25%;gap:.25rem;padding:1.2rem 0}
+ .entry h1{font-size:clamp(1.43rem,5.6vw,2.25rem);line-height:1.1}
+ .entry .eyebrow{font-size:.72rem;letter-spacing:.04em}
+ .entry .lead{font-size:.88rem}
+ .entry .organ-control{width:1.8rem;height:1.8rem;padding:.38rem;bottom:-1.6rem}
+ .entry figure{margin-bottom:1.45rem}
+ .finder{display:grid;grid-template-columns:1fr max-content;gap:.4rem;margin-bottom:1rem}
+ .finder input{grid-column:1/-1;grid-row:2;width:100%}
+ .finder p{font-size:.8rem;max-width:52vw}
+ .sitebar .section-links{gap:.4rem .8rem}
+ .sitebar .wrap{padding-block:.65rem}
+}
+@media(max-width:30rem){
+ .sitebar .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem}
+ .sitebar .section-links{display:contents}
+ .sitebar .section-links a{grid-row:2}
+ .sitebar .section-links a:nth-child(2){justify-self:end}
+ .sitebar .section-links a:nth-child(3){display:none}
+ .sitebar .section-links button{grid-row:1;grid-column:2}
+ .sitebar .wrap>a{font-size:.83rem}
+ .entry .eyebrow{font-size:.7rem}
+}
+@media print{.entry .organ-control{display:none}}

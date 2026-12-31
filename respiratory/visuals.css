@@ -1,0 +1,107 @@
+:root[data-theme=light] {
+  color-scheme: light dark;
+  --bg: #f1f5f4; --paper: #fff; --ink: #172a2a; --muted: #435d5b;
+  --line: #c9d8d6; --soft: #edf4f2; --accent: #12615b; --focus: #00766e;
+  --table: #e6efed;
+  font: 100%/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+:root[data-theme=light][data-section="7"] { --accent: #773c4f; --soft: #f7eef1; --table: #f2e7ec; }
+
+  :root[data-theme=dark] { --bg: #101b1b; --paper: #142423; --ink: #e4efed; --muted: #b6cac7; --line: #3a5150;
+          --soft: #1d3331; --accent: #8cdbce; --focus: #9eeade; --table: #223837; }
+  :root[data-theme=dark][data-section="7"] { --accent: #f0b4cb; --soft: #342832; --table: #3d2c38; }
+.hematology-deck.rx-mechanism {
+  max-width: none; margin: 1.05rem 0 1.4rem; padding: clamp(.55rem,2vw,1.05rem);
+  box-shadow: none; border: 1px solid var(--line); background: var(--soft);
+}
+.hematology-deck .rx-mechanism-head { align-items: center }
+.hematology-deck .rx-mechanism-head h4 { flex: 1 1 10rem; margin: .15rem 0; color: var(--accent); font-size: 1rem }
+.hematology-deck .rx-mechanism-actions { gap: .42rem }
+.hematology-deck .hm-control { display: none }
+.hematology-deck[data-enhanced] .hm-control { display: flex }
+.hematology-deck[data-enhanced] .hm-control[hidden] { display: none }
+.hematology-deck .rx-scenes > button { flex: 0 1 auto }
+.hematology-deck .rx-stage-buttons { margin-top: .5rem }
+.hm-scene { margin: .55rem 0 0; padding: 0; border: 0; background: transparent }
+.hm-scene + .hm-scene { margin-block-start: 1.2rem }
+.hm-scene .hm-caption { min-height: 0; margin: .6rem 0 .45rem; font-size: .91rem }
+.hematology-deck .rx-diagram svg { background: none; border: 0; border-radius: 0; margin: 0 }
+.hematology-deck:not([data-playing=true]) :is(.rx-flow,.rx-pulse) { animation-play-state: paused }
+.hematology-hero .hm-caption { font-size: .83rem }
+.hematology-hero .hm-scene .rx-mechanism-source { font-size: .73rem }
+.hm-dialog { width: min(94vw, 66rem); padding: clamp(.65rem,2vw,1.2rem); }
+.hm-dialog .hematology-deck { background: var(--paper); border: 0; margin: 0 }
+.hm-dialog .rx-enlarge { display: none }
+.hm-dialog .rx-diagram { overflow-x: auto }
+.hm-dialog .rx-diagram svg { width: max(100%, 37.5rem); max-width: none }
+button {font:inherit;font-weight:650;cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:.55rem;color:var(--accent);padding:.38rem .7rem}
+button:focus-visible, .rx-diagram:focus-visible {outline:3px solid var(--focus);outline-offset:2px}
+button:hover {border-color:var(--accent)}
+.section-links {align-items:center}
+#hematology-theme {font-size:.84rem;min-height:38px}
+.hematology-deck {--accent-soft:var(--table);scroll-margin-top:1.2rem}
+.hematology-deck:target {border-color:var(--accent)}
+.hm-scene .hm-caption {line-height:1.55;min-height:4.7em}
+.hematology-deck .rx-mechanism-source {font-size:.8rem;line-height:1.5}
+.hm-scene img,.plate-card img {width:100%;height:auto;display:block;aspect-ratio:800/440}
+.atlas-ready img {display:none}
+.rx-mechanism button {font-size:.86rem}
+.hematology-deck .hm-stage[aria-pressed=true]{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+.hm-dialog .rx-enlarged-controls {position:sticky;top:0;z-index:1;pointer-events:none}
+.hm-dialog .rx-close {pointer-events:auto}
+.hm-dialog .rx-diagram {max-width:100%}
+.hm-dialog .rx-enlarged-hint {margin-bottom:.55rem}
+.plate-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1.2rem;margin:0 0 2.5rem}
+.plate-card {border-radius:.9rem;overflow:hidden;background:var(--paper);border:1px solid var(--line);text-decoration:none;display:flex;flex-direction:column}
+.plate-card[data-group="7"] {--accent:var(--allergy)}
+.plate-card span {display:block;padding:.85rem 1rem .38rem;font-size:.81rem;font-weight:750;color:var(--accent)}
+.plate-card strong {padding:0 1rem .6rem;color:var(--ink);font-size:1.08rem;line-height:1.34}
+.plate-card small {display:block;padding:0 1rem 1rem;line-height:1.43;color:var(--muted)}
+.plate-card:hover,.plate-card:focus-visible {border-color:var(--accent);box-shadow:0 6px 23px #152b3912}
+.plate-card:hover strong {color:var(--accent);text-decoration:underline;text-underline-offset:.18em}
+.plate-card img {background:#0b1528}
+.plate-jump {display:flex;gap:.65rem;flex-wrap:wrap}
+.plate-jump .jump {margin-top:.2rem}
+.hero:has(.plate-jump){padding-bottom:1.5rem}
+.plate-grid .plate-card {scroll-margin-top:1rem}
+.study-table caption{text-align:left;font-weight:750;padding:.6rem 0;color:var(--accent)}
+.study-table td{font-variant-numeric:tabular-nums}
+.plate-gallery h2 {scroll-margin-top:1.5rem}
+:root {--allergy:#773c4f}
+@media (prefers-color-scheme:dark) {:root {--allergy:#f0b4cb}}
+:root[data-theme=light] {--allergy:#773c4f;color-scheme:light}
+:root[data-theme=dark] {--allergy:#f0b4cb;color-scheme:dark}
+@media(max-width:48rem) {
+  .sitebar .section-links{gap:.4rem .8rem}
+  .hm-scene .hm-caption{min-height:0}
+  .answer:has(.hematology-deck){padding-inline:.9rem}
+  .answer .hematology-deck {width:calc(100% + .8rem);margin-inline:-.4rem;padding:.53rem}
+  .rx-diagram{margin-inline:-.25rem}
+  .hm-dialog .rx-diagram{margin:0}
+  .plate-jump .jump {line-height:1.32}
+}
+@media print {
+ .atlas-ready img{display:block!important}
+ .hm-scene .hm-caption[hidden]{display:block!important}
+ .hm-scene .hm-caption{min-height:0}
+ .rx-diagram{max-width:12cm}
+ .hematology-deck .hm-control,.plate-jump,.rx-enlarged,.atlas-controls{display:none!important}
+ .plate-grid {grid-template-columns:repeat(2,1fr)}
+ .plate-card,.rx-mechanism{break-inside:avoid}
+}
+
+.plate-card .open-plate {display:flex;flex-direction:column;text-decoration:none}
+.plate-card a:focus-visible {outline-offset:-3px}
+.phases {display:flex;flex-wrap:wrap;gap:.32rem;padding:.15rem .95rem .95rem;align-items:flex-start}
+.phases a {font-size:.82rem;line-height:1.32;text-decoration:none;border:1px solid var(--line);border-radius:.5rem;padding:.44rem .6rem;color:var(--ink)}
+.phases a:hover,.phases a:focus-visible {background:var(--accent);color:var(--paper)}
+.print-stages {display:none}
+.print-stages figure {margin:.8rem 0 1.15rem;break-inside:avoid}
+.print-stages img {display:block;width:100%;height:auto;border-radius:.65rem}
+.print-stages figcaption {margin-top:.65rem;font-size:.94rem}
+@media print {
+  .hm-scene .print-stages {display:block}
+  .hm-scene>.rx-diagram, .hm-scene>figcaption {display:none}
+  .print-stages img {max-width:12cm}
+  .hematology-deck.rx-mechanism {break-inside:auto}
+}
