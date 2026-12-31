@@ -1,0 +1,108 @@
+main.hemo {width:min(96%, 94rem);padding-top:1.15rem}
+.hematology-top nav {display:flex;flex-wrap:wrap;gap:.45rem 1rem}
+.hemo header {margin:1rem 0 1.1rem}
+.hemo header h1 {font-size:clamp(2rem,4vw,3rem);margin:.12rem 0}
+.hemo header p {margin:.3rem 0}
+.hemo #tree {background:var(--paper);border:1px solid var(--line);border-radius:1rem;box-shadow:var(--shadow);overflow:hidden}
+.map-tools {padding:.85rem 1rem .6rem}
+.map-modes,.map-options,.jump,.micro-nav {display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.map-modes button,.jump button,.map-options button {font-size:.84rem;padding:.4rem .62rem}
+.map-modes button {flex-grow:1}
+.explanation {margin:.7rem 0;background:var(--soft);border-radius:.7rem;padding:.65rem .9rem;line-height:1.45}
+.explanation strong {color:var(--accent);font-size:1.03rem}
+.explanation p {margin:.25rem 0;font-size:.94rem}
+.jump a {font-size:.82rem;margin-right:.5rem}
+.jump button {color:var(--accent);min-height:36px;font-weight:600}
+.map-options {justify-content:flex-end}
+.map-options label {margin-right:auto;display:flex;align-items:center;gap:.6rem;font-size:.88rem;font-weight:600}
+.compact-mode {display:none}
+.map-options select,.compact-mode select {background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:.45rem;padding:.43rem;font:inherit;min-height:42px}
+.sheet {overflow:auto;max-height:76dvh;border-top:1px solid var(--line);position:relative;background:radial-gradient(ellipse at 50% 0%,var(--accent-soft),transparent 52%),var(--paper);scrollbar-color:var(--muted) transparent}
+.tree-grid {position:relative;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));min-width:1110px;gap:26px 4px;align-items:start;justify-items:center;padding:1.4rem .6rem 2rem;isolation:isolate}
+.connectors {position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:visible}
+.connectors path {fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.5}
+.connectors .pulse {stroke:var(--accent);stroke-width:3.3;stroke-dasharray:6 94;opacity:.96;animation:travel 3.8s linear infinite}
+@keyframes travel {to {stroke-dashoffset:-100}}
+.stopped .pulse {animation-play-state:paused}
+.tree-grid button {font:inherit;font-weight:600;line-height:1.24;min-width:0;max-width:100%;text-wrap:balance;overflow-wrap:anywhere;hyphens:auto}
+.tree-grid .lane {font-size:.8rem;color:var(--accent);background:var(--accent-soft);align-self:stretch;width:100%;padding:.4rem .2rem}
+.node {position:relative;display:flex;gap:.25rem;flex-direction:column;align-items:center;justify-content:center;padding:.3rem .1rem;border-radius:.65rem;background:var(--paper);border:1px solid transparent;width:100%;transition:border-color .15s,background .15s}
+.tree-grid .node {font-size:.79rem}
+.node canvas {width:var(--diameter);height:var(--diameter);flex:none;filter:drop-shadow(0 2px 3px #31214425)}
+.node .name {max-width:100%;min-width:0}
+.node.early {align-self:stretch;flex-direction:row;width:fit-content;max-width:min(100%,25rem);border-color:var(--line);gap:.6rem;padding:.35rem .85rem;text-align:left;font-size:.92rem}
+.node[data-id="stem"] {border-color:var(--accent);font-weight:730}
+.tree-grid:not(.single) .node[data-id="ly"] {grid-row:3 / span 2!important;align-self:end}
+.tree-grid .node:hover,.tree-grid .lane:hover,.map-tools button:hover {border-color:var(--accent);background:var(--accent-soft)}
+.node.marked {background:var(--accent-soft);outline:2px solid var(--accent);color:var(--accent)}
+.node.marked:before {content:"↘";position:absolute;top:-.48rem;left:.15rem;display:grid;place-items:center;width:1.72rem;height:1.72rem;border-radius:50%;background:var(--accent);color:var(--paper);font:700 1.26rem/1 system-ui}
+.tree-grid.single {min-width:0;grid-template-columns:1fr;padding-inline:.7rem;row-gap:24px}
+.tree-grid.single .node {display:flex;flex-direction:row;gap:1rem;width:min(100%,30rem);font-size:.95rem;text-align:left;padding:.45rem .8rem;justify-content:flex-start;border-color:var(--line)}
+
+.tree-grid.single .node canvas {max-width:30%;height:auto}
+.tree-grid.single .marked:before {left:auto;right:.3rem;top:.3rem;content:"↙"}
+.tree-grid.single .marked {padding-right:2.1rem}
+.hem-review .hr-source,.map-note,.hr-source {color:var(--muted);font-size:.88rem}
+.map-note,.more {max-width:58rem;margin:1.1rem auto}
+.more {background:var(--paper);border:1px solid var(--line);border-radius:1rem;padding:clamp(.85rem,3vw,2rem);overflow-wrap:anywhere}
+.more h2 {margin-top:1.65rem;font-size:1.5rem}
+.more h2:first-child {margin-top:0}
+.more summary {color:var(--accent);font-weight:650;cursor:pointer}
+.more dt {font-weight:700;margin-top:1rem}
+.more dd {margin: .3rem 0}
+#tissue {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem}
+#tissue canvas {width:88px;height:88px}
+#tissue h3 {margin:.25rem 0;font-size:1.03rem}
+#tissue p {font-size:.9rem}
+body.zoom-map {overflow:hidden}
+.hemo #tree.enlarged {position:fixed;inset:0;z-index:5000;border-radius:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.enlarged .sheet {flex:1;max-height:none;min-height:0}
+.tree-grid.wide {min-width:1550px}
+.tree-grid.wide .node {font-size:1rem}
+.tree-grid.wide .node canvas {width:calc(var(--diameter) * 1.45);height:auto}
+.tree-grid.single.wide {min-width:0}
+.tree-grid.single.wide .node {font-size:1.06rem}
+#microscope {width:min(92vw,30rem);border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:1.15rem;border-radius:1rem;max-height:92dvh;overflow:auto;overflow-wrap:anywhere}
+#microscope::backdrop {background:#0d1426a8}
+#microscope h2 {font-size:1.45rem;margin-bottom:.6rem}
+#microscope canvas {margin:auto;display:block;width:min(58vw,24vh,225px)}
+.micro-nav {justify-content:space-between;font-size:.85rem;color:var(--muted)}
+#related {display:grid;gap:.35rem;margin:0 0 .65rem}
+#related button {text-align:left;color:var(--accent);background:var(--accent-soft)}
+.micro-nav button:disabled {opacity:.45;cursor:default}
+@media (max-width:1030px) {
+  .hemo {overflow-wrap:anywhere}
+  .map-tools {padding:.7rem}
+  .tree-grid:not(.single) {min-width:1170px}
+  .tree-grid.wide:not(.single) {min-width:1550px}
+  .map-options label {flex:1}
+  .map-options select {flex:1;min-width:0}
+  .sheet {max-height:66dvh}
+}
+@media (max-width:650px) {
+  main.hemo {width:94%}
+  .hemo header p,.map-note {font-size:.9rem}
+  .map-modes {display:none}
+  .compact-mode {display:flex;align-items:center;gap:.5rem;font-size:.88rem;font-weight:600}
+  .compact-mode select {min-width:0;flex:1}
+  .hematology-top nav a:nth-child(2){display:none}
+  .hemo .hematology-top {gap:.4rem}
+  .hemo .hematology-top nav {gap:.5rem;font-size:.83rem}
+  .hemo .hematology-top button {font-size:.77rem}
+  .enlarged .compact-mode{display:none}
+  .map-modes button {padding:.25rem;font-size:.79rem;overflow-wrap:anywhere}
+  .map-modes button:first-child {grid-column:span 2}
+  .map-options label {flex-basis:100%}
+  .map-options button {flex:1}
+  .explanation {font-size:.92rem;padding:.65rem}
+  #tissue {grid-template-columns:1fr}
+  .enlarged .map-modes,.enlarged .explanation {display:none}
+  .tree-grid.single .node {font-size:.9rem}
+  .tree-grid.single.wide .node {font-size:1.02rem}
+  .tree-grid.single.wide .node canvas {max-width:34%}
+}
+@media print {
+ .sheet {max-height:none;overflow:visible}
+ .tree-grid {min-width:0}
+ .map-options,.map-modes {display:none}
+}
