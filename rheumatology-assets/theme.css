@@ -36,3 +36,73 @@ body { background:linear-gradient(180deg,var(--accent-soft),var(--bg) 26rem); }
 @media(max-width:640px){.rx-index{columns:1}.lesson-body h2{overflow-wrap:anywhere}.rx-mechanism .rx-diagram{margin-inline:-.35rem}.rx-mechanism .rx-legend{font-size:.82rem}}
 
 .rg-more{display:inline-block;margin-top:.5rem;font-size:.86rem;color:var(--accent);font-weight:600}.rx-mechanism .rg-more{color:var(--accent)}.rx-mechanism[data-atlas=true] .rx-progress{accent-color:#bca2ff}
+
+.lesson-body .rheum-dx {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 1.15rem 0 1.65rem;
+  padding: clamp(.85rem, 2vw, 1.2rem);
+}
+.lesson-body .rheum-dx > :is(h3, h4) {
+  color: var(--accent);
+  margin: 0 0 .8rem;
+  scroll-margin-top: 1rem;
+}
+.rheum-dx-head,
+.rheum-dx-row {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr) minmax(0, 1.3fr);
+  column-gap: .95rem;
+  align-items: start;
+}
+.rheum-dx-head {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 7px;
+  padding: .67rem .6rem;
+  font-size: .9rem;
+  font-weight: 700;
+}
+.lesson-body .rheum-dx-row {
+  padding: .78rem .6rem;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.lesson-body .rheum-dx-row:last-child {
+  border-bottom: 0;
+  padding-bottom: .2rem;
+}
+.lesson-body .rheum-dx-row :is(h5,p) {
+  font-size: .92em;
+  line-height: 1.5;
+  margin: 0;
+  min-width: 0;
+}
+.rheum-dx-row h5 { color: var(--ink); }
+.rheum-dx-citations {
+  display: block;
+  line-height: 1.5;
+  font-size: .82em;
+  color: var(--muted);
+  margin-top: .55rem;
+}
+.rheum-dx-citations a { text-underline-offset: .15em; }
+.rheum-dx-mobile-label { display: none; }
+@media (max-width: 64rem) {
+  .lesson-body .rheum-dx-head { display: none; }
+  .lesson-body .rheum-dx-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .45rem;
+    padding-inline: 0;
+  }
+  .lesson-body .rheum-dx-row h5 {
+    color: var(--accent);
+    font-size: 1em;
+  }
+  .rheum-dx-mobile-label {
+    display: block;
+    font-size: .91em;
+    margin-bottom: .12rem;
+  }
+}
