@@ -11,7 +11,7 @@ if(input){
   if(!t.length)return;
   const score=([num,name,why,url,body])=>t.reduce((a,w)=>a+(norm(name).includes(w)?5:norm(why).includes(w)?3:norm(body).includes(w)?1:-500),0);
   const hits=rows.map(row=>({row,s:score(row)})).filter(a=>a.s>0).sort((a,b)=>b.s-a.s);
-  status.textContent=hits.length?'Найдено разборов — '+hits.length:'Совпадений нет. Попробуйте другое название или симптом.';
+  status.textContent=hits.length?'Найдено материалов — '+hits.length:'Совпадений нет. Попробуйте название исследования, заболевания или симптом.';
   for(let {row:[n,title,hint,href]} of hits){
     let a=document.createElement('a'),b=document.createElement('strong'),sm=document.createElement('small');
     a.href=href;b.textContent=n+' · '+title;sm.textContent=hint;a.append(b,sm);list.append(a);
