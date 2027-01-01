@@ -1,0 +1,76 @@
+.dx-panel {
+  margin: 1rem 0 1.5rem;
+  container-type: inline-size;
+  scroll-margin-top: 1rem;
+}
+.dx-panel .dx-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: .75rem;
+  margin: 0;
+}
+.dx-panel .dx-list > li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+.dx-panel .dx-list > li::before { content: none }
+.dx-panel .dx-list h4 {
+  font-size: 1em;
+  line-height: 1.38;
+  letter-spacing: normal;
+  margin: 0;
+  border-radius: .7rem .7rem 0 0;
+  padding: .68rem 1rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.dx-panel .dx-list dl {
+  margin: 0;
+  padding: .88rem 1rem 1rem;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: .8rem;
+}
+.dx-panel .dx-list dl > div {
+  padding: 0;
+  min-width: 0;
+  border: none;
+  background: none;
+}
+.dx-panel .dx-list dt {
+  color: var(--ink);
+  font-weight: 650;
+  margin: 0 0 .24rem;
+}
+.dx-panel .dx-list dd {
+  line-height: 1.55;
+  margin: 0;
+}
+.dx-panel .dx-refs {
+  font-size: .88rem;
+  color: var(--muted);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  margin: .85rem 0 0;
+}
+@container (min-width: 40rem) {
+  .dx-panel .dx-list dl {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 1.3rem;
+  }
+  .dx-panel .dx-list dl > div + div {
+    border-left: 1px solid var(--line);
+    padding-left: 1.25rem;
+  }
+}
+@media print {
+  .dx-panel .dx-list { display: block }
+  .dx-panel .dx-list li { break-inside: avoid; margin-bottom: .6rem }
+}
